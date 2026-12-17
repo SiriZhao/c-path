@@ -1,9 +1,11 @@
-## 变更
+## 变更与学生可见行为
 
-## 证据
+## 验证范围
 
-- [ ] `npm run typecheck`
-- [ ] `npm run test`
-- [ ] `npm run build`
+- [ ] 题库和归档审计、独立期望值及授权
+- [ ] TypeScript、Vitest、生产构建
+- [ ] GCC 与 Clang 的 C11 验证
+- [ ] Chromium、Firefox、WebKit、移动仿真及实际运行器
+- [ ] 涉及交互时附桌面、手机、深浅色截图及存储迁移结果
 
-题库内容是否有来源和授权说明：
+请列出未执行的项和原因。
