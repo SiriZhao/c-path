@@ -98,11 +98,17 @@ test('first lesson to correction, hints, review, reference, next question and pr
   await expect(page.locator('.result-status')).toHaveText('本地测试通过')
   await page.locator('.success a').click()
   await expect(page).not.toHaveURL(/orig-hello-world/)
+  // A hash change precedes the async workspace mount. Resume is recorded
+  // only after the learner has actually reached the next exercise.
+  await expect(page).toHaveURL(/#\/practice\/orig-escape-path$/)
+  await expect(page.locator('.problem h1')).toHaveText('把路径写进字符串')
   await page.goto('./#/review')
   await expect(page.getByRole('button', { name: '打开 Hello, C·Path!' })).toBeVisible()
   await page.goto('./')
   await expect(page.locator('.total b')).toHaveText('1')
-  await expect(page.getByRole('link', { name: '继续练习' })).toBeVisible()
+  const resume = page.getByRole('link', { name: '继续练习' })
+  await expect(resume).toBeVisible()
+  await expect(resume).toHaveAttribute('href', '#/practice/orig-escape-path')
 })
 
 test('real stdin, samples, local cases and meaningful whitespace', async ({ page }) => {
