@@ -1,12 +1,29 @@
-# Architecture
+# 1.0.0 架构与发布
 
-C·Path keeps the learning shell deliberately small:
+## 从首页到练习
 
-- `src/main.tsx` owns the hash router and the dashboard, roadmap, bank, help and practice views.
-- `src/data/` contains validated JSON data. `formalQuestions` contains the 48 original exercises; `sourceArchive` contains the 38 imported C_PAT records.
-- `src/lib/storage.ts` owns LocalStorage v2 migration, learning events, progress states and export/import.
-- `src/lib/judge.ts` exposes the stable judge boundary. `BrowserCompilerAdapter` lazy-loads the static Sandrun entry and leaves C execution in a sandboxed Worker.
-- `src/lib/comparator.ts` compares real stdout with configured local tests.
-- `public/sandrun/` contains the untransformed runtime modules required by the Worker; the xcc runtime is loaded lazily from its pinned CDN assets.
+`src/main.tsx` 负责 hash 导航、主题按钮和页面错误恢复。首页加载章节和精简索引。学习路径、题库、设置和工作区分别拆包。进入练习时 [PracticeRoute](../src/ui/PracticeRoute.tsx) 并行加载工作区及对应章的数据。URL 中的稳定 ID 用作组件键，切题时旧请求失效、正在运行的任务取消，未写入的草稿先保存。未知题号不跳到其他题。
 
-GitHub Pages hosts the React bundle only. There is no trusted server compiler and no hidden server-side judge. This boundary is part of the product contract.
+- [课程](../src/ui/Course.tsx) 与 [讲解数据](../src/ui/lessons.ts) 提供可编辑示例，静态推演只对应原示例。修改示例后仍可真实执行。
+- [题库](../src/ui/Bank.tsx) 预建搜索文本，每页最多显示 20 道。筛选条件和页码写入 hash，返回时恢复。旧章名链接有兼容映射。
+- [工作区](../src/ui/Practice.tsx) 管理题面、分栏、样例、提示和结果。CodeMirror 实例保留文档和撤销栈。编辑时不把整份源代码传回应用根组件。
+- [执行控制](../src/ui/usePractice.ts) 让一个任务对应一个 AbortController。程序非正常结束即停止该批，普通答案差异仍会继续跑剩余组。判断通过要求非空全集全部执行、状态正常且 stdout 匹配。程序运行和样例通过均不授予本地测试通过状态。
+
+## 题目与判定
+
+[目录脚本](../tools/catalog.mjs) 从 `src/data/originals*.json` 自动组合正式题。生成的 `src/data/generated/` 不入库，脚本在开发、类型检查、单测和构建前运行。章节依赖、稳定 ID 和输出语义由[内容审计](../tools/audit_formal_questions.py)、[运行时校验](../src/data/schema.ts)及[单测](../src/data/schema.test.ts)共同维护。C_PAT 档案位于 `questions.json`。打包时剥离档案源码，保留来源路径和原始 SHA-256。
+
+[运行器说明](runtime.md) 记录自托管工具链、限额、终止流程与已知兼容差异。[比较器](../src/lib/comparator.ts) 在 CRLF、CR 统一成 LF 后，去掉至多一个结尾 LF，不折叠空格。第一处差异以 Unicode 码点计列。原生校核采用同一比较规则。
+
+## 数据兼容性
+
+浏览器继续使用键 `c-path.progress.v1` 和 v2 对象，`curriculum: 1` 区分新版章节映射。v1 数据的已完成记录迁移为自行完成。旧题 ID 不变。导入成功通常会替换当前数据，须先确认，建议导出备份。遇到损坏的数据时暂停写入，设置页保留原始数据下载。另一个标签更新记录后，本页提示先导出再刷新。此机制不提供多端同步或跨标签原子事务。
+
+草稿延迟 350 毫秒写回，提交、离开题目、页面隐藏时刷新。学习事件每题最多保留 100 条，最近活动最多 30 条。自评与本地测试有单独状态，统计完成量时按正式题 ID 去重。
+
+## 从构建到 Pages
+
+1. [工作流](../.github/workflows/pages.yml) 在 PR、main 推送或手动触发时运行。构建任务在 Node 24 与 Python 3.12 环境中执行干净安装、档案与题库审计、许可校验、类型检查、单测和生产构建。原生任务分别调用 GCC 与 Clang。
+2. 三个浏览器任务下载同一份 `production` 产物，测试五种桌面与移动配置。每种配置都通过真实界面提交所有正式题的参考解。
+3. 只有 main 推送且前置任务全部成功后，部署任务才获得 Pages 权限并发布已验证的产物。仓库需已启用 GitHub Actions 作为 Pages 来源。PR 和手动校验不部署。
+4. 自托管时将 `dist/` 内容映射到 `/c-path/`，通过 HTTP(S) 返回网页、ES 模块和 WASM 文件，保留 `sandrun/` 子路径、文件名和许可证。入口后的 hash 路由无需服务端重写。若需回滚，使用上一个已验证版本的完整构建，避免混用分块。

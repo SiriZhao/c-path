@@ -1,98 +1,69 @@
 # C·Path
 
-<p align="center"><strong>Learn C by Doing.</strong><br>A zero-install, browser-first learning workspace for C beginners.</p>
+[简体中文](README.zh-CN.md) · [Public site](https://sirizhao.github.io/c-path/) · [Verification](docs/qa-status.md)
 
-<p align="center"><a href="https://sirizhao.github.io/c-path/">Launch C·Path — Start Coding Online</a> · <a href="README.zh-CN.md">简体中文</a></p>
+C·Path is a Chinese-language C workbook for beginners. Run small examples, edit a program, inspect a compiler diagnostic and retry a local test in the browser. Students need no installation, account or API key. Screenshots and counts below describe **1.0.0** in this repository. The public site serves the last Pages deployment.
 
-<p align="center"><a href="https://github.com/SiriZhao/c-path/actions/workflows/pages.yml"><img alt="Pages build" src="https://github.com/SiriZhao/c-path/actions/workflows/pages.yml/badge.svg"></a> <a href="https://github.com/SiriZhao/c-path/actions/workflows/e2e.yml"><img alt="Browser QA" src="https://github.com/SiriZhao/c-path/actions/workflows/e2e.yml/badge.svg"></a> <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue.svg"></a></p>
+![First exercise, chapter progress and topic shortcuts](assets/screenshots/v1.0.0/home.png)
 
-C·Path helps first-time programmers learn C through explanations, runnable exercises, local tests and browser-local progress. It is independent and is not affiliated with翁恺老师、浙江大学、PAT or any official course platform.
+## Try a first exercise
 
-![C·Path learning dashboard in light mode](assets/screenshots/v0.3.0-phase6/home-light.png)
+1. Choose **查看本章讲解** to run a short example. Remove the first newline and predict what changes.
+2. Open **Hello, C·Path!** and choose **运行**. The starter prints `Hello, C!`.
+3. Choose **提交本地测试** to compare the output. Edit the greeting and retry. Hints appear one at a time. The reference and explanation stay closed until requested.
+4. Continue to the next question, or mark it for review. Export a JSON backup in **设置** before clearing site data or changing browsers.
 
-## Start online
+![Search and filter the exercise bank](assets/screenshots/v1.0.0/bank.png)
 
-1. Open [C·Path online](https://sirizhao.github.io/c-path/).
-2. Choose **开始练习** and open **Hello, C·Path!**.
-3. Edit main.c, provide stdin when needed, then run the program.
-4. Read stdout, stderr or compiler diagnostics.
-5. Run samples and submit local tests before moving on.
+The 12 chapters cover output, variables, decisions, loops, functions, recursion, types, arrays, matrices, search, strings, pointers, allocation, records and small applications. Every chapter has an editable example. Selected lessons let students step through the original program's variables.
 
-## Features
-
-- 48 complete C·Path original exercises with statements, constraints, examples, progressive hints, reference solutions and 240 local tests.
-- 38 source archive records from the local C_PAT directory, separated from the formal practice set because their original statements and tests are not verified for publication.
-- Sandrun/xcc browser C execution in a sandboxed Worker with stdin/stdout/stderr, diagnostics, exit codes, timeouts and output limits.
-- Local sample and test comparison with honest execution states.
-- Roadmap, topic and difficulty filters, favorites, review markers, recent activity and progress states.
-- Local drafts and learning records with export/import.
-- Light/dark themes and responsive layouts.
-
-![Practice workspace with real C execution](assets/screenshots/v0.3.0-phase6/practice-workspace.png)
-
-## Learning roadmap
-
-Variables and expressions → conditions → loops → functions → arrays → strings → structures and integrated practice.
-
-The chapter mapping is C·Path navigation, not a claim about official course numbering.
-
-## Practice workflow
-
-The question bank defaults to complete original exercises. Search by title, ID, chapter, difficulty or topic. Open **来源档案** only when you need to inspect a C_PAT record.
-
-The practice page keeps the problem and editor together. Write code, add stdin, run the current program, inspect output, then run samples or local tests. Reference code is behind an explicit disclosure control.
-
-![Question bank with topic and difficulty filters](assets/screenshots/v0.3.0-phase6/question-bank.png)
-
-![Runtime output](assets/screenshots/v0.3.0-phase6/runtime-output.png)
-
-![Compiler error feedback](assets/screenshots/v0.3.0-phase6/compile-error.png)
-
-## Architecture
-
-React 19, TypeScript strict mode, Vite, JSON question data with runtime validation, Sandrun/xcc in an iframe and Worker, LocalStorage v2, Vitest, Playwright and GitHub Actions.
-
-The browser runner is for short educational programs. Static hosting cannot provide hidden tests or anti-cheating guarantees. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-## Local development
-
-    npm ci
-    npm run dev
-    npm run audit:bank
-    npm run audit:formal
-    npm run validate:originals
-    npm run typecheck
-    npm run test
-    npm run build
-    npm run test:e2e
-
-Windows compiler process restrictions may prevent local GCC validation; Ubuntu Actions is the authoritative GCC evidence.
-
-## Documentation
-
-- [Getting started](docs/getting-started.en.md)
-- [FAQ](docs/faq.en.md)
-- [Architecture](docs/architecture.md)
-- [Question authoring](docs/question-authoring.md)
-- [Runtime evaluation](docs/runtime-evaluation.md)
-- [QA status](docs/qa-status.md)
-
-## Screenshots
-
-| Light | Dark |
+| Collection | Scope |
 | --- | --- |
-| ![Light home](assets/screenshots/v0.3.0-phase6/home-light.png) | ![Dark home](assets/screenshots/v0.3.0-phase6/home-dark.png) |
+| 200 original exercises | 1,323 distinct cases within their respective exercises. The 397 examples are a subset. Three no-input tasks use one case each. All other tasks have at least five. |
+| 38 C_PAT records | Separate provenance archive. The site exposes metadata and a scratch editor without a judge. |
 
-![Mobile home](assets/screenshots/v0.3.0-phase6/home-mobile.png)
+![Problem, CodeMirror editor and local console](assets/screenshots/v1.0.0/practice.png)
 
-## Privacy and limitations
+Ctrl or Command + Enter runs the editor. Tab indents. Press Escape then Tab to move focus out. On phones, switch between the problem, code and results. The mobile symbol strip scrolls horizontally.
 
-Drafts, code and progress stay in the current browser unless exported. Code runs on the visitor device. The first C run may download the runtime. Firefox, WebKit and real mobile Safari/Chrome need additional verification. The editor is intentionally lightweight today and does not yet provide CodeMirror-level language services.
+| Phone | Editor | Dark mode |
+| --- | --- | --- |
+| ![Phone dashboard](assets/screenshots/v1.0.0/home-mobile.png) | ![Mobile editor](assets/screenshots/v1.0.0/editor-mobile.png) | ![Dark editor](assets/screenshots/v1.0.0/practice-dark-mobile.png) |
 
-## Contributing
+## Execution and privacy
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Useful contributions include original beginner exercises, independently validated tests, accessibility fixes, documentation and reproducible bug reports. Do not publish third-party statements or solutions without a clear redistribution basis.
+The browser downloads xcc-wasm from the same site on first use. A sandboxed frame hosts a Worker with disposable program instances, streams and temporary files. The supported single-file C subset differs from desktop C11 toolchains. See [runtime notes](docs/runtime.md) for limits and known input differences.
 
-## License
+The local judge compares actual stdout, normalizes line endings and allows one optional final newline. Spaces still matter. Local cases are visible and cannot enforce which algorithm was used. Reference programs are also checked with GCC and Clang in C11 mode.
 
-Project code is MIT. Question content, source archives and third-party runtime assets retain their own provenance and licenses.
+Drafts, progress, review lists and preferences stay in the current browser. The settings page accepts v1 and v2 JSON backups. If another tab changes a record, export your local changes before reloading.
+
+## Development
+
+Use Node.js 24, npm, Python 3.12, GCC and Clang. On Windows, Ubuntu under WSL can run the native validator.
+
+~~~sh
+npm ci
+npm run dev
+~~~
+
+Use the printed URL with the path `/c-path/`. Run `npm run catalog` after changing question data. The dev, test, typecheck and build commands regenerate the index automatically.
+
+~~~sh
+npm run audit:bank
+npm run audit:formal
+npm run audit:licenses
+npm run validate:originals
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium firefox webkit
+npm run test:e2e
+npm run preview
+~~~
+
+Playwright starts its own production preview on port 4173. Set `PLAYWRIGHT_PORT` to select another test port. Serve `dist/` over HTTP at `/c-path/`. Run `python tools/package_site.py` for a checked ZIP and SHA-256 manifest. Only a validated push to main is eligible for Pages deployment.
+
+[Contributing](CONTRIBUTING.md) · [Architecture](docs/architecture.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [MIT](LICENSE)
+
+C·Path is independent of Zhejiang University, PAT and course providers.

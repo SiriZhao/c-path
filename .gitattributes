@@ -12,3 +12,4 @@
 *.yml text eol=lf
 *.wasm binary
 *.png binary
+public/sandrun/XCC-LICENSE text eol=lf
