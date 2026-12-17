@@ -1,0 +1,29 @@
+name: 功能建议 · Feature request
+description: 描述学习中的困难，以及希望 C·Path 如何改进。
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出课程、练习工具和学习流程的改进建议。新题构思请选「投稿练习」。
+        反馈会公开，请使用虚构示例，省去个人资料和完整解答。
+  - type: textarea
+    id: need
+    attributes:
+      label: 谁在什么场景下遇到了困难
+      placeholder: 例如在手机上对照多行输出时，初学者很难找到第一处多余的空格。
+    validations:
+      required: true
+  - type: textarea
+    id: interaction
+    attributes:
+      label: 希望怎样操作，看到什么结果
+      description: 用一个具体操作说明改进后的学习体验，也可附上判断改进是否有效的方法。
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: 补充示例或依据
+      description: 可附上最小示例、公开资料链接或去除个人信息的示意图。

@@ -9,7 +9,8 @@
 1. 基础题改 [foundations.py](../tools/content/foundations.py)，数据结构与综合题改 [advanced.py](../tools/content/advanced.py)。新增一个任务定义，并在对应模块的生成入口注册。运行对应脚本更新 JSON，在提交中同时包含源定义及生成结果。
 2. 先手算固定结果，或用独立 Python 规格生成期望值，然后另外编写可独立编译的 C 解。不要运行参考解回填判题数据。若新增独立集合，使用 `src/data/originals-<slug>.json`，将其独立校核接入 `tools/audit_formal_questions.py`。旧两卷由 `check_basics.py` 与 `check_advanced.py` 复核。
 3. 用至少两组可读样例展示格式。样例输入须与测试逐字节一致。普通题至少五组不同输入，覆盖最小、最大、重复、零、负数、空白或精度边界中的适用项。无输入的固定输出题仅用一组。为容易漏判的错误在 [原生验证器](../tools/validate_originals.py) 中增加独立差分或变异点。变异体必须编译并正常退出，由错误输出触发判错。
-4. 运行下方所有命令。检查手机与桌面题面、编辑和失败反馈。保留稳定 ID。更改测试或题意时更新 `testVersion`，避免使原有正确草稿失效。
+4. 执行 `node tools/public-guide.mjs`，提交更新后的首页和[练习目录](exercises.md)。`node tools/public-guide.mjs --check` 会核对课程、题目深链接和本地文档路径。
+5. 运行下方所有命令。检查手机与桌面题面、编辑和失败反馈。保留稳定 ID。更改测试或题意时更新 `testVersion`，避免使原有正确草稿失效。
 
 ## 字段约定
 

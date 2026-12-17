@@ -29,6 +29,7 @@ jobs:
       - run: npm ci
       - run: npm run audit:bank
       - run: npm run audit:formal
+      - run: node tools/public-guide.mjs --check
       - run: node tools/licenses.mjs --check
       - run: npm run typecheck
       - run: npm test

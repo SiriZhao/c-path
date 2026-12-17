@@ -1,6 +1,6 @@
-# C·Path
+# C·Path 使用指南
 
-[在线站点](https://sirizhao.github.io/c-path/) · [English](README.md) · [验收记录](docs/qa-status.md)
+[仓库首页](README.md) · [进入学习台](https://sirizhao.github.io/c-path/) · [English](README.en.md) · [验收记录](docs/qa-status.md)
 
 C·Path 是中文 C 语言学习工作台。学生可以在浏览器里改示例、写程序、看诊断、再提交本地测试。无需账号、密钥或安装编译器。下图和数据对应本仓库的 **1.0.0**，线上版本取决于最近一次 Pages 部署。
 
@@ -8,8 +8,8 @@ C·Path 是中文 C 语言学习工作台。学生可以在浏览器里改示例
 
 ## 第一次使用
 
-1. 选择 **查看本章讲解**，运行两行输出的示例，试着去掉第一个换行符。
-2. 打开 **Hello, C·Path!**，点 **运行**。起始程序会输出 `Hello, C!`，和目标问候语有一点不同。
+1. 打开[第一章讲解](https://sirizhao.github.io/c-path/#/courses/chapter-1)，运行两行输出的示例，试着去掉第一个换行符。
+2. 打开 [Hello, C·Path!](https://sirizhao.github.io/c-path/#/practice/orig-hello-world)，点 **运行**。起始程序会输出 `Hello, C!`，和目标问候语有一点不同。
 3. 点 **提交本地测试**，展开第一处差异。修改引号内的文字后再试。卡住时逐条看提示，做完再打开思路与参考解。
 4. 选择 **下一题**。想回头做的题可以标记复习。下次打开学习台会根据上次位置和已完成的题目推荐练习。
 
@@ -49,6 +49,7 @@ npm run dev
 ~~~sh
 npm run audit:bank
 npm run audit:formal
+node tools/public-guide.mjs --check
 npm run audit:licenses
 npm run validate:originals
 npm run typecheck

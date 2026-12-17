@@ -1,0 +1,38 @@
+name: 投稿练习 · Exercise proposal
+description: 讨论一道新练习的学习目标、原创性和验证方法。
+title: "[投稿] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先在[题库](https://sirizhao.github.io/c-path/#/bank)查找相似题，再看[投稿规范](https://github.com/SiriZhao/c-path/blob/main/docs/question-authoring.md)。
+        这里讨论构思即可。请勿公开学生作业、完整答案或未经授权的题面。
+  - type: input
+    id: goal
+    attributes:
+      label: 章节与学习目标
+      placeholder: 例如字符串，理解如何在扫描文本时保留连续空格
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: 任务构思与区别
+      description: 学生会读入什么、需要做什么判断、输出什么？与现有练习相比多练到了哪一步？
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: 怎么验证
+      description: 给一组可手算的输入和期望输出，再指出一个容易遗漏的边界。
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 内容来源
+      description: 自己设计的填“原创”。改编内容请提供可核验的来源和再分发许可链接。
+    validations:
+      required: true

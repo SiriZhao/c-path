@@ -77,4 +77,4 @@ node tools/measure.mjs release-after .qa-artifact/release-preview
 
 Windows 原生验证可在仓库根目录执行 `wsl -d Ubuntu-24.04 -- python3 tools/validate_originals.py`。浏览器测试时本机设置 `PLAYWRIGHT_PORT=4273`。复测旧版时在独立目录检出 `770cd2b` 并按对应锁文件安装构建，把旧 dist 放入当前项目的 `.qa-artifact/baseline-dist`，再执行 `node tools/measure.mjs release-before .qa-artifact/baseline-dist`。
 
-[工作流](../.github/workflows/pages.yml) 已在本地解析并核对部署依赖和权限。公开 Pages 只读访问返回 HTTP 200，入口仍为 `index-CEzQKJB2.js`，远程 HEAD 为 `770cd2b`。未推送、未触发远程 Actions、未部署新版。Android 和 iOS 实机仍为 `NOT_VERIFIED`。浏览器使用的单文件 C 子集和数值输入 EOF 差异见[运行器说明](runtime.md)。
+[工作流](../.github/workflows/pages.yml) 已在本地解析并核对部署依赖和权限。此记录截取于推送前，当时 Pages 返回 HTTP 200，入口为 `index-CEzQKJB2.js`，远程 HEAD 为 `770cd2b`。后续构建与部署状态见 [GitHub Actions](https://github.com/SiriZhao/c-path/actions/workflows/pages.yml?query=branch%3Amain) 和 [Pages 部署历史](https://github.com/SiriZhao/c-path/deployments/github-pages)。Android 和 iOS 实机仍为 `NOT_VERIFIED`。浏览器使用的单文件 C 子集和数值输入 EOF 差异见[运行器说明](runtime.md)。
