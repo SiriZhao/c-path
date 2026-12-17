@@ -3,11 +3,13 @@ import { exportProgress, importProgress, loadProgress, recordLearningEvent, save
 import { EMPTY_PROGRESS } from '../types'
 
 const memory = new Map<string, string>()
-Object.defineProperty(globalThis, 'localStorage', { value: {
-  clear: () => memory.clear(),
-  getItem: (key: string) => memory.get(key) ?? null,
-  setItem: (key: string, value: string) => memory.set(key, value),
-} })
+Object.defineProperty(globalThis, 'localStorage', {
+  value: {
+    clear: () => memory.clear(),
+    getItem: (key: string) => memory.get(key) ?? null,
+    setItem: (key: string, value: string) => memory.set(key, value),
+  },
+})
 
 describe('learning progress storage', () => {
   beforeEach(() => localStorage.clear())
@@ -25,13 +27,28 @@ describe('learning progress storage', () => {
     expect(() => importProgress(JSON.stringify({ version: 9 }))).toThrow()
   })
   it('sanitizes malformed collections and deduplicates completion records', () => {
-    const value = importProgress(JSON.stringify({ version: 1, completed: ['pat-2_0', 'pat-2_0', 42], code: { 'pat-2_0': 3, ok: 'int main(){}' }, attempts: { 'pat-2_0': 2.8, bad: -1 } }))
+    const value = importProgress(
+      JSON.stringify({
+        version: 1,
+        completed: ['pat-2_0', 'pat-2_0', 42],
+        code: { 'pat-2_0': 3, ok: 'int main(){}' },
+        attempts: { 'pat-2_0': 2.8, bad: -1 },
+      }),
+    )
     expect(value.completed).toEqual(['pat-2_0'])
     expect(value.code).toEqual({ ok: 'int main(){}' })
     expect(value.attempts).toEqual({ 'pat-2_0': 2 })
   })
   it('migrates v1 records without losing code or completion', () => {
-    const migrated = importProgress(JSON.stringify({ version: 1, completed: ['pat-2_0'], code: { 'pat-2_0': 'draft' }, attempts: { 'pat-2_0': 3 }, theme: 'dark' }))
+    const migrated = importProgress(
+      JSON.stringify({
+        version: 1,
+        completed: ['pat-2_0'],
+        code: { 'pat-2_0': 'draft' },
+        attempts: { 'pat-2_0': 3 },
+        theme: 'dark',
+      }),
+    )
     expect(migrated.version).toBe(2)
     expect(migrated.code['pat-2_0']).toBe('draft')
     expect(migrated.states['pat-2_0']).toBe('self-completed')

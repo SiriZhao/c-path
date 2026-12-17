@@ -1,0 +1,485 @@
+.workspace {
+  width: min(1600px, 96%);
+  margin: auto;
+  height: calc(100dvh - 65px);
+  min-height: 630px;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 16px;
+}
+.crumbs,
+.crumbs small,
+.meta,
+.toolbar,
+.toolbar strong,
+.runbar,
+.statusline,
+.sample span,
+.success,
+.symbols {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.crumbs {
+  padding: 10px 0;
+  font-size: 0.89rem;
+}
+.crumbs .actions {
+  margin-left: auto;
+  gap: 20px;
+}
+.crumbs button.plain,
+.crumbs > a {
+  color: var(--muted);
+}
+.crumbs button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.crumbs .next {
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+}
+.mobile-tabs,
+.symbols {
+  display: none;
+}
+.panes {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: minmax(0, var(--left)) 16px minmax(0, 1fr);
+}
+.divider {
+  cursor: col-resize;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+}
+.divider:after {
+  content: '';
+  height: 45px;
+  width: 4px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.divider:hover:after {
+  background: var(--accent);
+}
+.problem {
+  overflow: auto;
+  overflow-wrap: anywhere;
+  line-height: 1.76;
+  padding: 23px 26px;
+  scrollbar-width: thin;
+}
+.problem h1 {
+  font-size: 1.38rem;
+  margin: 12px 0 6px;
+}
+.problem h3 {
+  margin: 18px 0 3px;
+  font-size: 0.97rem;
+}
+.meta {
+  color: var(--muted);
+  font-size: 0.86rem;
+  align-items: baseline;
+}
+.problem .statement {
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+  margin-top: 18px;
+  font-size: 1rem;
+}
+.example {
+  margin: 15px 0;
+}
+.example h3,
+.hints .heading h3 {
+  margin: 0;
+}
+.example .heading {
+  margin-bottom: 7px;
+  min-height: 34px;
+}
+.example button.plain {
+  min-height: 30px;
+}
+.sample,
+.diff {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--soft);
+  border-radius: 7px;
+}
+.sample > div {
+  padding: 8px 13px 11px;
+}
+.sample > div + div {
+  border-left: 1px solid var(--line);
+}
+.sample span {
+  color: var(--muted);
+  font-size: 0.83rem;
+  min-height: 30px;
+  justify-content: space-between;
+}
+.sample pre {
+  padding: 0;
+}
+.sample .plain {
+  color: var(--muted);
+  width: 30px;
+}
+.hints {
+  border-top: 1px solid var(--line);
+  padding: 17px 0;
+}
+.hints p {
+  margin-bottom: 12px;
+}
+.hints p b {
+  color: var(--accent);
+}
+.work {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto minmax(173px, 33%);
+  padding: 0;
+  overflow: hidden;
+}
+.editor {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.editor-node {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.editor-node:focus-within {
+  box-shadow: inset 3px 0 var(--accent);
+}
+.toolbar {
+  padding: 5px 15px 5px 20px;
+  border-bottom: 1px solid var(--line);
+  gap: 4px;
+}
+.toolbar strong {
+  font: 600 0.91rem var(--mono);
+  gap: 8px;
+}
+.toolbar svg {
+  color: var(--accent);
+}
+.toolbar small {
+  margin-right: auto;
+  margin-left: 10px;
+  font-size: 0.8rem;
+}
+.toolbar button {
+  background: none;
+  padding: 0;
+  width: 35px;
+  min-height: 34px;
+  border: 0;
+}
+.toolbar button svg {
+  color: var(--muted);
+}
+.statusline {
+  font-size: 0.78rem;
+  color: var(--muted);
+  justify-content: space-between;
+  padding: 4px 16px 8px;
+}
+.runbar {
+  border-block: 1px solid var(--line);
+  background: var(--soft);
+  padding: 11px 17px;
+  flex-wrap: wrap;
+}
+.runbar button {
+  white-space: nowrap;
+}
+.runbar button:last-child:not(:first-child) {
+  margin-left: auto;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.runbar .stop {
+  color: var(--error);
+  border-color: currentColor;
+}
+.console {
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
+  font-size: 0.89rem;
+  min-height: 0;
+}
+.input-label,
+.out {
+  padding: 16px 18px;
+  min-width: 0;
+  min-height: 0;
+}
+.input-label {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  gap: 9px;
+  font-weight: 500;
+}
+.input-label textarea {
+  resize: none;
+  flex: 1;
+  min-height: 60px;
+  font: 0.9rem/1.55 var(--mono);
+  padding: 9px;
+  background: var(--soft);
+}
+.out {
+  overflow: auto;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+}
+.out p {
+  color: var(--muted);
+  margin: 8px 0;
+}
+.out pre {
+  margin: 6px 0;
+}
+.out .plain {
+  min-height: 26px;
+}
+.out details {
+  border-top: 1px solid var(--line);
+  margin-top: 5px;
+}
+.out summary {
+  padding: 6px 0;
+  font-size: 0.84rem;
+}
+.out .failed {
+  color: var(--error);
+}
+.success {
+  color: var(--accent);
+  padding: 8px 0;
+  flex-wrap: wrap;
+}
+.success a {
+  margin-left: auto;
+}
+.diff {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 8px;
+  gap: 8px;
+  color: var(--muted);
+}
+.diff pre {
+  color: var(--ink);
+  padding: 2px;
+  text-decoration: underline dotted var(--muted);
+  text-underline-offset: 4px;
+}
+@media (max-width: 1060px) {
+  .problem {
+    padding: 17px;
+  }
+  .runbar {
+    padding: 9px;
+    gap: 7px;
+  }
+  .runbar button,
+  .runbar button.primary {
+    padding: 7px 10px;
+  }
+  .input-label,
+  .out {
+    padding: 12px;
+  }
+  .work {
+    grid-template-rows: minmax(0, 1fr) auto minmax(185px, 38%);
+  }
+  .diff {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 850px) {
+  .workspace {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .crumbs {
+    padding: 3px 3%;
+    font-size: 0.82rem;
+    gap: 4px;
+  }
+  .crumbs small,
+  .crumbs svg:not(.lucide-arrow-left),
+  .symbols::-webkit-scrollbar {
+    display: none;
+  }
+  .crumbs .actions {
+    gap: 10px;
+    justify-content: end;
+  }
+  .crumbs .next {
+    padding-left: 8px;
+  }
+  .crumbs button.plain {
+    font-size: 0.82rem;
+    min-width: 0;
+  }
+  .mobile-tabs {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .mobile-tabs button {
+    border: none;
+    background: none;
+    border-radius: 0;
+    flex: 1;
+    color: var(--muted);
+  }
+  .mobile-tabs button[aria-pressed='true'] {
+    box-shadow: inset 0 -3px var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .panes {
+    display: block;
+  }
+  .divider,
+  .tab-0 .work,
+  .tab-1 .problem,
+  .tab-2 .problem,
+  .tab-2 .editor,
+  .tab-1 .out,
+  .tab-2 .input-label {
+    display: none;
+  }
+  .panes .panel {
+    border: 0;
+    border-radius: 0;
+  }
+  .panes .work {
+    overflow: visible;
+    grid-template-rows: auto auto auto;
+  }
+  .problem {
+    padding: 16px 5% 50px;
+  }
+  .problem button.plain {
+    min-height: 42px;
+  }
+  .editor {
+    height: max(315px, calc(100dvh - 378px));
+  }
+  .editor .cm-editor {
+    font-size: 1rem;
+  }
+  .toolbar {
+    padding: 0 7px 0 15px;
+    gap: 0;
+  }
+  .toolbar button {
+    min-height: 44px;
+    width: 42px;
+  }
+  .toolbar small {
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+  .symbols {
+    display: flex;
+    background: var(--soft);
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0;
+  }
+  .symbols button {
+    padding: 3px 10px;
+    background: none;
+    border: none;
+    font: 1rem var(--mono);
+    white-space: nowrap;
+    flex: none;
+    min-height: 40px;
+    min-width: 39px;
+  }
+  .statusline span + span {
+    display: none;
+  }
+  .console {
+    display: block;
+  }
+  .input-label textarea {
+    font-size: 1rem;
+  }
+  .input-label {
+    border: none;
+  }
+  .runbar {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    gap: 6px;
+    padding: 8px 3%;
+  }
+  .runbar button,
+  .runbar button.primary {
+    padding: 8px;
+    gap: 5px;
+    font-size: 0.86rem;
+  }
+  .runbar button:last-child svg {
+    display: none;
+  }
+  .tab-1 .runbar {
+    grid-row: 3;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .tab-2 .runbar {
+    top: 46px;
+    bottom: auto;
+  }
+  .tab-2 .out {
+    min-height: 55dvh;
+    padding: 16px;
+  }
+  .out summary {
+    padding: 12px 0;
+  }
+  .diff {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 365px) {
+  .runbar button,
+  .runbar button.primary {
+    padding-inline: 5px;
+  }
+  .crumbs .actions {
+    gap: 6px;
+  }
+  .crumbs .next {
+    padding: 0;
+    border: 0;
+  }
+  .crumbs > a svg,
+  .runbar svg {
+    display: none;
+  }
+}
