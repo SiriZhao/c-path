@@ -1,31 +1,48 @@
 {
   "name": "c-path",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc -p tsconfig.check.json",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "audit:bank": "python tools/audit_question_bank.py",
     "validate:originals": "python tools/validate_originals.py",
-    "audit:formal": "python tools/audit_formal_questions.py"
+    "audit:formal": "python -X utf8 tools/audit_formal_questions.py",
+    "catalog": "node tools/catalog.mjs",
+    "measure": "node tools/measure.mjs",
+    "predev": "npm run catalog",
+    "prebuild": "npm run catalog",
+    "pretypecheck": "npm run catalog",
+    "pretest": "npm run catalog",
+    "preview": "vite preview",
+    "screenshots": "node tools/screenshots.mjs",
+    "audit:licenses": "node tools/licenses.mjs --check"
   },
   "dependencies": {
-    "@browserrun/sandrun": "0.4.0",
-    "@vitejs/plugin-react": "6.2.1",
+    "@codemirror/autocomplete": "6.20.4",
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-cpp": "6.0.3",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.3",
+    "@lezer/highlight": "1.2.5",
     "lucide-react": "1.67.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "typescript": "7.0.2",
-    "vite": "8.3.5"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",
+    "@types/node": "24.19.5",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "prettier": "3.10.3",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
     "vitest": "5.1.0"
   }
 }

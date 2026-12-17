@@ -9,3 +9,8 @@ test-results
 playwright-report
 .validation-tmp
 .qa-artifact
+
+.serena/
+src/data/generated/
+__pycache__/
+debug.log
