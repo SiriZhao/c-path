@@ -93,7 +93,7 @@ function outputBuffer(limit) {
   }
 }
 
-async function compile(source, dataBase, tableBase) {
+function compile(source, dataBase, tableBase) {
   // Compiler, flags, linker layout and runtime version are immutable for
   // this Worker. Never cache a libc instance, filesystem or user memory.
   if (source === lastBuild?.source) return lastBuild
@@ -138,7 +138,9 @@ async function compile(source, dataBase, tableBase) {
   if (!dataEnd || !tableEnd || dataEnd > 32 * MiB || tableEnd > 65536) {
     return { diagnostics: 'main.c: invalid or excessive static storage' }
   }
-  const module = await WebAssembly.compile(fs.readFile('/program.wasm'))
+  // Keep per-program compilation in the same Worker task, avoiding another
+  // async handoff during a warm run. The host still enforces the deadline.
+  const module = new WebAssembly.Module(fs.readFile('/program.wasm'))
   lastBuild = { source, module, dataEnd, tableEnd, diagnostics: diagnostics.read() }
   return lastBuild
 }
@@ -216,7 +218,7 @@ function inputImports(runtime) {
   return { ...runtime, scanf, fscanf }
 }
 
-async function execute({ source, input, limit }) {
+function execute({ source, input, limit }) {
   const out = outputBuffer(limit)
   const err = outputBuffer(limit)
   let remaining = limit
@@ -251,7 +253,7 @@ async function execute({ source, input, limit }) {
 
   const brk = runtime.sbrk(0)
   const table = runtime.__indirect_function_table
-  const build = await compile(source, (brk + 15) & ~15, table.length)
+  const build = compile(source, (brk + 15) & ~15, table.length)
   const fail = (diagnostic) => ({
     status: 'COMPILATION_ERROR',
     exitCode: null,
@@ -302,7 +304,7 @@ self.onmessage = async ({ data }) => {
       ])
       self.postMessage({ type: 'ready' })
     } else if (data.type === 'execute') {
-      self.postMessage({ type: 'done', result: await execute(data) })
+      self.postMessage({ type: 'done', result: execute(data) })
     }
   } catch (error) {
     self.postMessage({ type: 'failed', detail: String(error) })

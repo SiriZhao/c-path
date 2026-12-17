@@ -1,8 +1,18 @@
 # C·Path 1.0.0 验收记录
 
+## 公开站点
+
+[主分支构建、三浏览器测试与 Pages 部署](https://github.com/SiriZhao/c-path/actions/workflows/pages.yml?query=branch%3Amain) · [当前本地生产包哈希](verification/site.json)
+
+首次推送的 [Linux 验收](https://github.com/SiriZhao/c-path/actions/runs/50059748705) 拦下了三个 WebKit 失败。两种尺寸在首屏切题时仍显示学习台，另一次在第 4 章遇到编译阶段超时。路由现在在首次布局时订阅并重新读取地址。隔离 Worker 内的小型程序模块改为同步构建，减少异步等待，保留原编译和执行时限。超时发生的具体环节未由跟踪记录证实。
+
+新增了首屏立即点击练习的回归测试，五种配置合计 95 项。修订后本机 WebKit 桌面及移动仿真的学习流程专项复测 8/8 通过。下文的 90 项结果、性能样本与包体数据对应修订前的本地候选版本，最新推送请查看上方工作流的实际结果。
+
+## 首次推送前的本地基线
+
 2026-12-17，本地生产构建通过。基线为 `770cd2b`，全套浏览器测试从 `6d87a53` 的干净 Git 归档安装、构建、执行。应用源码树为 `b8605bef4e79e7fc44701136e0c5f0f57e85c880`。后续整理文档、截图、打包及校验工具，并将随站点分发的 xcc 许可证固定为 LF 换行。
 
-[逐项统计与题库哈希](verification/validation.json) · [性能原始样本](verification/benchmark.json) · [静态包与文件哈希](verification/site.json) · [截图](../assets/screenshots/v1.0.0/)
+[逐项统计与题库哈希](verification/validation.json) · [性能原始样本](verification/benchmark.json) · [当时的静态包哈希](verification/site-552c158.json) · [截图](../assets/screenshots/v1.0.0/)
 
 ## 本地验收
 

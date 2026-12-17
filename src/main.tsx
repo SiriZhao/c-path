@@ -1,4 +1,4 @@
-import { Component, type ReactNode, lazy, Suspense, useEffect, useState } from 'react'
+import { Component, type ReactNode, lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Moon, Sun, CircleHelp, Settings, Menu, X } from 'lucide-react'
 import { LearningProvider, useLearning } from './lib/learning'
@@ -56,7 +56,7 @@ function App() {
   const query = new URLSearchParams(search)
   const entry = byId.get(id)
   const dark = progress.theme === 'dark'
-  useEffect(() => {
+  useLayoutEffect(() => {
     const changed = () => {
       setOpen(false)
       setHash(location.hash)
@@ -64,6 +64,9 @@ function App() {
       document.querySelector('main')?.focus({ preventScroll: true })
     }
     window.addEventListener('hashchange', changed)
+    // Navigation can finish between the initial render and subscription.
+    // Reconcile once, leaving the bank's in-page replaceState updates alone.
+    setHash(location.hash)
     return () => window.removeEventListener('hashchange', changed)
   }, [])
   useEffect(() => {

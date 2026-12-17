@@ -146,7 +146,12 @@ export default function Course({ id }: { id?: string }) {
                   <pre>
                     {result.status === 'OK'
                       ? result.stdout || '运行成功，无输出'
-                      : [result.message, result.compileDiagnostics, result.stderr, result.detail]
+                      : [
+                          result.message,
+                          result.compileDiagnostics,
+                          result.stderr,
+                          result.detail !== result.message && result.detail,
+                        ]
                           .filter(Boolean)
                           .join('\n')}
                   </pre>

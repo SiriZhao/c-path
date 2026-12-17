@@ -1,6 +1,22 @@
 import { expect, test } from '@playwright/test'
 import { open, write, button, sum } from './helpers'
 
+test('navigation during the first render opens the requested exercise', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (window !== window.top || location.hash) return
+    const observer = new MutationObserver(() => {
+      const first = document.querySelector<HTMLAnchorElement>('main a[href^="#/practice/"]')
+      if (!first) return
+      observer.disconnect()
+      first.click()
+    })
+    observer.observe(document, { subtree: true, childList: true })
+  })
+  await page.goto('./')
+  await expect(page).toHaveURL(/#\/practice\/orig-hello-world$/)
+  await expect(page.locator('.problem h1')).toHaveText('Hello, C·Path!')
+})
+
 test('all runnable lessons agree with worked results and traces', async ({ page }) => {
   test.setTimeout(120000)
   const expected = [
