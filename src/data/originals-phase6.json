@@ -4,39 +4,39 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "三个整数绝对值不超过 100000。",
+    "constraints": "三个整数的绝对值都不超过 100000。",
     "id": "orig-sum-three-integers",
-    "title": "三个整数求和",
-    "chapter": "变量、运算符和表达式",
+    "title": "用复合赋值记录三笔收支",
+    "chapter": "变量与表达式",
     "topics": [
-      "scanf",
-      "整数运算",
-      "表达式"
+      "复合赋值",
+      "累加器",
+      "变量"
     ],
     "difficulty": "入门",
-    "statement": "读取三个整数，输出它们的总和。",
+    "statement": "期初余额为 0，接下来三笔收支中正数表示收入，负数表示支出。试用 += 逐笔更新余额，计算最终余额。",
     "inputFormat": "一行包含三个整数。",
-    "outputFormat": "输出三个整数的和，单独占一行。",
+    "outputFormat": "输出最后的余额，允许为负数。",
     "examples": [
       {
         "input": "1 2 3\n",
-        "output": "6"
+        "output": "6\n"
       },
       {
         "input": "-5 0 8\n",
-        "output": "3"
+        "output": "3\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 scanf 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "把三笔变化按发生顺序列出来。",
+      "只需一个余额变量，初值为 0。",
+      "每次 += 都会在上一次的余额上继续累加。"
     ],
-    "explanation": "这道题通过scanf练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int a,b,c;if(scanf(\"%d%d%d\",&a,&b,&c)!=3)return 1;printf(\"%d\\n\",a+b+c);return 0;}",
+    "explanation": "同一个变量可以先读再写。比如依次输入 −5、0、8，余额从 0 到 −5，停在 −5，再到 3。+= 能把读取、加法和写回合在一条语句里。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    if (scanf(\"%d %d %d\", &a, &b, &c) != 3) return 1;\n    int balance = 0;\n    balance += a;\n    balance += b;\n    balance += c;\n    printf(\"%d\\n\", balance);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -62,11 +62,16 @@
         "id": "case-5",
         "input": "-100000 1 100000\n",
         "expectedOutput": "1\n"
+      },
+      {
+        "id": "case-6",
+        "input": "-100000 -100000 -100000\n",
+        "expectedOutput": "-300000\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "1b2bd8d72892a87178059ccaec23e3032e97fed28ae5e1b2fb77b8a254317045",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -76,12 +81,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
     "constraints": "a、b 的绝对值不超过 1000。",
     "id": "orig-arithmetic-expression",
     "title": "整数表达式计算",
-    "chapter": "变量、运算符和表达式",
+    "chapter": "变量与表达式",
     "topics": [
       "运算符",
       "优先级",
@@ -94,21 +99,21 @@
     "examples": [
       {
         "input": "2 3\n",
-        "output": "7"
+        "output": "7\n"
       },
       {
         "input": "-2 5\n",
-        "output": "39"
+        "output": "39\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 运算符 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "把式子拆成两个平方项和一个乘积项。",
+      "C 中写平方时把变量乘以自己。",
+      "乘法先于加减，最后要减去 a 与 b 的乘积。"
     ],
-    "explanation": "这道题通过运算符练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int a,b;if(scanf(\"%d%d\",&a,&b)!=2)return 1;printf(\"%d\\n\",a*a+b*b-a*b);return 0;}",
+    "explanation": "C 里的 ^ 表示按位异或，不能用来求平方。输入一正一负时，乘积为负，减去它相当于加上它的绝对值。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    printf(\"%d\\n\", a * a + b * b - a * b);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -134,11 +139,21 @@
         "id": "case-5",
         "input": "-100 -20\n",
         "expectedOutput": "8400\n"
+      },
+      {
+        "id": "case-6",
+        "input": "-1000 1000\n",
+        "expectedOutput": "3000000\n"
+      },
+      {
+        "id": "case-7",
+        "input": "0 0\n",
+        "expectedOutput": "0\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "966392e01f56240551ae2d7f94e9785d8511e16e33f518a1453be2ffa73d9b6b",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -148,12 +163,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "输入温度在 -100 到 100 之间。",
+    "constraints": "摄氏温度在 −100 到 100 之间，最多一位小数。",
     "id": "orig-celsius-convert",
     "title": "摄氏温度转换",
-    "chapter": "变量、运算符和表达式",
+    "chapter": "变量与表达式",
     "topics": [
       "浮点数",
       "类型转换",
@@ -166,21 +181,21 @@
     "examples": [
       {
         "input": "0\n",
-        "output": "32.0"
+        "output": "32.0\n"
       },
       {
         "input": "100\n",
-        "output": "212.0"
+        "output": "212.0\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 浮点数 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "先用 0 摄氏度检查常数项。",
+      "声明 double 变量时，scanf 对应的格式是 %lf。",
+      "计算中的 9 和 5 可以写成浮点常量，输出用 %.1f。"
     ],
-    "explanation": "这道题通过浮点数练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){double c;if(scanf(\"%lf\",&c)!=1)return 1;printf(\"%.1f\\n\",c*9.0/5.0+32.0);return 0;}",
+    "explanation": "先求 9 / 5 会得到整数 1。将摄氏温度乘以 9.0 后再除以 5.0，结果保留小数部分。加上 32 得到华氏度，最后才做格式化。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    double c;\n    if (scanf(\"%lf\", &c) != 1) return 1;\n    printf(\"%.1f\\n\", c * 9.0 / 5.0 + 32.0);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -206,11 +221,21 @@
         "id": "case-5",
         "input": "12.3\n",
         "expectedOutput": "54.1\n"
+      },
+      {
+        "id": "case-6",
+        "input": "-100\n",
+        "expectedOutput": "-148.0\n"
+      },
+      {
+        "id": "case-7",
+        "input": "-11.2\n",
+        "expectedOutput": "11.8\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "c9e45b3480090dfc0c139866e34beffcec8eae561da00cbed8b9b581177853a3",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -220,12 +245,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "长和宽不超过 1000。",
+    "constraints": "长和宽均为 1 到 1000 的整数。",
     "id": "orig-rectangle-metrics",
     "title": "矩形的面积与周长",
-    "chapter": "变量、运算符和表达式",
+    "chapter": "变量与表达式",
     "topics": [
       "变量",
       "乘法",
@@ -238,21 +263,21 @@
     "examples": [
       {
         "input": "3 4\n",
-        "output": "12\n14"
+        "output": "12\n14\n"
       },
       {
         "input": "1 8\n",
-        "output": "8\n18"
+        "output": "8\n18\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 变量 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "先分别写出面积和周长的计算式。",
+      "周长含两条长和两条宽。",
+      "让两次输出分别以换行符结束。"
     ],
-    "explanation": "这道题通过变量练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int a,b;if(scanf(\"%d%d\",&a,&b)!=2)return 1;printf(\"%d\\n%d\\n\",a*b,2*(a+b));return 0;}",
+    "explanation": "面积是长乘宽，周长是长与宽之和的两倍。先用括号把长和宽加起来，再乘 2。用长宽不相等的例子能检查漏掉一条边的错误。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    printf(\"%d\\n\", a * b);\n    printf(\"%d\\n\", 2 * (a + b));\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -278,11 +303,16 @@
         "id": "case-5",
         "input": "1000 999\n",
         "expectedOutput": "999000\n3998\n"
+      },
+      {
+        "id": "case-6",
+        "input": "1 1\n",
+        "expectedOutput": "1\n4\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "595712f0da77fb73a8de65fa435b73739e301226c6d1842235b3aee576008102",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -292,12 +322,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "输入在 int 范围内。",
+    "constraints": "−1000000 ≤ n ≤ 1000000。",
     "id": "orig-sign-classification",
     "title": "正数、负数还是零",
-    "chapter": "条件判断与分支结构",
+    "chapter": "条件与分支",
     "topics": [
       "if",
       "比较",
@@ -310,21 +340,21 @@
     "examples": [
       {
         "input": "-3\n",
-        "output": "negative"
+        "output": "negative\n"
       },
       {
         "input": "0\n",
-        "output": "zero"
+        "output": "zero\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 if 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "把数轴沿 0 分成三种情况。",
+      "大于 0 和小于 0 是两个互斥条件。",
+      "前两个判断都不成立时，只剩下 0。"
     ],
-    "explanation": "这道题通过if练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n;if(scanf(\"%d\",&n)!=1)return 1;if(n>0)puts(\"positive\");else if(n<0)puts(\"negative\");else puts(\"zero\");return 0;}",
+    "explanation": "if、else if 和 else 构成一条分支链。命中一个分支后，其余分支不会执行。把 0 单独作为样例，可以检查是否误把它算进正数。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    if (n > 0) puts(\"positive\");\n    else if (n < 0) puts(\"negative\");\n    else puts(\"zero\");\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -343,18 +373,23 @@
       },
       {
         "id": "case-4",
-        "input": "-100000\n",
+        "input": "-1000000\n",
         "expectedOutput": "negative\n"
       },
       {
         "id": "case-5",
         "input": "1\n",
         "expectedOutput": "positive\n"
+      },
+      {
+        "id": "case-6",
+        "input": "1000000\n",
+        "expectedOutput": "positive\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "beb8dd283931ef2f28ecfd2501f19650c35960d4f3cb45c3a772daf6b59c4e43",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -364,12 +399,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "年份在 1 到 9999 之间。",
+    "constraints": "年份在 1 到 9999 之间，统一按题中公历规则计算。",
     "id": "orig-leap-year",
     "title": "判断闰年",
-    "chapter": "条件判断与分支结构",
+    "chapter": "条件与分支",
     "topics": [
       "条件判断",
       "逻辑表达式",
@@ -382,21 +417,21 @@
     "examples": [
       {
         "input": "2000\n",
-        "output": "leap"
+        "output": "leap\n"
       },
       {
         "input": "1900\n",
-        "output": "common"
+        "output": "common\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 条件判断 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "先比较 1900 和 2000，它们都能被 4 和 100 整除。",
+      "能被 400 整除的年份直接符合条件。",
+      "另一条路径需要同时满足能被 4 整除、不能被 100 整除。"
     ],
-    "explanation": "这道题通过条件判断练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int y;if(scanf(\"%d\",&y)!=1)return 1;if(y%400==0||(y%4==0&&y%100!=0))puts(\"leap\");else puts(\"common\");return 0;}",
+    "explanation": "把普通闰年和整百年的特例分开考虑。逻辑与连接同一条路径里的条件，逻辑或连接两条路径。加上括号可以清楚标出各项的归属。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int y;\n    if (scanf(\"%d\", &y) != 1) return 1;\n    int leap = y % 400 == 0 || (y % 4 == 0 && y % 100 != 0);\n    puts(leap ? \"leap\" : \"common\");\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -422,11 +457,26 @@
         "id": "case-5",
         "input": "4\n",
         "expectedOutput": "leap\n"
+      },
+      {
+        "id": "case-6",
+        "input": "1\n",
+        "expectedOutput": "common\n"
+      },
+      {
+        "id": "case-7",
+        "input": "9999\n",
+        "expectedOutput": "common\n"
+      },
+      {
+        "id": "case-8",
+        "input": "2400\n",
+        "expectedOutput": "leap\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "558bdb78dc90d26a9a31f509f5eeda30234946243bc8a4acb53fdb8da927c6a0",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -436,39 +486,39 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "成绩一定在 0 到 100 之间。",
+    "constraints": "0 ≤ s ≤ 100。",
     "id": "orig-score-level",
     "title": "成绩等级",
-    "chapter": "条件判断与分支结构",
+    "chapter": "条件与分支",
     "topics": [
       "if-else",
       "区间判断",
       "比较"
     ],
-    "difficulty": "基础",
+    "difficulty": "入门",
     "statement": "根据百分制成绩输出等级：90–100 为 A，80–89 为 B，60–79 为 C，0–59 为 D。",
     "inputFormat": "输入一个 0 到 100 的整数成绩。",
     "outputFormat": "输出一个大写字母等级。",
     "examples": [
       {
         "input": "100\n",
-        "output": "A"
+        "output": "A\n"
       },
       {
         "input": "90\n",
-        "output": "A"
+        "output": "A\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 if-else 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "先标出每个等级的最低分。",
+      "从最高等级的下限向下检查。",
+      "前面的分支已经排除了更高分数，后面只需判断下限。"
     ],
-    "explanation": "这道题通过if-else练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int s;if(scanf(\"%d\",&s)!=1)return 1;if(s>=90)puts(\"A\");else if(s>=80)puts(\"B\");else if(s>=60)puts(\"C\");else puts(\"D\");return 0;}",
+    "explanation": "按 90、80、60 的顺序比较，命中后就不再向下判断。80 刚好属于 B，79 则进入 C。用每条分界线两侧的分数检查等号。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int s;\n    if (scanf(\"%d\", &s) != 1) return 1;\n    if (s >= 90) puts(\"A\");\n    else if (s >= 80) puts(\"B\");\n    else if (s >= 60) puts(\"C\");\n    else puts(\"D\");\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -494,11 +544,26 @@
         "id": "case-5",
         "input": "59\n",
         "expectedOutput": "D\n"
+      },
+      {
+        "id": "case-6",
+        "input": "0\n",
+        "expectedOutput": "D\n"
+      },
+      {
+        "id": "case-7",
+        "input": "79\n",
+        "expectedOutput": "C\n"
+      },
+      {
+        "id": "case-8",
+        "input": "80\n",
+        "expectedOutput": "B\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "9b51bb342ed868c9a6a105c4be8c9744aaa2c137cea03f949416eefdb0beaa0b",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -508,12 +573,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "每条边不超过 1000。",
+    "constraints": "三个边长均为 1 到 1000 的整数。",
     "id": "orig-triangle-validity",
     "title": "三角形能否成立",
-    "chapter": "条件判断与分支结构",
+    "chapter": "条件与分支",
     "topics": [
       "条件判断",
       "逻辑运算",
@@ -526,21 +591,21 @@
     "examples": [
       {
         "input": "3 4 5\n",
-        "output": "yes"
+        "output": "yes\n"
       },
       {
         "input": "1 2 3\n",
-        "output": "no"
+        "output": "no\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 条件判断 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "观察 1、2、3 这三条线段能否围出面积。",
+      "相加恰好等于第三边时，只能排成直线。",
+      "分别尝试三种两边之和，用逻辑与连接三个条件。"
     ],
-    "explanation": "这道题通过条件判断练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int a,b,c;if(scanf(\"%d%d%d\",&a,&b,&c)!=3)return 1;puts(a+b>c&&a+c>b&&b+c>a?\"yes\":\"no\");return 0;}",
+    "explanation": "题目没有保证最长边在最后。分别把每条边作为被比较的一边，只有三次都严格大于才成立。把同一组边换序后结论应该不变。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    if (scanf(\"%d %d %d\", &a, &b, &c) != 3) return 1;\n    int ok = a + b > c && a + c > b && b + c > a;\n    puts(ok ? \"yes\" : \"no\");\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -566,11 +631,26 @@
         "id": "case-5",
         "input": "10 6 8\n",
         "expectedOutput": "yes\n"
+      },
+      {
+        "id": "case-6",
+        "input": "5 2 2\n",
+        "expectedOutput": "no\n"
+      },
+      {
+        "id": "case-7",
+        "input": "1 8 7\n",
+        "expectedOutput": "no\n"
+      },
+      {
+        "id": "case-8",
+        "input": "1 1 1\n",
+        "expectedOutput": "yes\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "5a37f0fb38f47dbf3c258a1d5eb7cf1e0b32311ad5ea564082bf24ce7e6fc549",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -580,12 +660,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "n 不超过 10000，结果在 long long 范围内。",
+    "constraints": "1 ≤ n ≤ 10000。",
     "id": "orig-sum-to-n",
     "title": "从 1 加到 n",
-    "chapter": "循环结构",
+    "chapter": "循环与模拟",
     "topics": [
       "for",
       "累加",
@@ -598,21 +678,21 @@
     "examples": [
       {
         "input": "1\n",
-        "output": "1"
+        "output": "1\n"
       },
       {
         "input": "5\n",
-        "output": "15"
+        "output": "15\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 for 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "需要一个记录当前加数的变量和一个累加器。",
+      "和的初值是 0，每轮加入一个整数。",
+      "最后一次要加上 n，留意循环条件里的等号。"
     ],
-    "explanation": "这道题通过for练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n;if(scanf(\"%d\",&n)!=1)return 1;long long sum=0;for(int i=1;i<=n;i++)sum+=i;printf(\"%lld\\n\",sum);return 0;}",
+    "explanation": "进入第 i 轮前，累加器保存从 1 到 i−1 的和。把 i 加进去后，它正好保存从 1 到 i 的和。把输出放在循环外，避免打印所有中间值。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int sum = 0;\n    for (int i = 1; i <= n; i++) {\n        sum += i;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -638,11 +718,16 @@
         "id": "case-5",
         "input": "10000\n",
         "expectedOutput": "50005000\n"
+      },
+      {
+        "id": "case-6",
+        "input": "2\n",
+        "expectedOutput": "3\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "0179f42f4b220ba823981e564f30186e9f050fe8984d2facb87c74360987ef75",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -652,39 +737,39 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "n 的绝对值不超过 10000。",
+    "constraints": "−10000 ≤ n ≤ 10000。",
     "id": "orig-multiples-of-n",
     "title": "输出 n 的前五个倍数",
-    "chapter": "循环结构",
+    "chapter": "循环与模拟",
     "topics": [
       "for",
       "循环输出",
       "格式化输出"
     ],
     "difficulty": "入门",
-    "statement": "输出 n 的前五个正整数倍数，每个倍数占一行。",
+    "statement": "把 n 分别乘以 1、2、3、4、5，按乘数从小到大输出五个结果。",
     "inputFormat": "输入一个整数 n。",
     "outputFormat": "依次输出 n、2n、3n、4n、5n。",
     "examples": [
       {
         "input": "3\n",
-        "output": "3\n6\n9\n12\n15"
+        "output": "3\n6\n9\n12\n15\n"
       },
       {
         "input": "-2\n",
-        "output": "-2\n-4\n-6\n-8\n-10"
+        "output": "-2\n-4\n-6\n-8\n-10\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 for 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "列出 3、6、9、12、15 对应的乘数。",
+      "让一个计数变量从 1 变化到 5。",
+      "每轮输出乘积并换行，即使结果是 0 也不跳过。"
     ],
-    "explanation": "这道题通过for练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n;if(scanf(\"%d\",&n)!=1)return 1;for(int i=1;i<=5;i++)printf(\"%d\\n\",n*i);return 0;}",
+    "explanation": "这里控制循环的是乘数，与 n 的大小和正负无关。循环体打印一次乘积，重复五次便得到五行。n 为 0 时五行都要保留。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 1; i <= 5; i++) {\n        printf(\"%d\\n\", n * i);\n    }\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -710,11 +795,16 @@
         "id": "case-5",
         "input": "100\n",
         "expectedOutput": "100\n200\n300\n400\n500\n"
+      },
+      {
+        "id": "case-6",
+        "input": "-10000\n",
+        "expectedOutput": "-10000\n-20000\n-30000\n-40000\n-50000\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "2d70b4072622a446c669de83ff51fbc38e413effff6f206e607fa3413e278633",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -724,39 +814,39 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "n 不超过 100000。",
+    "constraints": "1 ≤ n ≤ 100000。",
     "id": "orig-count-even",
     "title": "统计 1 到 n 的偶数个数",
-    "chapter": "循环结构",
+    "chapter": "循环与模拟",
     "topics": [
       "for",
       "计数器",
       "取模"
     ],
-    "difficulty": "基础",
+    "difficulty": "入门",
     "statement": "统计 1 到 n 中有多少个偶数。",
     "inputFormat": "输入一个正整数 n。",
     "outputFormat": "输出偶数的数量。",
     "examples": [
       {
         "input": "1\n",
-        "output": "0"
+        "output": "0\n"
       },
       {
         "input": "2\n",
-        "output": "1"
+        "output": "1\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 for 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "先标出 1 到 7 中要统计的数。",
+      "找到的第一个偶数是 2，后面每次增加 2。",
+      "扫描到 n 时仍要检查它，累加器每次只增加 1。"
     ],
-    "explanation": "这道题通过for练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n,count=0;if(scanf(\"%d\",&n)!=1)return 1;for(int i=1;i<=n;i++)if(i%2==0)count++;printf(\"%d\\n\",count);return 0;}",
+    "explanation": "让循环变量依次走过 2、4、6 等偶数，每轮计数一次。若 n 为 1 就没有符合条件的数。也可用 n 除以 2 的整数商检查计数。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int count = 0;\n    for (int i = 2; i <= n; i += 2) count++;\n    printf(\"%d\\n\", count);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -782,11 +872,16 @@
         "id": "case-5",
         "input": "100\n",
         "expectedOutput": "50\n"
+      },
+      {
+        "id": "case-6",
+        "input": "100000\n",
+        "expectedOutput": "50000\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "db3ad3cea9a4be82b9de745ba12c5be0e6c01affb442940da7deac76b6627dad",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -796,12 +891,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "n 不超过 10^9。",
+    "constraints": "0 ≤ n ≤ 1000000000。",
     "id": "orig-sum-digits",
     "title": "各位数字之和",
-    "chapter": "循环结构",
+    "chapter": "循环与模拟",
     "topics": [
       "while",
       "取模",
@@ -814,21 +909,21 @@
     "examples": [
       {
         "input": "0\n",
-        "output": "0"
+        "output": "0\n"
       },
       {
         "input": "12345\n",
-        "output": "15"
+        "output": "15\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 while 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "从十进制最右端开始拆数。",
+      "对 10 取余能取出个位，除以 10 能去掉个位。",
+      "循环到原数变为 0，累计每次取出的数字。"
     ],
-    "explanation": "这道题通过while练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n;if(scanf(\"%d\",&n)!=1)return 1;int sum=0;if(n==0)sum=0;while(n>0){sum+=n%10;n/=10;}printf(\"%d\\n\",sum);return 0;}",
+    "explanation": "以 203 为例，依次取到 3、0、2。即使中间取到 0，也应继续检查剩下的数字。原数为 0 时累加器初值就是答案。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int sum = 0;\n    while (n > 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -854,11 +949,21 @@
         "id": "case-5",
         "input": "90807\n",
         "expectedOutput": "24\n"
+      },
+      {
+        "id": "case-6",
+        "input": "1000000000\n",
+        "expectedOutput": "1\n"
+      },
+      {
+        "id": "case-7",
+        "input": "999999999\n",
+        "expectedOutput": "81\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "6cb5c48a2837155cacd4d8cd8bc3e3dc97c0593ce5aacbb10a69566c6c552481",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -868,12 +973,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "n 不超过 10^9。",
+    "constraints": "0 ≤ n ≤ 1000000000。反转后也在本练习环境的 int 范围内。",
     "id": "orig-reverse-number",
     "title": "反转整数",
-    "chapter": "循环结构",
+    "chapter": "循环与模拟",
     "topics": [
       "while",
       "取模",
@@ -886,21 +991,21 @@
     "examples": [
       {
         "input": "0\n",
-        "output": "0"
+        "output": "0\n"
       },
       {
         "input": "1234\n",
-        "output": "4321"
+        "output": "4321\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 while 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "最先取出的个位要成为新数最左侧的数字。",
+      "在一个整数末尾补一位，先将它乘 10。",
+      "把原数的个位追加到结果，再去掉原数的个位。"
     ],
-    "explanation": "这道题通过while练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n;if(scanf(\"%d\",&n)!=1)return 1;int r=0;while(n>0){r=r*10+n%10;n/=10;}printf(\"%d\\n\",r);return 0;}",
+    "explanation": "反转 120 时，结果从 0 到 0、2、21。用整数累积会自然去掉开头的 0。输入上限中只有 1000000000 是十位数，它反转后为 1。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int result = 0;\n    while (n > 0) {\n        result = result * 10 + n % 10;\n        n /= 10;\n    }\n    printf(\"%d\\n\", result);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -926,11 +1031,21 @@
         "id": "case-5",
         "input": "56\n",
         "expectedOutput": "65\n"
+      },
+      {
+        "id": "case-6",
+        "input": "1000000000\n",
+        "expectedOutput": "1\n"
+      },
+      {
+        "id": "case-7",
+        "input": "199999999\n",
+        "expectedOutput": "999999991\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "dd1b333c12585ba93b95e1a81b3343dd5654b04da1c7d8d853eca78d78106eb1",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -940,12 +1055,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "a、b 不超过 1000000。",
+    "constraints": "1 ≤ a, b ≤ 1000000。",
     "id": "orig-gcd",
     "title": "最大公约数",
-    "chapter": "循环控制与函数基础",
+    "chapter": "函数与递归",
     "topics": [
       "函数",
       "循环控制",
@@ -958,21 +1073,21 @@
     "examples": [
       {
         "input": "12 18\n",
-        "output": "6"
+        "output": "6\n"
       },
       {
         "input": "7 13\n",
-        "output": "1"
+        "output": "1\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 函数 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "试用 18 和 12，把较大数换成余数。",
+      "a 与 b 的公约数也能整除 a 除以 b 的余数。",
+      "把下一对参数更新为 b 和余数，直到第二个数为 0。"
     ],
-    "explanation": "这道题通过函数练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint gcd(int a,int b){while(b){int t=a%b;a=b;b=t;}return a;}\nint main(void){int a,b;if(scanf(\"%d%d\",&a,&b)!=2)return 1;printf(\"%d\\n\",gcd(a,b));return 0;}",
+    "explanation": "若 a = qb + r，能整除 a、b 的数一定能整除 r，反过来也成立。两组数的公约数相同。每次余数都小于除数，最后一个非零除数就是答案。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint gcd(int a, int b) {\n    while (b != 0) {\n        int remainder = a % b;\n        a = b;\n        b = remainder;\n    }\n    return a;\n}\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    printf(\"%d\\n\", gcd(a, b));\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -998,11 +1113,21 @@
         "id": "case-5",
         "input": "81 27\n",
         "expectedOutput": "27\n"
+      },
+      {
+        "id": "case-6",
+        "input": "1000000 200000\n",
+        "expectedOutput": "200000\n"
+      },
+      {
+        "id": "case-7",
+        "input": "55 89\n",
+        "expectedOutput": "1\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "0aa67bc2d09a167aba0b87a6df5758fca02d5a3c884472e8654c5103dbebdd5e",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -1012,12 +1137,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "n 在 2 到 100000 之间。",
+    "constraints": "2 ≤ n ≤ 100000。",
     "id": "orig-prime-check",
     "title": "判断素数",
-    "chapter": "循环控制与函数基础",
+    "chapter": "函数与递归",
     "topics": [
       "函数",
       "循环",
@@ -1030,21 +1155,21 @@
     "examples": [
       {
         "input": "2\n",
-        "output": "prime"
+        "output": "prime\n"
       },
       {
         "input": "3\n",
-        "output": "prime"
+        "output": "prime\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 函数 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "素数除了 1 和本身没有别的正因数。",
+      "找到任意一个非平凡因数后可以立即返回。",
+      "因数成对出现，一直试到 i × i 大于 n 才能停。"
     ],
-    "explanation": "这道题通过函数练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint is_prime(int n){for(int i=2;i*i<=n;i++)if(n%i==0)return 0;return 1;}\nint main(void){int n;if(scanf(\"%d\",&n)!=1)return 1;puts(is_prime(n)?\"prime\":\"composite\");return 0;}",
+    "explanation": "若两个因数都大于平方根，乘积就大于 n。所以试除到平方根已足够。等号不能省略，否则可能把 49 当作素数。没有找到因数时才在循环外返回真。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint is_prime(int n) {\n    if (n < 2) return 0;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return 0;\n    }\n    return 1;\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    puts(is_prime(n) ? \"prime\" : \"composite\");\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -1070,11 +1195,31 @@
         "id": "case-5",
         "input": "100\n",
         "expectedOutput": "composite\n"
+      },
+      {
+        "id": "case-6",
+        "input": "49\n",
+        "expectedOutput": "composite\n"
+      },
+      {
+        "id": "case-7",
+        "input": "99991\n",
+        "expectedOutput": "prime\n"
+      },
+      {
+        "id": "case-8",
+        "input": "100000\n",
+        "expectedOutput": "composite\n"
+      },
+      {
+        "id": "case-9",
+        "input": "15\n",
+        "expectedOutput": "composite\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "1c46833511b1b86c69fe759440b89d073ad05bfe13844c0a933162ceefb1b5d0",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -1084,12 +1229,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
     "constraints": "2 ≤ a ≤ b ≤ 1000。",
     "id": "orig-count-primes",
     "title": "统计区间内素数",
-    "chapter": "循环控制与函数基础",
+    "chapter": "函数与递归",
     "topics": [
       "函数",
       "嵌套循环",
@@ -1102,21 +1247,21 @@
     "examples": [
       {
         "input": "2 10\n",
-        "output": "4"
+        "output": "4\n"
       },
       {
         "input": "10 20\n",
-        "output": "4"
+        "output": "4\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 函数 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "把问题分成判断一个数和扫描一段区间。",
+      "让判断函数返回 1 或 0，主函数只负责累加。",
+      "区间包含两端，a 等于 b 时也要调用一次。"
     ],
-    "explanation": "这道题通过函数练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint prime(int n){if(n<2)return 0;for(int i=2;i*i<=n;i++)if(n%i==0)return 0;return 1;}\nint main(void){int a,b,count=0;if(scanf(\"%d%d\",&a,&b)!=2)return 1;for(int n=a;n<=b;n++)if(prime(n))count++;printf(\"%d\\n\",count);return 0;}",
+    "explanation": "is_prime 每次调用都有自己的循环变量，判断结束后只把结果交给外层循环。闭区间中的每个数恰好检查一次，返回值之和就是素数个数。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint is_prime(int n) {\n    if (n < 2) return 0;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return 0;\n    }\n    return 1;\n}\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    int count = 0;\n    for (int x = a; x <= b; x++) {\n        count += is_prime(x);\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -1142,11 +1287,26 @@
         "id": "case-5",
         "input": "97 100\n",
         "expectedOutput": "1\n"
+      },
+      {
+        "id": "case-6",
+        "input": "2 1000\n",
+        "expectedOutput": "168\n"
+      },
+      {
+        "id": "case-7",
+        "input": "49 49\n",
+        "expectedOutput": "0\n"
+      },
+      {
+        "id": "case-8",
+        "input": "11 13\n",
+        "expectedOutput": "2\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "248bd9b1d8acf9842778947ebfd4dbe66ddd119068b47e7c49782f7f7cb92862",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -1156,39 +1316,39 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
     "constraints": "1 ≤ n ≤ 40。",
     "id": "orig-fibonacci-term",
     "title": "斐波那契第 n 项",
-    "chapter": "循环控制与函数基础",
+    "chapter": "循环与模拟",
     "topics": [
       "函数",
       "循环",
       "递推"
     ],
     "difficulty": "基础",
-    "statement": "定义 F1=1、F2=1，计算第 n 项。",
+    "statement": "定义 F₁ = 1、F₂ = 1，从第 3 项起每一项等于前两项之和。求第 n 项。",
     "inputFormat": "输入正整数 n。",
     "outputFormat": "输出 Fn。",
     "examples": [
       {
         "input": "1\n",
-        "output": "1"
+        "output": "1\n"
       },
       {
         "input": "2\n",
-        "output": "1"
+        "output": "1\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 函数 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "先写出前五项，标出各自的编号。",
+      "计算下一项只需保留相邻两项。",
+      "先保存两项之和，再更新旧值，避免提前覆盖。"
     ],
-    "explanation": "这道题通过函数练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n;if(scanf(\"%d\",&n)!=1)return 1;long long a=1,b=1;for(int i=3;i<=n;i++){long long t=a+b;a=b;b=t;}printf(\"%lld\\n\",n==1?a:b);return 0;}",
+    "explanation": "开始时 a、b 分别代表第 1、2 项。从第 3 项开始，每轮先算 a + b，再将这对数整体前移一位。前两项都等于 1，因此它们无需循环。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int a = 1, b = 1;\n    for (int i = 3; i <= n; i++) {\n        int next = a + b;\n        a = b;\n        b = next;\n    }\n    printf(\"%d\\n\", b);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -1214,11 +1374,16 @@
         "id": "case-5",
         "input": "20\n",
         "expectedOutput": "6765\n"
+      },
+      {
+        "id": "case-6",
+        "input": "40\n",
+        "expectedOutput": "102334155\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "a88465cc9ff9d277a8cbb1a9c155254da899bd5862ea5666041df75973672c51",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -1228,12 +1393,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "base 不超过 10，exp 不超过 9。",
+    "constraints": "0 ≤ base ≤ 10，0 ≤ exp ≤ 9。本题约定 0 的 0 次幂按空乘积 1 处理。",
     "id": "orig-power-loop",
     "title": "整数幂",
-    "chapter": "循环控制与函数基础",
+    "chapter": "函数与递归",
     "topics": [
       "函数",
       "循环",
@@ -1246,21 +1411,21 @@
     "examples": [
       {
         "input": "2 3\n",
-        "output": "8"
+        "output": "8\n"
       },
       {
         "input": "5 0\n",
-        "output": "1"
+        "output": "1\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 函数 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "先把 2 的 3 次方写成连续乘法。",
+      "乘积从 1 开始，指数表示乘法次数。",
+      "指数为 0 时不应执行循环。"
     ],
-    "explanation": "这道题通过函数练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint power(int base,int exp){int r=1;for(int i=0;i<exp;i++)r*=base;return r;}\nint main(void){int a,b;if(scanf(\"%d%d\",&a,&b)!=2)return 1;printf(\"%d\\n\",power(a,b));return 0;}",
+    "explanation": "递增计数变量每走一步就乘一次底数。循环执行 exp 次后，乘积中恰好有 exp 个底数。主函数传入底数和指数，接收返回值并打印。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint power(int base, int exp) {\n    int result = 1;\n    for (int i = 0; i < exp; i++) result *= base;\n    return result;\n}\n\nint main(void) {\n    int base, exp;\n    if (scanf(\"%d %d\", &base, &exp) != 2) return 1;\n    printf(\"%d\\n\", power(base, exp));\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -1286,11 +1451,21 @@
         "id": "case-5",
         "input": "3 4\n",
         "expectedOutput": "81\n"
+      },
+      {
+        "id": "case-6",
+        "input": "0 0\n",
+        "expectedOutput": "1\n"
+      },
+      {
+        "id": "case-7",
+        "input": "10 9\n",
+        "expectedOutput": "1000000000\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "48efb7b10065376e4a78f44b2fc85b11959bd28a2695b7f31adc53a7b4ab865c",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -1300,12 +1475,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "n 不超过 10^9。",
+    "constraints": "0 ≤ n ≤ 1000000000。",
     "id": "orig-binary-digits",
     "title": "二进制位数",
-    "chapter": "循环控制与函数基础",
+    "chapter": "循环与模拟",
     "topics": [
       "函数",
       "循环",
@@ -1318,21 +1493,21 @@
     "examples": [
       {
         "input": "0\n",
-        "output": "1"
+        "output": "1\n"
       },
       {
         "input": "1\n",
-        "output": "1"
+        "output": "1\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 函数 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "二进制的 7 是 111，8 则是 1000。",
+      "对非负整数做一次除以 2 的整数除法，最右一位会被丢弃。",
+      "从一位开始计算，剩下的值大于 1 时才需继续除。"
     ],
-    "explanation": "这道题通过函数练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n,count=0;if(scanf(\"%d\",&n)!=1)return 1;do{count++;n/=2;}while(n);printf(\"%d\\n\",count);return 0;}",
+    "explanation": "0 和 1 都只占一位。较大的数每缩小到原来的一半就少一位，直到只剩最高位。特别检查 2 的幂和比它小 1 的数。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int count = 1;\n    while (n > 1) {\n        count++;\n        n /= 2;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -1358,53 +1533,52 @@
         "id": "case-5",
         "input": "8\n",
         "expectedOutput": "4\n"
+      },
+      {
+        "id": "case-6",
+        "input": "1023\n",
+        "expectedOutput": "10\n"
+      },
+      {
+        "id": "case-7",
+        "input": "1024\n",
+        "expectedOutput": "11\n"
+      },
+      {
+        "id": "case-8",
+        "input": "1000000000\n",
+        "expectedOutput": "30\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "c01bb55b77861e62d94d51744d3f09789b9a3dedc5564fff8623415c05b501d7",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "1 ≤ n ≤ 100，元素绝对值不超过 1000。",
     "id": "orig-array-sum",
     "title": "数组元素求和",
-    "chapter": "数组与数字处理",
+    "chapter": "一维数组",
+    "difficulty": "基础",
     "topics": [
       "数组",
       "循环",
       "累加"
     ],
-    "difficulty": "基础",
     "statement": "读取一个数组并输出所有元素的和。",
-    "inputFormat": "第一行输入 n，第二行输入 n 个整数。",
+    "constraints": "1 ≤ n ≤ 100，元素绝对值不超过 1000。",
+    "inputFormat": "第一行一个整数 n，第二行 n 个整数，以空格分隔。",
     "outputFormat": "输出数组元素之和。",
-    "examples": [
-      {
-        "input": "3\n1 2 3\n",
-        "output": "6"
-      },
-      {
-        "input": "1\n-5\n",
-        "output": "-5"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 数组 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "从尚未处理任何元素时的和开始。",
+      "下标依次为 0 到 n-1。",
+      "考虑全为 1000 的情况，累加器可选 long，输出用 %ld。"
     ],
-    "explanation": "这道题通过数组练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n,a[100];long long sum=0;if(scanf(\"%d\",&n)!=1)return 1;for(int i=0;i<n;i++){scanf(\"%d\",&a[i]);sum+=a[i];}printf(\"%lld\\n\",sum);return 0;}",
+    "explanation": "初值为 0，每次把当前元素加进总和。循环进行了 n 次后，每个元素都恰好贡献一次，负数也照常相加。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 数组元素求和 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n, a[100];\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    }\n    long total = 0;\n    for (int i = 0; i < n; ++i) total += a[i];\n    printf(\"%ld\\n\", total);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -1430,53 +1604,63 @@
         "id": "case-5",
         "input": "2\n0 0\n",
         "expectedOutput": "0\n"
+      },
+      {
+        "id": "case-6",
+        "input": "100\n1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000\n",
+        "expectedOutput": "100000\n"
+      },
+      {
+        "id": "case-7",
+        "input": "100\n-1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000\n",
+        "expectedOutput": "-100000\n"
       }
     ],
+    "examples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "6\n"
+      },
+      {
+        "input": "1\n-5\n",
+        "output": "-5\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "2b2a6fda1ad5857dd0c0d89f6c0b14771f7c31d62a7bd78848ce882ac2943de1",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "1 ≤ n ≤ 100。",
     "id": "orig-array-min-position",
     "title": "数组最小值与位置",
-    "chapter": "数组与数字处理",
+    "chapter": "一维数组",
+    "difficulty": "基础",
     "topics": [
       "数组",
       "遍历",
       "位置"
     ],
-    "difficulty": "基础",
-    "statement": "输出数组中的最小值及其第一次出现的位置，位置从 1 开始。",
-    "inputFormat": "第一行输入 n，第二行输入 n 个整数。",
+    "statement": "练习倒序扫描数组，找出最小值及其从左数第一次出现的位置，位置从 1 开始。",
+    "constraints": "1 ≤ n ≤ 100，元素绝对值不超过 1000。",
+    "inputFormat": "第一行一个整数 n，第二行 n 个整数，以空格分隔。",
     "outputFormat": "输出最小值和位置，用空格分隔。",
-    "examples": [
-      {
-        "input": "3\n4 2 8\n",
-        "output": "2 2"
-      },
-      {
-        "input": "4\n5 1 1 3\n",
-        "output": "1 2"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 数组 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "试着从最右端出发，目标是保留最靠左的最小值。",
+      "从最后一个下标 n-1 向 0 扫描，用有符号变量。",
+      "逆向查看时，遇到相同的最小值也要覆盖原记录。"
     ],
-    "explanation": "这道题通过数组练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n,x,min=0,pos=1;if(scanf(\"%d\",&n)!=1)return 1;for(int i=1;i<=n;i++){scanf(\"%d\",&x);if(i==1||x<min){min=x;pos=i;}}printf(\"%d %d\\n\",min,pos);return 0;}",
+    "explanation": "与从左向右找首次最大值相比，这里方向正好相反。若两端同时是最小值，使用小于等于才能把记录从末尾移到开头。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 数组最小值与位置 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n, a[100];\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    }\n    int low = n - 1;\n    for (int i = n - 2; i >= 0; --i) {\n        if (a[i] <= a[low]) low = i;\n    }\n    printf(\"%d %d\\n\", a[low], low + 1);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -1502,53 +1686,63 @@
         "id": "case-5",
         "input": "2\n-1 -3\n",
         "expectedOutput": "-3 2\n"
+      },
+      {
+        "id": "case-6",
+        "input": "3\n-1000 1000 -1000\n",
+        "expectedOutput": "-1000 1\n"
+      },
+      {
+        "id": "case-7",
+        "input": "100\n1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000\n",
+        "expectedOutput": "1000 1\n"
       }
     ],
+    "examples": [
+      {
+        "input": "3\n4 2 8\n",
+        "output": "2 2\n"
+      },
+      {
+        "input": "4\n5 1 1 3\n",
+        "output": "1 2\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "ce9af18577038111e682b229f75c104ff3f3ee54150a9f3d50dd0e6300d01ed6",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "1 ≤ n ≤ 100。",
     "id": "orig-array-positive-count",
     "title": "数组中正数个数",
-    "chapter": "数组与数字处理",
+    "chapter": "一维数组",
+    "difficulty": "基础",
     "topics": [
       "数组",
       "条件判断",
       "计数"
     ],
-    "difficulty": "基础",
     "statement": "统计数组中严格大于 0 的元素数量。",
-    "inputFormat": "第一行输入 n，第二行输入 n 个整数。",
+    "constraints": "1 ≤ n ≤ 100，元素绝对值不超过 1000。",
+    "inputFormat": "第一行一个整数 n，第二行 n 个整数，以空格分隔。",
     "outputFormat": "输出正数个数。",
-    "examples": [
-      {
-        "input": "4\n-1 0 2 3\n",
-        "output": "2"
-      },
-      {
-        "input": "3\n0 0 0\n",
-        "output": "0"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 数组 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "逐个判断数的符号。",
+      "零不计入答案。",
+      "满足条件时给计数器加 1，别加上元素的值。"
     ],
-    "explanation": "这道题通过数组练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n,x,count=0;if(scanf(\"%d\",&n)!=1)return 1;for(int i=0;i<n;i++){scanf(\"%d\",&x);if(x>0)count++;}printf(\"%d\\n\",count);return 0;}",
+    "explanation": "计数器从 0 开始。无论正数多大，它都只贡献一次，因而结果一定在 0 到 n 之间。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 数组中正数个数 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n, a[100];\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    }\n    int count = 0;\n    for (int i = 0; i < n; ++i) {\n        if (a[i] > 0) ++count;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -1574,53 +1768,63 @@
         "id": "case-5",
         "input": "6\n-2 4 -1 0 8 3\n",
         "expectedOutput": "3\n"
+      },
+      {
+        "id": "case-6",
+        "input": "100\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1000\n",
+        "expectedOutput": "1\n"
+      },
+      {
+        "id": "case-7",
+        "input": "2\n-1000 1\n",
+        "expectedOutput": "1\n"
       }
     ],
+    "examples": [
+      {
+        "input": "4\n-1 0 2 3\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3\n0 0 0\n",
+        "output": "0\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "70031a014c1a2a0a974b039220b77a7c0f5e3f146ec75de6aa492bf865908cda",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "1 ≤ n ≤ 100。",
     "id": "orig-array-reverse",
     "title": "倒序输出数组",
-    "chapter": "数组与数字处理",
+    "chapter": "一维数组",
+    "difficulty": "基础",
     "topics": [
       "数组",
       "下标",
       "循环"
     ],
-    "difficulty": "基础",
     "statement": "读取数组后，从最后一个元素开始倒序输出。",
-    "inputFormat": "第一行输入 n，第二行输入 n 个整数。",
+    "constraints": "1 ≤ n ≤ 100，元素绝对值不超过 1000。",
+    "inputFormat": "第一行一个整数 n，第二行 n 个整数，以空格分隔。",
     "outputFormat": "在一行中输出倒序后的元素，元素之间用一个空格分隔。",
-    "examples": [
-      {
-        "input": "3\n1 2 3\n",
-        "output": "3 2 1"
-      },
-      {
-        "input": "1\n8\n",
-        "output": "8"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 数组 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "先确定最后一个元素的下标。",
+      "从 n-1 走到 0，循环变量要能减到 -1。",
+      "当下标已经是 0 时，输出换行取代空格。"
     ],
-    "explanation": "这道题通过数组练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n,a[100];if(scanf(\"%d\",&n)!=1)return 1;for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);for(int i=n-1;i>=0;i--)printf(\"%d%c\",a[i],i?' ':'\\n');return 0;}",
+    "explanation": "保留原数组，只改变访问次序。即使只有一个元素，循环也会执行一次并输出换行。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 倒序输出数组 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n, a[100];\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    }\n    for (int i = n - 1; i >= 0; --i) {\n        printf(\"%d%c\", a[i], i ? ' ' : '\\n');\n    }\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -1646,53 +1850,58 @@
         "id": "case-5",
         "input": "5\n1 2 3 4 5\n",
         "expectedOutput": "5 4 3 2 1\n"
+      },
+      {
+        "id": "case-6",
+        "input": "100\n0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99\n",
+        "expectedOutput": "99 98 97 96 95 94 93 92 91 90 89 88 87 86 85 84 83 82 81 80 79 78 77 76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 47 46 45 44 43 42 41 40 39 38 37 36 35 34 33 32 31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0\n"
       }
     ],
+    "examples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "3 2 1\n"
+      },
+      {
+        "input": "1\n8\n",
+        "output": "8\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "4967ba8a4d1d082c8bff09ac09b689a5574b78449ff5af3f79ffea1663a3d522",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "1 ≤ n ≤ 100。",
     "id": "orig-array-rotate-left",
     "title": "数组左移一位",
-    "chapter": "数组与数字处理",
+    "chapter": "一维数组",
+    "difficulty": "基础",
     "topics": [
       "数组",
       "临时变量",
       "下标"
     ],
-    "difficulty": "基础",
     "statement": "将数组的第一个元素移动到末尾，其余元素左移一位。",
-    "inputFormat": "第一行输入 n，第二行输入 n 个整数。",
+    "constraints": "1 ≤ n ≤ 100，元素绝对值不超过 1000。",
+    "inputFormat": "第一行一个整数 n，第二行 n 个整数，以空格分隔。",
     "outputFormat": "输出变换后的数组，元素之间用一个空格分隔。",
-    "examples": [
-      {
-        "input": "3\n1 2 3\n",
-        "output": "2 3 1"
-      },
-      {
-        "input": "1\n9\n",
-        "output": "9"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 数组 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "第一个元素会被覆盖，先单独保存。",
+      "从左往右读取右侧邻居。",
+      "下标止于 n-2，最后一个位置由保存的值填入。"
     ],
-    "explanation": "这道题通过数组练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n,a[100],first;if(scanf(\"%d\",&n)!=1)return 1;for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);first=a[0];for(int i=0;i<n-1;i++)a[i]=a[i+1];a[n-1]=first;for(int i=0;i<n;i++)printf(\"%d%c\",a[i],i==n-1?'\\n':' ');return 0;}",
+    "explanation": "正向移动时右邻居尚未改变，复制就不会破坏后续需要的数。长度为 1 时循环自然跳过。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 数组左移一位 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n, a[100];\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    }\n    int first = a[0];\n    for (int i = 0; i + 1 < n; ++i) a[i] = a[i + 1];\n    a[n - 1] = first;\n    for (int i = 0; i < n; ++i) {\n        printf(\"%d%c\", a[i], i == n - 1 ? '\\n' : ' ');\n    }\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -1718,53 +1927,63 @@
         "id": "case-5",
         "input": "5\n1 2 3 4 5\n",
         "expectedOutput": "2 3 4 5 1\n"
+      },
+      {
+        "id": "case-6",
+        "input": "100\n0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99\n",
+        "expectedOutput": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 0\n"
+      },
+      {
+        "id": "case-7",
+        "input": "3\n2 -1 2\n",
+        "expectedOutput": "-1 2 2\n"
       }
     ],
+    "examples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "2 3 1\n"
+      },
+      {
+        "input": "1\n9\n",
+        "output": "9\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "aec0a1935a568487155046fe852ca3c760b6820c7d0ccc242fa916a5a377d940",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "1 ≤ n ≤ 100。",
     "id": "orig-linear-search",
     "title": "第一次出现的位置",
-    "chapter": "数组与数字处理",
+    "chapter": "一维数组",
+    "difficulty": "基础",
     "topics": [
       "数组",
       "线性查找",
       "循环"
     ],
-    "difficulty": "基础",
     "statement": "在数组中查找目标值，输出它第一次出现的位置。",
+    "constraints": "1 ≤ n ≤ 100，元素绝对值不超过 1000。目标值绝对值不超过 1000。",
     "inputFormat": "第一行输入 n 和目标值 x，第二行输入 n 个整数。",
-    "outputFormat": "找到时输出 1-based 位置，找不到输出 -1。",
-    "examples": [
-      {
-        "input": "5 3\n1 3 4 3 8\n",
-        "output": "2"
-      },
-      {
-        "input": "3 9\n1 2 3\n",
-        "output": "-1"
-      }
-    ],
+    "outputFormat": "位置从 1 开始，未找到时输出 -1。",
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 数组 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "用一个不会成为合法位置的数表示还没找到。",
+      "逐个比较，第一次匹配就停止查找。",
+      "记住第 i 个下标对应位置 i+1。"
     ],
-    "explanation": "这道题通过数组练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n,x,a[100],pos=-1;if(scanf(\"%d%d\",&n,&x)!=2)return 1;for(int i=0;i<n;i++){scanf(\"%d\",&a[i]);if(pos==-1&&a[i]==x)pos=i+1;}printf(\"%d\\n\",pos);return 0;}",
+    "explanation": "线性查找按顺序访问数组，遇到匹配便退出循环。若所有元素都不匹配，初始值 -1 就是答案。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 第一次出现的位置 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n, x, a[100], position = -1;\n    if (scanf(\"%d%d\", &n, &x) != 2 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    }\n    for (int i = 0; i < n; ++i) {\n        if (a[i] == x) {\n            position = i + 1;\n            break;\n        }\n    }\n    printf(\"%d\\n\", position);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -1790,53 +2009,63 @@
         "id": "case-5",
         "input": "5 0\n1 2 3 4 5\n",
         "expectedOutput": "-1\n"
+      },
+      {
+        "id": "case-6",
+        "input": "100 1000\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1000\n",
+        "expectedOutput": "100\n"
+      },
+      {
+        "id": "case-7",
+        "input": "2 -1\n-1 -1\n",
+        "expectedOutput": "1\n"
       }
     ],
+    "examples": [
+      {
+        "input": "5 3\n1 3 4 3 8\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3 9\n1 2 3\n",
+        "output": "-1\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "7fe2545d99888a4d56e31d2fbfce35925480ae449f93fc4e42d12cc7e472b14a",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "1 ≤ n ≤ 100。",
     "id": "orig-bubble-sort",
     "title": "冒泡排序",
-    "chapter": "数组与数字处理",
+    "chapter": "一维数组",
+    "difficulty": "进阶",
     "topics": [
       "数组",
       "嵌套循环",
       "排序"
     ],
-    "difficulty": "进阶",
     "statement": "使用冒泡排序将数组从小到大排列。",
-    "inputFormat": "第一行输入 n，第二行输入 n 个整数。",
+    "constraints": "1 ≤ n ≤ 100，元素绝对值不超过 1000。",
+    "inputFormat": "第一行一个整数 n，第二行 n 个整数，以空格分隔。",
     "outputFormat": "输出升序数组，元素之间用一个空格分隔。",
-    "examples": [
-      {
-        "input": "3\n3 1 2\n",
-        "output": "1 2 3"
-      },
-      {
-        "input": "1\n5\n",
-        "output": "5"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 数组 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "先用相邻两项练习比较和交换。",
+      "从左向右比较一轮后，最大元素已经在末端。",
+      "每完成一轮，就把下一轮的右边界向左缩一格。"
     ],
-    "explanation": "这道题通过数组练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n,a[100];if(scanf(\"%d\",&n)!=1)return 1;for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);for(int i=0;i<n-1;i++)for(int j=0;j<n-1-i;j++)if(a[j]>a[j+1]){int t=a[j];a[j]=a[j+1];a[j+1]=t;}for(int i=0;i<n;i++)printf(\"%d%c\",a[i],i==n-1?'\\n':' ');return 0;}",
+    "explanation": "若相邻两个数逆序，交换它们。这样每一轮都能让未排好部分的一个最大值归位，最多 n-1 轮即可完成。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 冒泡排序 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n, a[100];\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    }\n    for (int end = n - 1; end > 0; --end) {\n        for (int j = 0; j < end; ++j) {\n            if (a[j] > a[j + 1]) {\n                int temp = a[j];\n                a[j] = a[j + 1];\n                a[j + 1] = temp;\n            }\n        }\n    }\n    for (int i = 0; i < n; ++i) {\n        printf(\"%d%c\", a[i], i == n - 1 ? '\\n' : ' ');\n    }\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -1862,53 +2091,63 @@
         "id": "case-5",
         "input": "4\n2 2 1 1\n",
         "expectedOutput": "1 1 2 2\n"
+      },
+      {
+        "id": "case-6",
+        "input": "100\n0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99\n",
+        "expectedOutput": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99\n"
+      },
+      {
+        "id": "case-7",
+        "input": "4\n-1000 1000 0 -1000\n",
+        "expectedOutput": "-1000 -1000 0 1000\n"
       }
     ],
+    "examples": [
+      {
+        "input": "3\n3 1 2\n",
+        "output": "1 2 3\n"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "5\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "594e9ab6cacfed8b0ad10d3bb75092183c564ad828ecbf3c548a834a7967f525",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "1 ≤ n ≤ 10。",
     "id": "orig-diagonal-sum",
     "title": "方阵主对角线之和",
-    "chapter": "二维数组与综合练习",
+    "chapter": "矩阵与查找",
+    "difficulty": "进阶",
     "topics": [
       "二维数组",
       "嵌套循环",
       "对角线"
     ],
-    "difficulty": "进阶",
     "statement": "读取 n×n 方阵，计算主对角线元素之和。",
+    "constraints": "1 ≤ n ≤ 10，元素绝对值不超过 1000。",
     "inputFormat": "第一行输入 n，接着输入 n 行矩阵。",
     "outputFormat": "输出主对角线元素的和。",
-    "examples": [
-      {
-        "input": "2\n1 2\n3 4\n",
-        "output": "5"
-      },
-      {
-        "input": "1\n7\n",
-        "output": "7"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 二维数组 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "主对角线从左上角走到右下角。",
+      "每步行和列各加 1，两个下标始终相等。",
+      "仍需读完整个矩阵，只在 i 等于 j 时累加。"
     ],
-    "explanation": "这道题通过二维数组练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n,x,sum=0;if(scanf(\"%d\",&n)!=1)return 1;for(int i=0;i<n;i++)for(int j=0;j<n;j++){scanf(\"%d\",&x);if(i==j)sum+=x;}printf(\"%d\\n\",sum);return 0;}",
+    "explanation": "读数据时直接判断位置就足够了。每行恰有一个数参与求和，首个参与元素在第 0 行第 0 列。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 方阵主对角线之和 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n, sum = 0;\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 10) return 1;\n    for (int i = 0; i < n; ++i) {\n        for (int j = 0; j < n; ++j) {\n            int x;\n            if (scanf(\"%d\", &x) != 1) return 1;\n            if (i == j) sum += x;\n        }\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -1934,53 +2173,58 @@
         "id": "case-5",
         "input": "4\n1 2 3 4\n5 6 7 8\n9 10 11 12\n13 14 15 16\n",
         "expectedOutput": "34\n"
+      },
+      {
+        "id": "case-6",
+        "input": "10\n1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000\n-1000 1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000\n-1000 -1000 1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000\n-1000 -1000 -1000 1000 -1000 -1000 -1000 -1000 -1000 -1000\n-1000 -1000 -1000 -1000 1000 -1000 -1000 -1000 -1000 -1000\n-1000 -1000 -1000 -1000 -1000 1000 -1000 -1000 -1000 -1000\n-1000 -1000 -1000 -1000 -1000 -1000 1000 -1000 -1000 -1000\n-1000 -1000 -1000 -1000 -1000 -1000 -1000 1000 -1000 -1000\n-1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 1000 -1000\n-1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 -1000 1000\n",
+        "expectedOutput": "10000\n"
       }
     ],
+    "examples": [
+      {
+        "input": "2\n1 2\n3 4\n",
+        "output": "5\n"
+      },
+      {
+        "input": "1\n7\n",
+        "output": "7\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "f13e28990a87fbd337703268b99c1daa762104ac43ec9357ed08484bbc51488e",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "1 ≤ n,m ≤ 10。",
     "id": "orig-row-maximums",
     "title": "每行最大值",
-    "chapter": "二维数组与综合练习",
+    "chapter": "矩阵与查找",
+    "difficulty": "进阶",
     "topics": [
       "二维数组",
       "遍历",
       "比较"
     ],
-    "difficulty": "进阶",
     "statement": "读取 n 行 m 列的矩阵，输出每一行的最大值。",
+    "constraints": "1 ≤ n,m ≤ 10，元素绝对值不超过 1000。",
     "inputFormat": "第一行输入 n 和 m，随后输入矩阵。",
     "outputFormat": "输出 n 个最大值，每个占一行。",
-    "examples": [
-      {
-        "input": "2 3\n1 5 2\n9 0 4\n",
-        "output": "5\n9"
-      },
-      {
-        "input": "1 1\n-3\n",
-        "output": "-3"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 二维数组 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "想象每一行都是一个独立的一维数组。",
+      "进入新的一行时，使用该行首个元素初始化最大值。",
+      "内层循环结束时输出本行结果，然后再换行处理。"
     ],
-    "explanation": "这道题通过二维数组练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int n,m,x,max=0;if(scanf(\"%d%d\",&n,&m)!=2)return 1;for(int i=0;i<n;i++){for(int j=0;j<m;j++){scanf(\"%d\",&x);if(j==0||x>max)max=x;}printf(\"%d\\n\",max);}return 0;}",
+    "explanation": "外层控制行号，内层沿列扫描。把最大值变量定义在外层循环体里，可以避免上一行的记录影响下一行。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 每行最大值 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int n, m, a[10][10];\n    if (scanf(\"%d%d\", &n, &m) != 2 || n < 1 || n > 10 || m < 1 || m > 10) return 1;\n    for (int i = 0; i < n; ++i) {\n        for (int j = 0; j < m; ++j) {\n            if (scanf(\"%d\", &a[i][j]) != 1) return 1;\n        }\n    }\n    for (int i = 0; i < n; ++i) {\n        int high = a[i][0];\n        for (int j = 1; j < m; ++j) {\n            if (a[i][j] > high) high = a[i][j];\n        }\n        printf(\"%d\\n\", high);\n    }\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -2006,53 +2250,63 @@
         "id": "case-5",
         "input": "1 4\n3 3 3 3\n",
         "expectedOutput": "3\n"
+      },
+      {
+        "id": "case-6",
+        "input": "3 1\n1000\n-1000\n0\n",
+        "expectedOutput": "1000\n-1000\n0\n"
+      },
+      {
+        "id": "case-7",
+        "input": "2 3\n2 3 8\n-5 -1 -2\n",
+        "expectedOutput": "8\n-1\n"
       }
     ],
+    "examples": [
+      {
+        "input": "2 3\n1 5 2\n9 0 4\n",
+        "output": "5\n9\n"
+      },
+      {
+        "input": "1 1\n-3\n",
+        "output": "-3\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "c9a8ddce75e26548955c5001f5cc5b0e7f6bb29d5ce9b4fda051f6ff9c5c3af8",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "元素绝对值不超过 1000。",
     "id": "orig-transpose-matrix",
     "title": "转置 2×3 矩阵",
-    "chapter": "二维数组与综合练习",
+    "chapter": "矩阵与查找",
+    "difficulty": "基础",
     "topics": [
       "二维数组",
       "矩阵",
       "下标"
     ],
-    "difficulty": "基础",
     "statement": "读取一个 2×3 矩阵并输出它的 3×2 转置矩阵。",
+    "constraints": "每个元素的绝对值不超过 1000。",
     "inputFormat": "输入两行，每行三个整数。",
     "outputFormat": "输出三行，每行两个整数，元素之间用一个空格分隔。",
-    "examples": [
-      {
-        "input": "1 2 3\n4 5 6\n",
-        "output": "1 4\n2 5\n3 6"
-      },
-      {
-        "input": "0 0 0\n0 0 0\n",
-        "output": "0 0\n0 0\n0 0"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 二维数组 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "转置后原来的列变成行。",
+      "把输入保存到两行三列的数组中。",
+      "按列号从 0 到 2 依次输出两行在这一列中的元素。"
     ],
-    "explanation": "这道题通过二维数组练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){int a[2][3];for(int i=0;i<2;i++)for(int j=0;j<3;j++)scanf(\"%d\",&a[i][j]);for(int j=0;j<3;j++)printf(\"%d %d\\n\",a[0][j],a[1][j]);return 0;}",
+    "explanation": "输出行号对应原列号，因此第一行输出原数组左上和左下的两个元素。不需要再建一个数组。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 转置 2×3 矩阵 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    int a[2][3];\n    for (int i = 0; i < 2; ++i) {\n        for (int j = 0; j < 3; ++j) {\n            if (scanf(\"%d\", &a[i][j]) != 1) return 1;\n        }\n    }\n    for (int j = 0; j < 3; ++j) {\n        printf(\"%d %d\\n\", a[0][j], a[1][j]);\n    }\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -2078,53 +2332,58 @@
         "id": "case-5",
         "input": "5 4 3\n2 1 0\n",
         "expectedOutput": "5 2\n4 1\n3 0\n"
+      },
+      {
+        "id": "case-6",
+        "input": "-1000 0 -2\n1000 0 2\n",
+        "expectedOutput": "-1000 1000\n0 0\n-2 2\n"
       }
     ],
+    "examples": [
+      {
+        "input": "1 2 3\n4 5 6\n",
+        "output": "1 4\n2 5\n3 6\n"
+      },
+      {
+        "input": "0 0 0\n0 0 0\n",
+        "output": "0 0\n0 0\n0 0\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "08f56c5a11c3b7cdf16e99bc0be9c602f0113f8cc180d6f784eb8603e2fa8906",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "文本长度不超过 100，只包含英文字符和空格。",
     "id": "orig-vowel-count",
     "title": "统计元音字母",
     "chapter": "字符串",
+    "difficulty": "基础",
     "topics": [
       "字符数组",
       "循环",
       "字符判断"
     ],
-    "difficulty": "基础",
     "statement": "统计一行英文文本中 a、e、i、o、u 五种元音字母的数量，不区分大小写。",
+    "constraints": "0 到 100 个 ASCII 英文字母或空格。",
     "inputFormat": "输入一行英文文本。",
     "outputFormat": "输出元音字母总数。",
-    "examples": [
-      {
-        "input": "Hello\n",
-        "output": "2"
-      },
-      {
-        "input": "AEIOU\n",
-        "output": "5"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 字符数组 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "重复出现的元音需要分别计数。",
+      "先把大写字母换到同一套小写字母中。",
+      "检查当前字符是否等于五个元音中的任意一个。"
     ],
-    "explanation": "这道题通过字符数组练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){char s[101];if(!fgets(s,101,stdin))return 1;int count=0;for(int i=0;s[i]&&s[i]!='\\n';i++){char c=s[i];if(c>='A'&&c<='Z')c+='a'-'A';if(c=='a'||c=='e'||c=='i'||c=='o'||c=='u')count++;}printf(\"%d\\n\",count);return 0;}",
+    "explanation": "在 ASCII 编码里，同一字母的大小写之间有固定差值。把大写转换为小写后，五个相等比较中只要有一个成立，计数就增加一次。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 统计元音字母 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    char s[102];\n    if (!fgets(s, sizeof s, stdin)) return 1;\n    int n = 0;\n    while (s[n] && s[n] != '\\n') ++n;\n    s[n] = '\\0';\n    int count = 0;\n    for (int i = 0; i < n; ++i) {\n        char c = s[i];\n        if (c >= 'A' && c <= 'Z') c += 'a' - 'A';\n        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') ++count;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -2150,53 +2409,68 @@
         "id": "case-5",
         "input": "a quick test\n",
         "expectedOutput": "4\n"
+      },
+      {
+        "id": "case-6",
+        "input": "\n",
+        "expectedOutput": "0\n"
+      },
+      {
+        "id": "case-7",
+        "input": "aAa\n",
+        "expectedOutput": "3\n"
+      },
+      {
+        "id": "case-8",
+        "input": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU\n",
+        "expectedOutput": "100\n"
       }
     ],
+    "examples": [
+      {
+        "input": "Hello\n",
+        "output": "2\n"
+      },
+      {
+        "input": "AEIOU\n",
+        "output": "5\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "3b215825c22048348e5ddc9b99653916ab2f4c80585b9ed270fc9a52a72c4f4d",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "文本可以包含空格，但不包含换行本身。",
     "id": "orig-string-reverse",
     "title": "反转字符串",
     "chapter": "字符串",
+    "difficulty": "基础",
     "topics": [
       "字符串",
       "字符数组",
       "下标"
     ],
-    "difficulty": "基础",
     "statement": "读取一行英文文本并将其中的字符倒序输出。",
+    "constraints": "0 到 100 个可打印 ASCII 字符，长度不含行末换行。",
     "inputFormat": "输入一行长度不超过 100 的文本。",
     "outputFormat": "输出反转后的文本。",
-    "examples": [
-      {
-        "input": "abc\n",
-        "output": "cba"
-      },
-      {
-        "input": "a b\n",
-        "output": "b a"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 字符串 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "读一整行才能保留中间和两端的空格。",
+      "先找到换行或结束符所在下标 n。",
+      "从 n-1 倒数到 0，空行只输出换行。"
     ],
-    "explanation": "这道题通过字符串练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){char s[101];if(!fgets(s,101,stdin))return 1;int n=0;while(s[n]&&s[n]!='\\n')n++;for(int i=n-1;i>=0;i--)putchar(s[i]);putchar('\\n');return 0;}",
+    "explanation": "按字节逆序适用于题目限定的 ASCII 字符。换行是行分隔符，应该留在输出末尾，不参与反转。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 反转字符串 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    char s[102];\n    if (!fgets(s, sizeof s, stdin)) return 1;\n    int n = 0;\n    while (s[n] && s[n] != '\\n') ++n;\n    s[n] = '\\0';\n    for (int i = n - 1; i >= 0; --i) putchar(s[i]);\n    putchar('\\n');\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -2222,53 +2496,68 @@
         "id": "case-5",
         "input": "12345\n",
         "expectedOutput": "54321\n"
+      },
+      {
+        "id": "case-6",
+        "input": "\n",
+        "expectedOutput": "\n"
+      },
+      {
+        "id": "case-7",
+        "input": "  a! b \n",
+        "expectedOutput": " b !a  \n"
+      },
+      {
+        "id": "case-8",
+        "input": "abababababababababababababababababababababababababababababababababababababababababababababababababab\n",
+        "expectedOutput": "babababababababababababababababababababababababababababababababababababababababababababababababababa\n"
       }
     ],
+    "examples": [
+      {
+        "input": "abc\n",
+        "output": "cba\n"
+      },
+      {
+        "input": "a b\n",
+        "output": "b a\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "7a2f871e8c36f22671275e044ceb5e653344f8ce883e353606407ade107356ab",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "长度为 1 到 100。",
     "id": "orig-palindrome",
     "title": "判断回文字符串",
     "chapter": "字符串",
+    "difficulty": "基础",
     "topics": [
       "字符串",
       "下标",
       "比较"
     ],
-    "difficulty": "基础",
     "statement": "判断一个没有空格的英文字符串是否正读反读都相同。",
+    "constraints": "1 到 100 个英文字母，区分大小写。",
     "inputFormat": "输入一个不含空格的字符串。",
     "outputFormat": "回文输出 yes，否则输出 no。",
-    "examples": [
-      {
-        "input": "level\n",
-        "output": "yes"
-      },
-      {
-        "input": "hello\n",
-        "output": "no"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 字符串 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "首尾两个字符应该相等。",
+      "比较下标 i 与 n-1-i 处的字符。",
+      "只需比较前半部分，一旦不相等即可结束。"
     ],
-    "explanation": "这道题通过字符串练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){char s[101];if(scanf(\"%100s\",s)!=1)return 1;int n=0,ok=1;while(s[n])n++;for(int i=0;i<n/2;i++)if(s[i]!=s[n-1-i])ok=0;puts(ok?\"yes\":\"no\");return 0;}",
+    "explanation": "每次配对排除两端各一个字符。长度为奇数时中央字符总是与自己相等，可以跳过。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 判断回文字符串 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    char s[101];\n    if (scanf(\"%100s\", s) != 1) return 1;\n    int n = 0;\n    while (s[n]) ++n;\n    for (int i = 0; i < n / 2; ++i) {\n        if (s[i] != s[n - 1 - i]) {\n            puts(\"no\");\n            return 0;\n        }\n    }\n    puts(\"yes\");\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -2294,53 +2583,68 @@
         "id": "case-5",
         "input": "abcba\n",
         "expectedOutput": "yes\n"
+      },
+      {
+        "id": "case-6",
+        "input": "abca\n",
+        "expectedOutput": "no\n"
+      },
+      {
+        "id": "case-7",
+        "input": "Aa\n",
+        "expectedOutput": "no\n"
+      },
+      {
+        "id": "case-8",
+        "input": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzABzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n",
+        "expectedOutput": "no\n"
       }
     ],
+    "examples": [
+      {
+        "input": "level\n",
+        "output": "yes\n"
+      },
+      {
+        "input": "hello\n",
+        "output": "no\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "b5c076776793269e411b0c5ac3cccc70ee2ab9e3937d878ddd3e1b75da2ade0d",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "文本长度不超过 100。",
     "id": "orig-word-count",
     "title": "统计单词数量",
     "chapter": "字符串",
+    "difficulty": "进阶",
     "topics": [
       "字符串",
       "状态切换",
       "循环"
     ],
-    "difficulty": "进阶",
     "statement": "统计一行文本中由空格分隔的单词数量。连续空格不产生空单词。",
+    "constraints": "0 到 100 个英文字母或空格。",
     "inputFormat": "输入一行英文文本，单词之间可能有多个空格。",
     "outputFormat": "输出单词数量。",
-    "examples": [
-      {
-        "input": "hello world\n",
-        "output": "2"
-      },
-      {
-        "input": "  one  two \n",
-        "output": "2"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 字符串 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "两个单词之间可能有许多空格。",
+      "把非空格字符且前一个是空格的位置看作词首。",
+      "第一个字符要单独考虑，避免读取 s[-1]。"
     ],
-    "explanation": "这道题通过字符串练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){char s[101];if(!fgets(s,101,stdin))return 1;int count=0,in=0;for(int i=0;s[i]&&s[i]!='\\n';i++){if(s[i]!=' '){if(!in)count++;in=1;}else in=0;}printf(\"%d\\n\",count);return 0;}",
+    "explanation": "每个单词只有一个词首。逻辑或从左向右计算，当 i 为 0 时无需访问前一项，因此即使开头就是单词也安全。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 统计单词数量 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    char s[102];\n    if (!fgets(s, sizeof s, stdin)) return 1;\n    int n = 0;\n    while (s[n] && s[n] != '\\n') ++n;\n    s[n] = '\\0';\n    int count = 0;\n    for (int i = 0; i < n; ++i) {\n        if (s[i] != ' ' && (i == 0 || s[i - 1] == ' ')) ++count;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -2366,53 +2670,73 @@
         "id": "case-5",
         "input": "single\n",
         "expectedOutput": "1\n"
+      },
+      {
+        "id": "case-6",
+        "input": "    \n",
+        "expectedOutput": "0\n"
+      },
+      {
+        "id": "case-7",
+        "input": " z\n",
+        "expectedOutput": "1\n"
+      },
+      {
+        "id": "case-8",
+        "input": "abababababababababababababababababababababababababababababababababababababababababababababababababab\n",
+        "expectedOutput": "1\n"
+      },
+      {
+        "id": "case-9",
+        "input": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a \n",
+        "expectedOutput": "50\n"
       }
     ],
+    "examples": [
+      {
+        "input": "hello world\n",
+        "output": "2\n"
+      },
+      {
+        "input": "  one  two \n",
+        "output": "2\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "0c5e12ce5de24f5eaf9e2b4f8b609c2af55e1c6fcc64ff97acbc14b9bf5930f3",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "文本长度不超过 100，只包含英文字母、数字和空格。",
     "id": "orig-uppercase",
     "title": "英文小写转大写",
     "chapter": "字符串",
+    "difficulty": "基础",
     "topics": [
       "字符",
       "ASCII",
       "字符串"
     ],
-    "difficulty": "基础",
     "statement": "将一行英文文本中的小写字母转换为大写，其他字符保持不变。",
+    "constraints": "0 到 100 个 ASCII 英文字母、数字或空格。",
     "inputFormat": "输入一行英文文本。",
     "outputFormat": "输出转换后的文本。",
-    "examples": [
-      {
-        "input": "hello\n",
-        "output": "HELLO"
-      },
-      {
-        "input": "C Path 123\n",
-        "output": "C PATH 123"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 字符 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "大写字母和数字应原样保留。",
+      "按 ASCII 编码判断当前字符是否落在 a 到 z 之间。",
+      "先减去 'a' 求出偏移，再加 'A'。"
     ],
-    "explanation": "这道题通过字符练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint main(void){char s[101];if(!fgets(s,101,stdin))return 1;for(int i=0;s[i];i++)if(s[i]>='a'&&s[i]<='z')s[i]-='a'-'A';fputs(s,stdout);return 0;}",
+    "explanation": "只改写小写字母所在位置，其余字符保持原样。读满 100 个字符后仍要保证有结束符和输出换行。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 英文小写转大写 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint main(void) {\n    char s[102];\n    if (!fgets(s, sizeof s, stdin)) return 1;\n    int n = 0;\n    while (s[n] && s[n] != '\\n') ++n;\n    s[n] = '\\0';\n    for (int i = 0; i < n; ++i) {\n        if (s[i] >= 'a' && s[i] <= 'z') s[i] = s[i] - 'a' + 'A';\n    }\n    puts(s);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -2438,11 +2762,42 @@
         "id": "case-5",
         "input": "2024\n",
         "expectedOutput": "2024\n"
+      },
+      {
+        "id": "case-6",
+        "input": "\n",
+        "expectedOutput": "\n"
+      },
+      {
+        "id": "case-7",
+        "input": " a9 \n",
+        "expectedOutput": " A9 \n"
+      },
+      {
+        "id": "case-8",
+        "input": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n",
+        "expectedOutput": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\n"
       }
     ],
+    "examples": [
+      {
+        "input": "hello\n",
+        "output": "HELLO\n"
+      },
+      {
+        "input": "C Path 123\n",
+        "output": "C PATH 123\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "f7b1d25c27ef7e191efa337bc55b25091f2c8e11a4795e8147dfb8ef5634ec78",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -2452,12 +2807,12 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "输入为 int 范围内除最小值外的整数。",
+    "constraints": "−1000000000 ≤ n ≤ 1000000000，保证取相反数时不会溢出。",
     "id": "orig-function-absolute",
     "title": "用函数求绝对值",
-    "chapter": "循环控制与函数基础",
+    "chapter": "函数与递归",
     "topics": [
       "函数",
       "返回值",
@@ -2470,21 +2825,21 @@
     "examples": [
       {
         "input": "-8\n",
-        "output": "8"
+        "output": "8\n"
       },
       {
         "input": "0\n",
-        "output": "0"
+        "output": "0\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 函数 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "绝对值是数到 0 的距离。",
+      "函数的参数和返回值都可以用 int。",
+      "参数为负时返回它的相反数，否则原样返回。"
     ],
-    "explanation": "这道题通过函数练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nint absolute(int n){return n<0?-n:n;}\nint main(void){int n;if(scanf(\"%d\",&n)!=1)return 1;printf(\"%d\\n\",absolute(n));return 0;}",
+    "explanation": "参数 n 接收实参的值，函数用 return 把计算结果交回调用处。主函数负责输入输出。本题限定了范围，在常见的 32 位 int 环境里，最小负数的相反数不能用 int 表示。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint absolute(int n) {\n    if (n < 0) return -n;\n    return n;\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    printf(\"%d\\n\", absolute(n));\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -2510,11 +2865,21 @@
         "id": "case-5",
         "input": "1000\n",
         "expectedOutput": "1000\n"
+      },
+      {
+        "id": "case-6",
+        "input": "-1000000000\n",
+        "expectedOutput": "1000000000\n"
+      },
+      {
+        "id": "case-7",
+        "input": "1000000000\n",
+        "expectedOutput": "1000000000\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "bbc170c3ff176db5227c19202805c79b0d6ab87cb90f2141a58f391c85c6b5f5",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
@@ -2524,39 +2889,39 @@
     "sourceKind": "original",
     "reviewStatus": "reviewed",
     "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
+    "testVersion": "foundations-v1",
     "author": "C·Path maintainers",
-    "constraints": "0 ≤ n ≤ 12。",
+    "constraints": "0 ≤ n ≤ 12。练习递归时，每一层调用都要接近终止条件。",
     "id": "orig-recursive-factorial",
     "title": "递归计算阶乘",
-    "chapter": "循环控制与函数基础",
+    "chapter": "函数与递归",
     "topics": [
       "递归",
       "函数",
       "返回值"
     ],
-    "difficulty": "进阶",
-    "statement": "使用递归函数计算 n!。",
+    "difficulty": "基础",
+    "statement": "练习递归调用，按 0! = 1、n! = n × (n − 1)! 定义一个函数来求阶乘。",
     "inputFormat": "输入一个非负整数 n。",
     "outputFormat": "输出 n 的阶乘。",
     "examples": [
       {
         "input": "0\n",
-        "output": "1"
+        "output": "1\n"
       },
       {
         "input": "1\n",
-        "output": "1"
+        "output": "1\n"
       }
     ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 递归 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "先写出 4! 与 3! 的关系。",
+      "0! 等于 1，遇到它应直接返回。",
+      "其他层先等待较小问题返回，再乘上这一层自己的参数。"
     ],
-    "explanation": "这道题通过递归练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nlong long factorial(int n){if(n<=1)return 1;return n*factorial(n-1);}\nint main(void){int n;if(scanf(\"%d\",&n)!=1)return 1;printf(\"%lld\\n\",factorial(n));return 0;}",
+    "explanation": "调用 factorial(3) 时，参数依次变成 3、2、1、0。最深层返回 1，随后各层依次得到 1、2、6。每次调用都有自己的 n。输出测试只能检查结果，可以自己追踪各层的调用与返回来核对递归。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nint factorial(int n) {\n    if (n == 0) return 1;\n    return n * factorial(n - 1);\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    printf(\"%d\\n\", factorial(n));\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -2582,53 +2947,42 @@
         "id": "case-5",
         "input": "12\n",
         "expectedOutput": "479001600\n"
+      },
+      {
+        "id": "case-6",
+        "input": "3\n",
+        "expectedOutput": "6\n"
       }
     ],
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "fba8d7096d0eada87c9769f59586a470dc40a4887206408c9ff2e544658fd076",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "整数绝对值不超过 100000。",
     "id": "orig-pointer-swap",
     "title": "使用指针交换两个数",
-    "chapter": "循环控制与函数基础",
+    "chapter": "指针与内存",
+    "difficulty": "进阶",
     "topics": [
       "指针",
       "函数参数",
       "交换"
     ],
-    "difficulty": "进阶",
     "statement": "编写 swap 函数，通过指针交换两个整数。",
+    "constraints": "整数绝对值不超过 100000。",
     "inputFormat": "输入两个整数。",
     "outputFormat": "输出交换后的 a 和 b，用空格分隔。",
-    "examples": [
-      {
-        "input": "1 2\n",
-        "output": "2 1"
-      },
-      {
-        "input": "-3 8\n",
-        "output": "8 -3"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 指针 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "交换前先保存其中一个旧值。",
+      "给函数传入两个变量的地址，调用时使用 &。",
+      "在函数内部通过 * 读取或修改目标值。"
     ],
-    "explanation": "这道题通过指针练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\nvoid swap(int *a,int *b){int t=*a;*a=*b;*b=t;}\nint main(void){int a,b;if(scanf(\"%d%d\",&a,&b)!=2)return 1;swap(&a,&b);printf(\"%d %d\\n\",a,b);return 0;}",
+    "explanation": "参数接收的是地址的副本，两次解引用写入作用于调用者的原变量。临时变量保证第一次写入后仍能找回原值。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 使用指针交换两个数 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\nvoid swap(int *first, int *second) {\n    int old = *first;\n    *first = *second;\n    *second = old;\n}\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d%d\", &a, &b) != 2) return 1;\n    swap(&a, &b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -2654,53 +3008,58 @@
         "id": "case-5",
         "input": "5 5\n",
         "expectedOutput": "5 5\n"
+      },
+      {
+        "id": "case-6",
+        "input": "-100000 100000\n",
+        "expectedOutput": "100000 -100000\n"
       }
     ],
+    "examples": [
+      {
+        "input": "1 2\n",
+        "output": "2 1\n"
+      },
+      {
+        "input": "-3 8\n",
+        "output": "8 -3\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "a718f73ccc360d31b625341d977dd29d63f88d8e3e77b9a175101c2f94b58a0c",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }
   },
   {
-    "source": "C·Path Originals / 原创基础练习",
-    "sourceKind": "original",
-    "reviewStatus": "reviewed",
-    "contentStatus": "ready-for-local-judge",
-    "testVersion": "originals-v2",
-    "author": "C·Path maintainers",
-    "constraints": "成绩在 0 到 100 之间。",
     "id": "orig-student-average",
     "title": "结构体保存成绩",
-    "chapter": "结构体与自定义类型",
+    "chapter": "结构体与枚举",
+    "difficulty": "进阶",
     "topics": [
       "结构体",
       "数组",
       "平均值"
     ],
-    "difficulty": "进阶",
     "statement": "用结构体保存一名学生的三门成绩，输出平均分。",
+    "constraints": "姓名由 1 到 20 个英文字母组成，每门成绩在 0 到 100 之间。",
     "inputFormat": "输入姓名（不含空格）和三门整数成绩。",
     "outputFormat": "输出平均分，保留一位小数。",
-    "examples": [
-      {
-        "input": "Li 90 80 70\n",
-        "output": "80.0"
-      },
-      {
-        "input": "A 100 100 100\n",
-        "output": "100.0"
-      }
-    ],
     "hints": [
-      "先明确输入中的数据和需要输出的结果，再选择 结构体 相关语法。",
-      "把程序拆成读取、处理、输出三个阶段，先用最小样例手动跟踪变量变化。",
-      "完成后检查边界值、循环条件和输出换行，确认每个测试都使用了真实输入。"
+      "一条学生记录由姓名和三门成绩组成。",
+      "字符数组要比允许的姓名多留一个结束符位置。",
+      "求和后除以 3.0，按一位小数输出。"
     ],
-    "explanation": "这道题通过结构体练习把输入、处理和输出串起来，适合在完成前置知识后独立实现。",
-    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n",
-    "referenceSolution": "#include <stdio.h>\ntypedef struct{char name[21];int score[3];}Student;\nint main(void){Student s;if(scanf(\"%20s%d%d%d\",s.name,&s.score[0],&s.score[1],&s.score[2])!=4)return 1;printf(\"%.1f\\n\",(s.score[0]+s.score[1]+s.score[2])/3.0);return 0;}",
+    "explanation": "把同一人的字段收进结构体，用点号访问。读入姓名时限制宽度，计算时用浮点除法保留小数，再由 %.1f 完成舍入。",
+    "starterCode": "#include <stdio.h>\n\nint main(void) {\n    /* 结构体保存成绩 */\n    return 0;\n}\n",
+    "referenceSolution": "#include <stdio.h>\n\ntypedef struct {\n    char name[21];\n    int score[3];\n} Student;\n\nint main(void) {\n    Student student;\n    if (scanf(\"%20s\", student.name) != 1) return 1;\n    int total = 0;\n    for (int i = 0; i < 3; ++i) {\n        if (scanf(\"%d\", &student.score[i]) != 1) return 1;\n        total += student.score[i];\n    }\n    printf(\"%.1f\\n\", total / 3.0);\n    return 0;\n}\n",
     "testCases": [
       {
         "id": "case-1",
@@ -2726,11 +3085,42 @@
         "id": "case-5",
         "input": "Z 88 92 90\n",
         "expectedOutput": "90.0\n"
+      },
+      {
+        "id": "case-6",
+        "input": "Lin 1 0 0\n",
+        "expectedOutput": "0.3\n"
+      },
+      {
+        "id": "case-7",
+        "input": "WWWWWWWWWWWWWWWWWWWW 80 80 82\n",
+        "expectedOutput": "80.7\n"
+      },
+      {
+        "id": "case-8",
+        "input": "K 0 0 0\n",
+        "expectedOutput": "0.0\n"
       }
     ],
+    "examples": [
+      {
+        "input": "Li 90 80 70\n",
+        "output": "80.0\n"
+      },
+      {
+        "input": "A 100 100 100\n",
+        "output": "100.0\n"
+      }
+    ],
+    "source": "C·Path Originals / 原创练习",
+    "sourceKind": "original",
+    "author": "C·Path maintainers",
+    "reviewStatus": "reviewed",
+    "contentStatus": "ready-for-local-judge",
+    "testVersion": "1.0.0",
     "provenance": {
       "path": "src/data/originals-phase6.json",
-      "sha256": "generated-from-reviewed-original",
+      "sha256": "900167ec36042b7ee94fd6330c1e3cef553c33c1e1d44ccbb876df02fe9ed58f",
       "readmeScore": "",
       "contentStatus": "C·Path authored content"
     }

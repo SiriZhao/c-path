@@ -1,93 +1,156 @@
 [
   {
+    "id": "chapter-1",
+    "number": 1,
+    "title": "第一段输出",
+    "topics": [
+      "main",
+      "printf",
+      "转义字符"
+    ],
+    "requires": []
+  },
+  {
     "id": "chapter-2",
     "number": 2,
-    "title": "变量、运算符和表达式",
+    "title": "变量与表达式",
     "topics": [
-      "变量",
-      "运算符",
-      "表达式"
+      "输入输出",
+      "算术运算",
+      "格式化"
+    ],
+    "requires": [
+      "chapter-1"
     ]
   },
   {
     "id": "chapter-3",
     "number": 3,
-    "title": "条件判断与分支结构",
+    "title": "条件与分支",
     "topics": [
-      "条件判断",
-      "分支",
-      "逻辑表达式"
+      "比较",
+      "逻辑运算",
+      "switch"
+    ],
+    "requires": [
+      "chapter-2"
     ]
   },
   {
     "id": "chapter-4",
     "number": 4,
-    "title": "循环结构",
+    "title": "循环与模拟",
     "topics": [
-      "循环",
-      "嵌套循环",
-      "素数"
+      "for",
+      "while",
+      "嵌套循环"
+    ],
+    "requires": [
+      "chapter-3"
     ]
   },
   {
     "id": "chapter-5",
     "number": 5,
-    "title": "循环控制与函数基础",
+    "title": "函数与递归",
     "topics": [
-      "循环控制",
-      "函数",
-      "递归"
+      "参数",
+      "返回值",
+      "作用域"
+    ],
+    "requires": [
+      "chapter-4"
     ]
   },
   {
     "id": "chapter-6",
     "number": 6,
-    "title": "数据类型与字符处理",
+    "title": "字符与类型",
     "topics": [
-      "数据类型",
+      "字符编码",
       "类型转换",
-      "字符",
-      "字符串"
+      "标准库"
+    ],
+    "requires": [
+      "chapter-5"
     ]
   },
   {
     "id": "chapter-7",
     "number": 7,
-    "title": "数组与数字处理",
+    "title": "一维数组",
     "topics": [
-      "数组",
-      "整数",
-      "格式化输出"
+      "下标",
+      "遍历",
+      "排序"
+    ],
+    "requires": [
+      "chapter-6"
     ]
   },
   {
     "id": "chapter-8",
     "number": 8,
-    "title": "二维数组与综合练习",
+    "title": "矩阵与查找",
     "topics": [
       "二维数组",
-      "查找",
-      "排序"
+      "行列",
+      "查找"
+    ],
+    "requires": [
+      "chapter-7"
+    ]
+  },
+  {
+    "id": "chapter-9",
+    "number": 9,
+    "title": "字符串",
+    "topics": [
+      "结束符",
+      "文本处理",
+      "单词"
+    ],
+    "requires": [
+      "chapter-8"
     ]
   },
   {
     "id": "chapter-10",
     "number": 10,
-    "title": "字符串",
+    "title": "指针与内存",
     "topics": [
-      "字符串",
-      "字符数组",
-      "指针"
+      "取地址",
+      "解引用",
+      "动态分配"
+    ],
+    "requires": [
+      "chapter-9"
     ]
   },
   {
     "id": "chapter-11",
     "number": 11,
-    "title": "结构体与自定义类型",
+    "title": "结构体与枚举",
     "topics": [
-      "结构体",
-      "自定义类型",
-      "数据组织"
+      "成员",
+      "记录",
+      "枚举值"
+    ],
+    "requires": [
+      "chapter-10"
+    ]
+  },
+  {
+    "id": "chapter-12",
+    "number": 12,
+    "title": "综合实践",
+    "topics": [
+      "数据分析",
+      "模拟",
+      "标准流"
+    ],
+    "requires": [
+      "chapter-11"
     ]
   }
 ]
