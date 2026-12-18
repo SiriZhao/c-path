@@ -1,122 +1,219 @@
-/** Keep the GitHub learning links in sync with the actual course and exercise bank. */
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
-import { chapters, groups, records } from './catalog.mjs'
+/** Generate both catalogs from the app's actual routes, translations and study plans. */
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
+import { strict as assert } from 'node:assert'
+import { runnerImport } from 'vite'
+import { generate, records } from './catalog.mjs'
+import { problems, webPaths } from './library.mjs'
 
 const check = process.argv.includes('--check')
-const site = 'https://sirizhao.github.io/c-path/#/'
-const read = (path) => readFileSync(path, 'utf8').replaceAll('\r\n', '\n')
+const site = JSON.parse(readFileSync('package.json', 'utf8')).homepage
+const md = (s) => s.replace(/[\\[\]|\x60*_<>]/g, (c) => '\\' + c)
+const files = new Map()
+const save = (path, lines) => files.set('docs/' + path, lines.join('\n').trimEnd() + '\n')
 const count = (n) => n.toLocaleString('en-US')
-const escape = (s) => s.replace(/[\\[\]|\x60*_<>]/g, (c) => '\\' + c)
-const link = (name, path) => '[' + escape(name) + '](' + site + path + ')'
-const question = (q) => link(q.title, 'practice/' + q.id)
-const course = (c) => link(String(c.number).padStart(2, '0') + ' ' + c.title, 'courses/' + c.id)
-const featured = [
-  'orig-escape-path',
-  'orig-box-remainder',
-  'orig-leap-year',
-  'orig-sum-digits',
-  'orig-recursive-factorial',
-  'orig-two-keys',
-  'orig-average',
-  'orig-boundary-sum',
-  'orig-space-cleanup',
-  'orig-pointer-swap',
-  'orig-receipt-total',
-  'orig-borrow-menu',
-]
-const inventory =
-  '**' +
-  chapters.length +
-  ' 章可运行课程**　·　**' +
-  records.length +
-  ' 道原创练习**　·　**' +
-  count(records.reduce((n, q) => n + q.testCases.length, 0)) +
-  ' 组本地测试**'
-const preview = ['| 章节与示例 | 选一道练习 | 全章题目 |', '| --- | --- | ---: |']
-const index = [
-  '# C·Path 练习目录',
-  '',
-  inventory,
-  '',
-  '点击题名进入编辑器。用浏览器的页内查找搜索知识点，也可以打开[在线题库](' +
-    site +
-    'bank)按难度和完成状态筛选。',
-  '',
-  '[仓库首页](../README.md) · [专项练习与自测](practice-trails.md) · [我的复习](' + site + 'review)',
-  '',
-  chapters.map((c) => '[' + escape(c.title) + '](#' + c.id + ')').join(' · '),
-]
-for (const [i, c] of chapters.entries()) {
-  const group = groups[i]
-  const feature = group.find((q) => q.id === featured[i]) || group[0]
-  const bank = link(group.length + ' 题', 'bank?chapter=' + encodeURIComponent(c.title))
-  preview.push('| ' + course(c) + ' | ' + question(feature) + ' | ' + bank + ' |')
-  index.push(
-    '',
-    '<a id="' + c.id + '"></a>',
-    '',
-    '## ' + course(c),
-    '',
-    bank + ' · ' + c.topics.map(escape).join(' · '),
-    '',
-    '| 练习 | 难度 | 知识点 |',
-    '| --- | --- | --- |',
+const tests = [...records, ...problems].reduce((n, q) => n + q.testCases.length, 0)
+const checks = webPaths.flatMap((t) => t.projects).reduce((n, q) => n + q.checks.length, 0)
+generate()
+for (const locale of ['zh', 'en']) {
+  const base = site + '?lang=' + locale
+  globalThis.location = new URL(base)
+  const { module: m } = await runnerImport('./tools/guide-model.ts')
+  const {
+    en,
+    t,
+    local,
+    practiceLink,
+    tracks,
+    plans,
+    planLink,
+    nameOf,
+    groupFor,
+    series,
+    courseLink,
+    difficulty,
+  } = m
+  assert.equal(en, locale === 'en')
+  const ext = t('.md', '.en.md'),
+    other = t('.en.md', '.md')
+  const link = (title, href) => '[' + md(title) + '](' + base + href + ')'
+  const entry = (q) => link(q.title, practiceLink(q.id))
+  const unit = (c) => link(String(c.number).padStart(2, '0') + ' · ' + local(c.title), courseLink(c.id))
+  const guide = (id) => 'courses/' + id + ext
+  const total = tracks.reduce((n, c) => n + c.chapters.length, 0)
+  const stats = t(
+    total +
+      ' 章 · ' +
+      count(m.all.length) +
+      ' 道练习 · ' +
+      count(tests) +
+      ' 组输入输出用例 · ' +
+      checks +
+      ' 项网页检查',
+    total +
+      ' lessons · ' +
+      count(m.all.length) +
+      ' exercises · ' +
+      count(tests) +
+      ' input/output cases · ' +
+      checks +
+      ' web checks',
   )
-  for (const q of group)
-    index.push('| ' + question(q) + ' | ' + q.difficulty + ' | ' + q.topics.map(escape).join('、') + ' |')
-}
-function publish(file, content) {
-  if (check) {
-    if (!existsSync(file) || read(file) !== content) throw new Error('Stale ' + file + '. Run node tools/public-guide.mjs.')
-  } else writeFileSync(file, content)
-}
-let home = read('README.md')
-for (const [name, value] of [
-  ['inventory', inventory],
-  ['chapters', preview.join('\n')],
-]) {
-  const start = '<!-- ' + name + ':start -->',
-    end = '<!-- ' + name + ':end -->'
-  const a = home.indexOf(start),
-    b = home.indexOf(end)
-  if (a < 0 || b <= a) throw new Error('Missing README section ' + name)
-  home = home.slice(0, a + start.length) + '\n' + value + '\n' + home.slice(b)
-}
-publish('README.md', home)
-publish('docs/exercises.md', index.join('\n') + '\n')
-
-const routes = new Set([
-  '',
-  'courses',
-  'settings',
-  'review',
-  'help',
-  'bank',
-  'bank?archive=1',
-  ...chapters.flatMap((c) => ['courses/' + c.id, 'bank?chapter=' + encodeURIComponent(c.title)]),
-  ...records.map((q) => 'practice/' + q.id),
-])
-const targets = new Set()
-const markdown = (dir) =>
-  readdirSync(dir)
-    .filter((n) => n.endsWith('.md'))
-    .map((n) => dir + '/' + n)
-for (const file of [...markdown('.'), ...markdown('docs')]) {
-  const body = read(file)
-  for (const [, value] of body.matchAll(/(?:\]\(|(?:src|srcset|href)=")([^\s")]+)/g)) {
-    if (value.startsWith(site)) {
-      if (!routes.has(value.slice(site.length))) throw new Error(file + ' has a stale learning link ' + value)
-      targets.add(value)
-    } else if (!/^(https?:|#|mailto:)/.test(value)) {
-      const path = resolve(dirname(file), decodeURIComponent(value.split('#')[0]))
-      if (!existsSync(path)) throw new Error(file + ' links to missing ' + value)
-    }
+  const home = '[' + t('仓库首页', 'Home') + '](../README' + ext + ')'
+  const otherText = t('English', '简体中文')
+  const main = [
+    t('# 码途课程与题目目录', '# CodeTrail course and exercise directory'),
+    '',
+    home +
+      ' · [' +
+      otherText +
+      '](exercises' +
+      other +
+      ') · [' +
+      t('学习计划', 'Study plans') +
+      '](practice-trails' +
+      ext +
+      ') · ' +
+      link(t('搜索题库', 'Search the library'), '#/bank'),
+    '',
+    '**' + stats + '**',
+    '',
+    t(
+      '点击路径名查看章目录，或直接打开右侧的练习。通用题可以换语言重做，总数只计一次。',
+      'Choose a path for its full syllabus, or try an exercise on the right. Shared problems count once, even when you solve them in several languages.',
+    ),
+    '',
+    t(
+      '| 学习路径 | 章节 | 路径内练习 | 从这里开始 |',
+      '| Learning path | Lessons | Exercises in path | Try one |',
+    ),
+    '| --- | ---: | ---: | --- |',
+  ]
+  const kinds = {
+    read: t('代码补全', 'Complete the code'),
+    project: t('项目实战', 'Mini project'),
+    repair: t('修复代码', 'Debugging'),
+    web: t('网页实作', 'Web lab'),
+    code: t('编程', 'Coding'),
   }
+  const ordered = [m.trackById.get('dsa'), ...m.paths]
+  const seen = new Set()
+  for (const track of ordered) {
+    const { id, chapters } = track
+    const name = nameOf(id),
+      rows = series(id)
+    const sample = rows.find((q) => q.kind === 'project') ?? rows.find((q) => q.kind !== 'read')
+    main.push(
+      '| [' +
+        md(name) +
+        '](' +
+        guide(id) +
+        ') | ' +
+        chapters.length +
+        ' | ' +
+        rows.length +
+        ' | ' +
+        entry(sample) +
+        ' |',
+    )
+    const lines = [
+      '# ' + name + ' · ' + t('课程与练习', 'Lessons and practice'),
+      '',
+      '[' +
+        t('全部路径', 'All paths') +
+        '](../exercises' +
+        ext +
+        ') · [' +
+        otherText +
+        '](' +
+        id +
+        other +
+        ') · ' +
+        link(t('在线题库', 'Practice online'), '#/bank?track=' + id),
+      '',
+      local(track.summary),
+      '',
+      t(
+        '点击章名进入课程，点击题名打开工作台。',
+        'Choose a lesson heading for the walkthrough or an exercise title to open the editor.',
+      ),
+      '',
+    ]
+    for (const ch of chapters) {
+      lines.push(
+        '## ' + unit(ch),
+        '',
+        t('| 练习 | 形式 | 难度 |', '| Exercise | Format | Level |'),
+        '| --- | --- | --- |',
+      )
+      for (const q of groupFor(ch.id)) {
+        assert(m.byKey.has(q.id) && kinds[q.kind] && q.title)
+        seen.add(q.key)
+        lines.push(
+          '| ' +
+            entry(q) +
+            ' | ' +
+            (q.key.startsWith('core-') ? t('跨语言基础题', 'Shared problem') : kinds[q.kind]) +
+            ' | ' +
+            difficulty(q.difficulty) +
+            ' |',
+        )
+      }
+      lines.push('')
+    }
+    save(guide(id), lines)
+  }
+  assert.equal(seen.size, m.all.length)
+  save('exercises' + ext, main)
+  const guidePlans = [
+    t('# 选一个学习计划', '# Choose a study plan'),
+    '',
+    home +
+      ' · [' +
+      otherText +
+      '](practice-trails' +
+      other +
+      ') · [' +
+      t('课程目录', 'All courses') +
+      '](exercises' +
+      ext +
+      ') · ' +
+      link(t('查看在线计划', 'Browse plans'), '#/plans'),
+    '',
+    t(
+      '选择一个目标，打开计划后可以更换语言。开始计划会把下一题固定在首页。已经通过的题会自动计入。',
+      'Pick a goal. You can change languages on the plan page. Start a plan to pin your next exercise to the home page. Previous passes already count.',
+    ),
+    '',
+  ]
+  for (const p of plans) {
+    const lang = p.languages[0],
+      days = p.days(lang)
+    guidePlans.push(
+      '## ' + link(p.title, planLink(p.id, lang)),
+      '',
+      p.intro,
+      '',
+      t('下表以 ' + nameOf(lang) + ' 为例。', 'Schedule shown for ' + nameOf(lang) + '.'),
+      '',
+      t('| 天数 | 今日目标 | 练习 |', '| Day | Goal | Exercises |'),
+      '| ---: | --- | --- |',
+    )
+    days.forEach(({ goal, rows }, i) =>
+      guidePlans.push('| ' + (i + 1) + ' | ' + md(goal) + ' | ' + rows.map(entry).join(' · ') + ' |'),
+    )
+    guidePlans.push('')
+  }
+  save('practice-trails' + ext, guidePlans)
+  console.log(locale, tracks.length, 'paths,', plans.length, 'plans,', stats)
 }
-console.log(
-  'Verified GitHub guide for %d chapters, %d exercises and %d distinct learning links.',
-  chapters.length,
-  records.length,
-  targets.size,
-)
+delete globalThis.location
+if (!check) mkdirSync('docs/courses', { recursive: true })
+const outdated = []
+for (const [path, content] of files) {
+  if (check) {
+    if (!existsSync(path) || readFileSync(path, 'utf8').replaceAll('\r\n', '\n') !== content)
+      outdated.push(path)
+  } else writeFileSync(path, content)
+}
+if (outdated.length) throw Error('Run npm run guides to update: ' + outdated.join(', '))
+console.log(files.size, check ? 'guides current' : 'guides generated')

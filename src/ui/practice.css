@@ -483,3 +483,153 @@
     display: none;
   }
 }
+
+.toolbar select {
+  max-width: 156px;
+  min-height: 32px;
+  padding: 4px 8px;
+  color: var(--ink);
+  font: 500 0.89rem/1.5 system-ui;
+}
+.problem .engine-note {
+  font-size: 0.86rem;
+  color: var(--muted);
+  border-left: 3px solid var(--accent);
+  padding: 4px 10px;
+  margin-top: 12px;
+}
+.crumbs > a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.crumbs .actions {
+  flex-shrink: 0;
+}
+.crumbs small {
+  white-space: nowrap;
+}
+@media (max-width: 850px) {
+  .toolbar select {
+    max-width: 110px;
+  }
+  .crumbs > a {
+    font-size: 0.8rem;
+    max-width: 42%;
+  }
+  .crumbs .actions {
+    gap: 8px;
+  }
+  .crumbs:lang(en) .actions {
+    gap: 6px;
+  }
+  .crumbs:lang(en) .actions button {
+    font-size: 0.77rem;
+  }
+  .runbar:lang(en) button {
+    font-size: 0.8rem;
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 480px) {
+  .toolbar strong:has(select) > svg,
+  .runbar:lang(en) svg {
+    display: none;
+  }
+  .toolbar:has(select) small {
+    max-width: 68px;
+    overflow-wrap: anywhere;
+  }
+  .toolbar button {
+    width: 38px;
+  }
+  .crumbs > a {
+    max-width: 38%;
+  }
+  .crumbs .actions {
+    flex-shrink: 1;
+    flex-wrap: nowrap;
+    white-space: normal;
+  }
+  .crumbs .next {
+    white-space: nowrap;
+  }
+}
+.problem .repair-note {
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 0.89rem;
+  line-height: 1.55;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.toolbar small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.toolbar strong {
+  min-width: 0;
+}
+.toolbar button {
+  flex-shrink: 0;
+}
+@media (max-width: 480px) {
+  .toolbar small {
+    position: absolute;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    margin: 0;
+  }
+  .toolbar strong {
+    margin-right: auto;
+  }
+  .toolbar select {
+    width: 100%;
+  }
+}
+@media (max-width: 370px) {
+  .toolbar {
+    padding-left: 7px;
+  }
+  .toolbar button {
+    width: 34px;
+  }
+}
+
+.solution-heading {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.solution-heading select {
+  max-width: 100%;
+  margin-left: auto;
+}
+
+.worked {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  line-height: 1.65;
+}
+.worked h3 {
+  margin: 0 0 8px;
+}
+.worked code {
+  overflow-wrap: anywhere;
+  font-size: 0.9em;
+  color: var(--accent);
+}
+.worked ol {
+  padding-left: 1.5em;
+  margin: 8px 0 0;
+}
+.worked li + li {
+  margin-top: 6px;
+}
+.worked li::marker {
+  font-weight: 700;
+  color: var(--accent);
+}

@@ -1,67 +1,26 @@
-# C·Path 使用指南
+# 第一次使用 CodeTrail 码途
 
-[仓库首页](README.md) · [进入学习台](https://sirizhao.github.io/c-path/) · [English](README.en.md) · [验收记录](docs/qa-status.md)
+[中文首页](README.md) · [English](README.en.md) · [全部课程](docs/exercises.md) · [打开学习台](https://sirizhao.github.io/code-trail/?lang=zh)
 
-C·Path 是中文 C 语言学习工作台。学生可以在浏览器里改示例、写程序、看诊断、再提交本地测试。无需账号、密钥或安装编译器。下图和数据对应本仓库的 **1.0.0**，线上版本取决于最近一次 Pages 部署。
+## 用十分钟做完第一道题
 
-![浅色学习台，第一题、章节和按知识点练习](assets/screenshots/v1.0.0/home.png)
+1. 进入 [Python 的第一章](https://sirizhao.github.io/code-trail/?lang=zh#/courses/python-1)，先猜程序会输出什么，再点“运行示例”。把两个数之间的空格改成三个，观察结果。
+2. 打开[代码补全](https://sirizhao.github.io/code-trail/?lang=zh#/practice/python-read-1)，选出缺失的那一段，点“检查答案”。如果选错，先看看提示说的是哪种数据类型。
+3. 试试[两站客流](https://sirizhao.github.io/code-trail/?lang=zh#/practice/python-join)。保留读入循环，只改处理数据的部分。运行样例后，再提交本地测试。
+4. 如果某组答案不符，展开该组查看输入、期望值和实际值。找到第一处差异，再决定是算法问题还是输出格式问题。
+5. 想接着练，打开[编程第一周](https://sirizhao.github.io/code-trail/?lang=zh#/plans/first-week?language=python)，开始计划。今天已经通过的题会计入进度。
 
-## 第一次使用
+## 我已经学过一门语言
 
-1. 打开[第一章讲解](https://sirizhao.github.io/c-path/#/courses/chapter-1)，运行两行输出的示例，试着去掉第一个换行符。
-2. 打开 [Hello, C·Path!](https://sirizhao.github.io/c-path/#/practice/orig-hello-world)，点 **运行**。起始程序会输出 `Hello, C!`，和目标问候语有一点不同。
-3. 点 **提交本地测试**，展开第一处差异。修改引号内的文字后再试。卡住时逐条看提示，做完再打开思路与参考解。
-4. 选择 **下一题**。想回头做的题可以标记复习。下次打开学习台会根据上次位置和已完成的题目推荐练习。
+- 在[题库](https://sirizhao.github.io/code-trail/?lang=zh#/bank)按路径、章节、题型、难度和状态筛选。搜索支持中英文知识点，例如“二分查找”和“binary search”。
+- 在通用题或算法题的编辑器里切换语言。每门语言有自己的草稿和测试状态。切换参考解法的语言时，你的代码保持原样。
+- 在[算法课程](https://sirizhao.github.io/code-trail/?lang=zh#/courses/dsa-1)点“换组数据”，改完输入后生成推演。拖动滑块，找出某个变量第一次改变的位置。手动改写 Python 代码后，点“还原示例”即可重新推演。
+- 在[网页实作](https://sirizhao.github.io/code-trail/?lang=zh#/practice/css-lab-tint)里输入 CSS，预览会随之变化。点击“检查页面”可以看哪些选择器和计算样式还需要调整。
 
-![题库与组合筛选](assets/screenshots/v1.0.0/bank.png)
+## 在不同设备间接续学习
 
-12 章包括第一段输出、变量与表达式、条件与分支、循环与模拟、函数与递归、字符与类型、一维数组、矩阵与查找、字符串、指针与内存、结构体与枚举、综合实践。每章均有可编辑、可执行的示例。部分章节可逐步观察变量和指针变化。
+手机上用“题目”“代码”“结果”切换视图。电脑上可按 Ctrl 或 ⌘ 加 Enter 运行，按 Esc 再按 Tab 离开编辑器。点收藏可以留下好题，标记复习后可以在[复习页](https://sirizhao.github.io/code-trail/?lang=zh#/review)集中重做。
 
-- **200 道原创练习，1,323 组本地测试**。397 个样例来自同一组测试数据，不重复计数。3 道固定输出题各用 1 组，其余题目至少 5 组。
-- **38 条 C_PAT 来源档案**独立保留。网站只展示标题与来源信息，允许自行写草稿，不提供原题判定。
-- 本地测试比较实际标准输出。统一换行符并容许末尾相差一个换行，其余空格和标点参与比较。所有数据均在客户端可见。通过测试只表示满足这些用例，无法证明具体算法或语法写法。
+要带走一道题，用编辑器的下载按钮。要迁移全部进度，在[设置](https://sirizhao.github.io/code-trail/?lang=zh#/settings)中导出记录。导入会替换本机记录，先核对界面显示的草稿数量。旧版 C·Path 的学习记录也可导入。
 
-![练习工作区](assets/screenshots/v1.0.0/practice.png)
-
-## 编辑、运行与记录
-
-在电脑上拖动分隔线调整题面宽度，Ctrl 或 ⌘ 加 Enter 运行。Tab 缩进，Esc 后按 Tab 离开编辑器。手机用“题目 / 代码 / 结果”切换，符号栏可以左右滑动。
-
-| 手机学习台 | 代码与输入 | 深色编辑器 |
-| --- | --- | --- |
-| ![学习台](assets/screenshots/v1.0.0/home-mobile.png) | ![编辑器](assets/screenshots/v1.0.0/editor-mobile.png) | ![深色](assets/screenshots/v1.0.0/practice-dark-mobile.png) |
-
-程序在浏览器内的隔离 Worker 中编译执行。首次运行会从本站加载 xcc-wasm。它支持本站用到的单文件 C 子集，具体差异、输入限制和临时文件行为见[运行器说明](docs/runtime.md)。参考程序另用 GCC 与 Clang 做 C11 验证。
-
-草稿、进度、收藏和主题保存在当前浏览器。更换设备、清除站点数据或更换站点域名前，请在 **设置** 中导出 JSON。支持导入旧版 v1、v2 记录。如果另一个标签页更新了数据，先导出本页的修改，再刷新读取新记录。
-
-## 本地开发
-
-开发者需要 Node.js 24、npm 和 Python 3.12。完整原生验证需要 GCC 和 Clang。Windows 可在 Ubuntu WSL 中执行原生验证。
-
-~~~sh
-npm ci
-npm run dev
-~~~
-
-打开开发服务器输出的地址，路径为 `/c-path/`。修改题库后执行 `npm run catalog` 或重启开发服务器。
-
-~~~sh
-npm run audit:bank
-npm run audit:formal
-node tools/public-guide.mjs --check
-npm run audit:licenses
-npm run validate:originals
-npm run typecheck
-npm test
-npm run build
-npx playwright install chromium firefox webkit
-npm run test:e2e
-npm run preview
-~~~
-
-浏览器测试自动启动生产预览，需要端口 4173 空闲。可用环境变量 `PLAYWRIGHT_PORT` 更换测试端口。手动预览时可直接打开 [第一题](http://127.0.0.1:4173/c-path/#/practice/orig-hello-world)。构建产物在 `dist/`，应通过 HTTP 提供。用 `python tools/package_site.py` 生成静态包和逐文件哈希。
-
-[贡献练习](docs/question-authoring.md) · [架构与部署](docs/architecture.md) · [第三方许可](THIRD_PARTY_NOTICES.md) · [MIT](LICENSE)
-
-本项目独立维护，与浙江大学、PAT 或课程平台无隶属关系。
+完整语言清单和运行位置见[项目首页](README.md)。在线运行会先显示目的站点。服务繁忙时，可以在设置中选择该语言支持的另一个服务，也可下载练习包，在自己的开发环境里继续。

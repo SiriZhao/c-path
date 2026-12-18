@@ -1,0 +1,6 @@
+type Edge struct { u, v, w int }
+edges := []Edge{}
+for i := 1; i < len(a); i += 3 {
+    edges = append(edges, Edge{a[i], a[i+1], a[i+2]})
+}
+sort.Slice(edges, func(i, j int) bool { return edges[i].w < edges[j].w })

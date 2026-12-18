@@ -1,0 +1,1105 @@
+@@ slice
+const [l, r] = a
+const prefix = [0]
+for (let i = 2; i < a.length; i++) {
+  prefix.push(prefix[i - 2] + a[i])
+}
+return prefix[r + 1] - prefix[l]
+
+@@ pivot
+let right = a.reduce((sum, x) => sum + x, 0)
+let left = 0
+for (let i = 0; i < a.length; i++) {
+  right -= a[i]
+  if (left === right) return i
+  left += a[i]
+}
+return -1
+
+@@ equal-bits
+const first = new Map([[0, -1]])
+let balance = 0, longest = 0
+for (let i = 0; i < a.length; i++) {
+  balance += a[i] === 1 ? 1 : -1
+  const j = first.get(balance)
+  if (j === undefined) first.set(balance, i)
+  else longest = Math.max(longest, i - j)
+}
+return longest
+
+@@ overlap
+const changes = Array(a[0] + 1).fill(0)
+for (let i = 1; i < a.length; i += 3) {
+  changes[a[i]] += a[i + 2]
+  changes[a[i + 1] + 1] -= a[i + 2]
+}
+let count = 0, peak = 0
+for (const delta of changes) {
+  count += delta
+  peak = Math.max(peak, count)
+}
+return peak
+
+@@ target-sum
+const counts = new Map([[0, 1]])
+let sum = 0, total = 0
+for (let i = 1; i < a.length; i++) {
+  sum += a[i]
+  total += counts.get(sum - a[0]) ?? 0
+  counts.set(sum, (counts.get(sum) ?? 0) + 1)
+}
+return total
+
+@@ mirror
+for (let l = 0, r = a.length - 1; l < r; l++, r--) {
+  if (a[l] !== a[r]) return 0
+}
+return 1
+
+@@ two-sum
+let l = 1, r = a.length - 1
+while (l < r) {
+  const sum = a[l] + a[r]
+  if (sum === a[0]) return 1
+  if (sum < a[0]) l++
+  else r--
+}
+return 0
+
+@@ fixed
+const k = a[0]
+let sum = 0, best = -Infinity
+for (let i = 1; i < a.length; i++) {
+  sum += a[i]
+  if (i > k) sum -= a[i - k]
+  if (i >= k) best = Math.max(best, sum)
+}
+return best
+
+@@ minimum-span
+let l = 1, sum = 0, best = Infinity
+for (let r = 1; r < a.length; r++) {
+  sum += a[r]
+  while (sum >= a[0]) {
+    best = Math.min(best, r - l + 1)
+    sum -= a[l++]
+  }
+}
+return best === Infinity ? 0 : best
+
+@@ at-most
+const counts = new Map<number, number>()
+let l = 1, best = 0
+for (let r = 1; r < a.length; r++) {
+  counts.set(a[r], (counts.get(a[r]) ?? 0) + 1)
+  while (counts.size > a[0]) {
+    const x = a[l++]
+    const remaining = counts.get(x)! - 1
+    if (remaining === 0) counts.delete(x)
+    else counts.set(x, remaining)
+  }
+  best = Math.max(best, r - l + 1)
+}
+return best
+
+@@ lower
+let l = 1, r = a.length
+while (l < r) {
+  const mid = Math.floor((l + r) / 2)
+  if (a[mid] < a[0]) l = mid + 1
+  else r = mid
+}
+return l - 1
+
+@@ copies
+function boundary(upper: boolean) {
+  let l = 1, r = a.length
+  while (l < r) {
+    const mid = Math.floor((l + r) / 2)
+    if (a[mid] < a[0] || (upper && a[mid] === a[0])) l = mid + 1
+    else r = mid
+  }
+  return l
+}
+return boundary(true) - boundary(false)
+
+@@ root
+let l = 0, r = a[0] + 1
+while (l + 1 < r) {
+  const mid = Math.floor((l + r) / 2)
+  if (mid * mid <= a[0]) l = mid
+  else r = mid
+}
+return l
+
+@@ rotation
+let l = 0, r = a.length - 1
+while (l < r) {
+  const mid = Math.floor((l + r) / 2)
+  if (a[mid] > a[r]) l = mid + 1
+  else r = mid
+}
+return l
+
+@@ capacity
+let l = 0, r = 0
+for (let i = 1; i < a.length; i++) {
+  l = Math.max(l, a[i])
+  r += a[i]
+}
+while (l < r) {
+  const cap = Math.floor((l + r) / 2)
+  let days = 1, load = 0
+  for (let i = 1; i < a.length; i++) {
+    if (load + a[i] > cap) { days++; load = 0 }
+    load += a[i]
+  }
+  if (days <= a[0]) r = cap
+  else l = cap + 1
+}
+return l
+
+@@ swaps
+let count = 0
+for (let i = 1; i < a.length; i++) {
+  if (a[i - 1] > a[i]) {
+    [a[i - 1], a[i]] = [a[i], a[i - 1]]
+    count++
+  }
+}
+return count
+
+@@ stable
+const indices = Array.from({length: a.length - 1}, (_, i) => i)
+indices.sort((i, j) => a[j + 1] - a[i + 1] || i - j)
+return indices[a[0] - 1]
+
+@@ merge-rank
+const middle = 2 + a[1]
+let i = 2, j = middle, result = 0
+for (let k = 0; k < a[0]; k++) {
+  const takeLeft = j === a.length || (i < middle && a[i] <= a[j])
+  result = takeLeft ? a[i++] : a[j++]
+}
+return result
+
+@@ intervals
+const ranges: number[][] = []
+for (let i = 0; i < a.length; i += 2) ranges.push([a[i], a[i + 1]])
+ranges.sort((x, y) => x[0] - y[0])
+let count = 0, end = -Infinity
+for (const [l, r] of ranges) {
+  if (l > end) count++
+  end = Math.max(end, r)
+}
+return count
+
+@@ inversions
+const buffer: number[] = []
+function sort(l: number, r: number): number {
+  if (r - l < 2) return 0
+  const mid = Math.floor((l + r) / 2)
+  let total = sort(l, mid) + sort(mid, r)
+  let i = l, j = mid
+  for (let k = l; k < r; k++) {
+    if (j === r || (i < mid && a[i] <= a[j])) buffer[k] = a[i++]
+    else {
+      buffer[k] = a[j++]
+      total += mid - i
+    }
+  }
+  for (let k = l; k < r; k++) a[k] = buffer[k]
+  return total
+}
+return sort(0, a.length)
+
+@@ repeat
+const seen = new Set<number>()
+for (let i = 0; i < a.length; i++) {
+  if (seen.has(a[i])) return i
+  seen.add(a[i])
+}
+return -1
+
+@@ intersection
+const left = new Set(a.slice(1, 1 + a[0]))
+let total = 0
+for (let i = 1 + a[0]; i < a.length; i++) {
+  if (left.delete(a[i])) total++
+}
+return total
+
+@@ bags
+if (a.length !== 2 * a[0] + 1) return 0
+const counts = new Map<number, number>()
+for (let i = 1; i < a.length; i++) {
+  const change = i <= a[0] ? 1 : -1
+  counts.set(a[i], (counts.get(a[i]) ?? 0) + change)
+}
+for (const n of counts.values()) if (n !== 0) return 0
+return 1
+
+@@ nearby
+const last = new Map<number, number>()
+for (let i = 1; i < a.length; i++) {
+  const j = last.get(a[i])
+  if (j !== undefined && i - j <= a[0]) return 1
+  last.set(a[i], i)
+}
+return 0
+
+@@ consecutive
+const values = new Set(a)
+let longest = 0
+for (const x of values) {
+  if (values.has(x - 1)) continue
+  let end = x
+  while (values.has(end + 1)) end++
+  longest = Math.max(longest, end - x + 1)
+}
+return longest
+
+@@ undo
+const stack: number[] = []
+for (const x of a) {
+  if (x === 0) stack.pop()
+  else stack.push(x)
+}
+return stack.pop() ?? -1
+
+@@ brackets
+const stack: number[] = []
+for (const x of a) {
+  if (x > 0) stack.push(x)
+  else if (stack.pop() !== -x) return 0
+}
+return stack.length === 0 ? 1 : 0
+
+@@ postfix
+const stack: number[] = []
+for (const x of a) {
+  if (x >= 0) stack.push(x)
+  else {
+    const b = stack.pop()!, left = stack.pop()!
+    stack.push(x === -1 ? left + b : x === -2 ? left - b : left * b)
+  }
+}
+return stack[0]
+
+@@ warm
+const days: number[] = []
+let longest = 0
+for (let i = 0; i < a.length; i++) {
+  while (days.length && a[days[days.length - 1]] < a[i]) {
+    longest = Math.max(longest, i - days.pop()!)
+  }
+  days.push(i)
+}
+return longest
+
+@@ histogram
+const stack: number[][] = []
+let best = 0
+for (let i = 0; i <= a.length; i++) {
+  const height = i < a.length ? a[i] : 0
+  let start = i
+  while (stack.length && stack[stack.length - 1][1] > height) {
+    const [left, h] = stack.pop()!
+    best = Math.max(best, h * (i - left))
+    start = left
+  }
+  stack.push([start, height])
+}
+return best
+
+@@ tickets
+const line: number[] = []
+let front = 0
+for (const x of a) {
+  if (x > 0) line.push(x)
+  else if (front < line.length) front++
+}
+return line[front] ?? -1
+
+@@ capacity-queue
+let waiting = 0, rejected = 0
+for (let i = 1; i < a.length; i++) {
+  if (a[i] === 0) waiting = Math.max(0, waiting - 1)
+  else if (waiting === a[0]) rejected++
+  else waiting++
+}
+return rejected
+
+@@ circle
+const [n, k] = a
+let survivor = 0
+for (let size = 2; size <= n; size++) {
+  survivor = (survivor + k) % size
+}
+return survivor + 1
+
+@@ maxima
+const k = a[0], queue: number[] = Array(k)
+let head = 0, size = 0, total = 0
+for (let i = 1; i < a.length; i++) {
+  if (size && queue[head] <= i - k) {
+    head = (head + 1) % k
+    size--
+  }
+  while (size && a[queue[(head + size - 1) % k]] <= a[i]) size--
+  queue[(head + size) % k] = i
+  size++
+  if (i >= k) total += a[queue[head]]
+}
+return total
+
+@@ shortest-signed
+const sums = [0], queue = [0]
+let head = 0, best = Infinity
+for (let i = 1; i < a.length; i++) {
+  sums[i] = sums[i - 1] + a[i]
+  while (queue.length > head && sums[i] - sums[queue[head]] >= a[0]) {
+    best = Math.min(best, i - queue[head++])
+  }
+  while (queue.length > head && sums[queue[queue.length - 1]] >= sums[i]) {
+    queue.pop()
+  }
+  queue.push(i)
+}
+return best === Infinity ? -1 : best
+
+@@ chain-size
+let n = 0
+for (let i = 0; i !== -1; i = a[i]) n++
+return n
+
+@@ tail-k
+let slow = 0, fast = 0
+for (let i = 0; i < a[0]; i++) {
+  if (fast === -1) return -1
+  fast = a[fast + 1]
+}
+while (fast !== -1) {
+  fast = a[fast + 1]
+  slow = a[slow + 1]
+}
+return slow
+
+@@ reverse-link
+let previous = -1, node = 0
+while (node !== -1) {
+  const next = a[node + 1]
+  a[node + 1] = previous
+  previous = node
+  node = next
+}
+return a[a[0] + 1]
+
+@@ cycle-size
+let slow = 0, fast = 0
+while (fast !== -1 && a[fast] !== -1) {
+  slow = a[slow]
+  fast = a[a[fast]]
+  if (slow !== fast) continue
+  let size = 1
+  for (let i = a[slow]; i !== slow; i = a[i]) size++
+  return size
+}
+return 0
+
+@@ entry
+let slow = 0, fast = 0
+do {
+  if (fast === -1 || a[fast] === -1) return -1
+  slow = a[slow]
+  fast = a[a[fast]]
+} while (slow !== fast)
+slow = 0
+while (slow !== fast) {
+  slow = a[slow]
+  fast = a[fast]
+}
+return slow
+
+@@ runs
+let count = 1
+for (let i = 1; i < a.length; i++) {
+  if (a[i] !== a[i - 1]) count++
+}
+return count
+
+@@ anagram
+const odds = new Set<number>()
+for (const x of a) {
+  if (!odds.delete(x)) odds.add(x)
+}
+return odds.size <= 1 ? 1 : 0
+
+@@ border
+const prefix = [0]
+for (let i = 1, j = 0; i < a.length; i++) {
+  while (j && a[j] !== a[i]) j = prefix[j - 1]
+  if (a[j] === a[i]) j++
+  prefix[i] = j
+}
+return prefix[a.length - 1]
+
+@@ find-all
+const m = a[0], pattern = a.slice(1, m + 1)
+const prefix = [0]
+function extend(j: number, x: number) {
+  while (j && pattern[j] !== x) j = prefix[j - 1]
+  return pattern[j] === x ? j + 1 : j
+}
+for (let i = 1; i < m; i++) prefix[i] = extend(prefix[i - 1], pattern[i])
+let count = 0, j = 0
+for (let i = m + 1; i < a.length; i++) {
+  j = extend(j, a[i])
+  if (j === m) {
+    count++
+    j = prefix[m - 1]
+  }
+}
+return count
+
+@@ trie
+const nodes: Map<number, number>[] = [new Map()]
+let node = 0
+for (const x of a) {
+  if (x === 0) { node = 0; continue }
+  if (!nodes[node].has(x)) {
+    nodes[node].set(x, nodes.length)
+    nodes.push(new Map())
+  }
+  node = nodes[node].get(x)!
+}
+return nodes.length
+
+@@ leaves
+const exists = (i: number) => i < a.length && a[i] !== -1
+let count = 0
+for (let i = 0; i < a.length; i++) {
+  if (exists(i) && !exists(2 * i + 1) && !exists(2 * i + 2)) count++
+}
+return count
+
+@@ height
+function height(i: number): number {
+  if (i >= a.length || a[i] === -1) return 0
+  return 1 + Math.max(height(2 * i + 1), height(2 * i + 2))
+}
+return height(0)
+
+@@ tree-width
+let level = a[0] < 0 ? [] : [0]
+let best = 0
+while (level.length) {
+  best = Math.max(best, level.length)
+  const next: number[] = []
+  for (const i of level) {
+    for (const j of [2 * i + 1, 2 * i + 2]) {
+      if (j < a.length && a[j] >= 0) next.push(j)
+    }
+  }
+  level = next
+}
+return best
+
+@@ bst
+function valid(i: number, lo: number, hi: number): boolean {
+  if (i >= a.length || a[i] === -1) return true
+  return lo < a[i] && a[i] < hi &&
+    valid(2 * i + 1, lo, a[i]) && valid(2 * i + 2, a[i], hi)
+}
+return valid(0, -Infinity, Infinity) ? 1 : 0
+
+@@ diameter
+let longest = 0
+function height(i: number): number {
+  if (i >= a.length || a[i] === -1) return 0
+  const l = height(2 * i + 1), r = height(2 * i + 2)
+  longest = Math.max(longest, l + r)
+  return 1 + Math.max(l, r)
+}
+height(0)
+return longest
+
+@@ kth
+[[heap.ts]]
+const top = makeHeap<number>((x, y) => x < y)
+for (let i = 1; i < a.length; i++) {
+  top.push(a[i])
+  if (top.size() > a[0]) top.pop()
+}
+return top.pop()
+
+@@ heap-check
+for (let i = 1; i < a.length; i++) {
+  if (a[Math.floor((i - 1) / 2)] > a[i]) return 0
+}
+return 1
+
+@@ stones
+[[heap.ts]]
+const stones = makeHeap<number>((x, y) => x > y)
+for (const x of a) stones.push(x)
+while (stones.size() > 1) {
+  const rest = stones.pop() - stones.pop()
+  if (rest) stones.push(rest)
+}
+return stones.size() ? stones.pop() : 0
+
+@@ servers
+[[heap.ts]]
+const free = makeHeap<number>((x, y) => x < y)
+for (let i = 0; i < a[0]; i++) free.push(0)
+let last = 0
+for (let i = 1; i < a.length; i++) {
+  const end = free.pop() + a[i]
+  last = Math.max(last, end)
+  free.push(end)
+}
+return last
+
+@@ ropes
+[[heap.ts]]
+const ropes = makeHeap<number>((x, y) => x < y)
+for (const x of a) ropes.push(x)
+let total = 0
+while (ropes.size() > 1) {
+  const length = ropes.pop() + ropes.pop()
+  total += length
+  ropes.push(length)
+}
+return total
+
+@@ power
+function power(x: number, n: number): number {
+  if (n === 0) return 1
+  const half = power(x, Math.floor(n / 2))
+  const square = half * half % 10007
+  return n % 2 ? square * x % 10007 : square
+}
+return power(a[0], a[1])
+
+@@ subset
+function count(i: number, rest: number): number {
+  if (rest === 0) return 1
+  if (i === a.length || rest < 0) return 0
+  return count(i + 1, rest) + count(i + 1, rest - a[i])
+}
+return count(1, a[0])
+
+@@ balanced
+function count(open: number, closed: number): number {
+  if (closed === a[0]) return 1
+  let ways = 0
+  if (open < a[0]) ways += count(open + 1, closed)
+  if (closed < open) ways += count(open, closed + 1)
+  return ways
+}
+return count(0, 0)
+
+@@ arrange
+const used = new Set<number>()
+function place(i: number): number {
+  if (i > a[0]) return 1
+  let total = 0
+  for (let x = 1; x <= a[0]; x++) {
+    if (x === i || used.has(x)) continue
+    used.add(x)
+    total += place(i + 1)
+    used.delete(x)
+  }
+  return total
+}
+return place(1)
+
+@@ queens
+const cols = new Set<number>()
+const down = new Set<number>(), up = new Set<number>()
+function place(r: number): number {
+  if (r === a[0]) return 1
+  let ways = 0
+  for (let c = 0; c < a[0]; c++) {
+    if (cols.has(c) || down.has(r - c) || up.has(r + c)) continue
+    cols.add(c)
+    down.add(r - c)
+    up.add(r + c)
+    ways += place(r + 1)
+    cols.delete(c)
+    down.delete(r - c)
+    up.delete(r + c)
+  }
+  return ways
+}
+return place(0)
+
+@@ meetings
+const events: number[][] = []
+for (let i = 0; i < a.length; i += 2) events.push([a[i], a[i + 1]])
+events.sort((x, y) => x[1] - y[1])
+let count = 0, free = 0
+for (const [start, end] of events) {
+  if (start < free) continue
+  count++
+  free = end
+}
+return count
+
+@@ change-greedy
+let rest = a[0], count = 0
+for (const coin of [20, 10, 5, 1]) {
+  count += Math.floor(rest / coin)
+  rest %= coin
+}
+return count
+
+@@ boats
+const weights = a.slice(1).sort((x, y) => x - y)
+let l = 0, r = weights.length - 1, count = 0
+while (l <= r) {
+  if (l < r && weights[l] + weights[r] <= a[0]) l++
+  r--
+  count++
+}
+return count
+
+@@ jump
+let reach = 0
+for (let i = 0; i <= reach && i < a.length; i++) {
+  reach = Math.max(reach, i + a[i])
+}
+return reach >= a.length - 1 ? 1 : 0
+
+@@ gas
+let start = 0, total = 0, tank = 0
+for (let i = 0; i < a.length; i++) {
+  total += a[i]
+  tank += a[i]
+  if (tank < 0) {
+    start = i + 1
+    tank = 0
+  }
+}
+return total >= 0 ? start : -1
+
+@@ stairs
+let previous = 0, current = 1
+for (let i = 0; i < a[0]; i++) {
+  [previous, current] = [current, previous + current]
+}
+return current
+
+@@ coins
+const target = a[0], dp = Array(target + 1).fill(Infinity)
+dp[0] = 0
+for (let i = 1; i < a.length; i++) {
+  for (let amount = a[i]; amount <= target; amount++) {
+    dp[amount] = Math.min(dp[amount], 1 + dp[amount - a[i]])
+  }
+}
+return dp[target] === Infinity ? -1 : dp[target]
+
+@@ spaced
+function best(l: number, r: number) {
+  let twoBack = 0, oneBack = 0
+  for (let i = l; i < r; i++) {
+    const value = Math.max(oneBack, twoBack + a[i])
+    twoBack = oneBack
+    oneBack = value
+  }
+  return oneBack
+}
+if (a.length === 1) return Math.max(0, a[0])
+return Math.max(best(0, a.length - 1), best(1, a.length))
+
+@@ lis
+const tails: number[] = []
+for (const x of a) {
+  let l = 0, r = tails.length
+  while (l < r) {
+    const mid = Math.floor((l + r) / 2)
+    if (tails[mid] < x) l = mid + 1
+    else r = mid
+  }
+  tails[l] = x
+}
+return tails.length
+
+@@ decode
+let twoBack = 1, oneBack = a[0] > 0 ? 1 : 0
+for (let i = 1; i < a.length; i++) {
+  const pair = a[i - 1] * 10 + a[i]
+  let ways = a[i] ? oneBack : 0
+  if (10 <= pair && pair <= 26) ways += twoBack
+  twoBack = oneBack
+  oneBack = ways
+}
+return oneBack
+
+@@ grid-cost
+const [rows, cols] = a
+const dp = Array(cols + 1).fill(Infinity)
+dp[1] = 0
+for (let i = 0; i < rows; i++) {
+  for (let j = 1; j <= cols; j++) {
+    dp[j] = Math.min(dp[j], dp[j - 1]) + a[1 + i * cols + j]
+  }
+}
+return dp[cols]
+
+@@ knapsack
+const capacity = a[0], dp = Array(capacity + 1).fill(0)
+for (let i = 1; i < a.length; i += 2) {
+  const w = a[i], value = a[i + 1]
+  for (let c = capacity; c >= w; c--) {
+    dp[c] = Math.max(dp[c], dp[c - w] + value)
+  }
+}
+return dp[capacity]
+
+@@ coin-combos
+const target = a[0], ways = Array(target + 1).fill(0)
+ways[0] = 1
+for (let i = 1; i < a.length; i++) {
+  for (let t = a[i]; t <= target; t++) ways[t] += ways[t - a[i]]
+}
+return ways[target]
+
+@@ lcs
+const n = a[0], m = a.length - n - 1
+const dp = Array(m + 1).fill(0)
+for (let i = 1; i <= n; i++) {
+  let diagonal = 0
+  for (let j = 1; j <= m; j++) {
+    const above = dp[j]
+    dp[j] = a[i] === a[n + j] ? diagonal + 1 : Math.max(above, dp[j - 1])
+    diagonal = above
+  }
+}
+return dp[m]
+
+@@ edit
+const n = a[0], m = a.length - n - 1
+const dp = Array.from({length: m + 1}, (_, j) => j)
+for (let i = 1; i <= n; i++) {
+  let diagonal = dp[0]
+  dp[0] = i
+  for (let j = 1; j <= m; j++) {
+    const above = dp[j]
+    dp[j] = a[i] === a[n + j] ? diagonal : 1 + Math.min(above, dp[j - 1], diagonal)
+    diagonal = above
+  }
+}
+return dp[m]
+
+@@ reachable
+const graph: number[][] = Array.from({length: a[0]}, () => [])
+for (let i = 1; i < a.length; i += 2) graph[a[i]].push(a[i + 1])
+const seen = new Set([0]), stack = [0]
+while (stack.length) {
+  const u = stack.pop()!
+  for (const v of graph[u]) {
+    if (seen.has(v)) continue
+    seen.add(v)
+    stack.push(v)
+  }
+}
+return seen.size
+
+@@ hops
+[[undirected.ts]]
+const dist = Array(n).fill(-1), queue = [0]
+dist[0] = 0
+for (let i = 0; i < queue.length; i++) {
+  const u = queue[i]
+  for (const v of graph[u]) {
+    if (dist[v] >= 0) continue
+    dist[v] = dist[u] + 1
+    queue.push(v)
+  }
+}
+return dist[n - 1]
+
+@@ islands
+const [rows, cols] = a
+let count = 0
+for (let i = 2; i < a.length; i++) {
+  if (!a[i]) continue
+  count++
+  const stack = [i]
+  a[i] = 0
+  while (stack.length) {
+    const pos = stack.pop()!
+    const r = Math.floor((pos - 2) / cols), c = (pos - 2) % cols
+    for (const [y, x] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]) {
+      if (y < 0 || y >= rows || x < 0 || x >= cols) continue
+      const next = 2 + y * cols + x
+      if (!a[next]) continue
+      a[next] = 0
+      stack.push(next)
+    }
+  }
+}
+return count
+
+@@ two-colors
+[[undirected.ts]]
+const color = Array(n).fill(0)
+for (let s = 0; s < n; s++) {
+  if (color[s]) continue
+  color[s] = 1
+  const queue = [s]
+  for (let i = 0; i < queue.length; i++) {
+    const u = queue[i]
+    for (const v of graph[u]) {
+      if (color[v] === color[u]) return 0
+      if (color[v]) continue
+      color[v] = -color[u]
+      queue.push(v)
+    }
+  }
+}
+return 1
+
+@@ prerequisites
+const n = a[0], degree = Array(n).fill(0)
+const graph: number[][] = Array.from({length: n}, () => [])
+for (let i = 1; i < a.length; i += 2) {
+  graph[a[i]].push(a[i + 1])
+  degree[a[i + 1]]++
+}
+const queue: number[] = []
+for (let u = 0; u < n; u++) if (!degree[u]) queue.push(u)
+for (let i = 0; i < queue.length; i++) {
+  for (const v of graph[queue[i]]) if (--degree[v] === 0) queue.push(v)
+}
+return queue.length === n ? 1 : 0
+
+@@ dag-cost
+[[weighted.ts]]
+for (let u = 0; u < n; u++) {
+  for (const [v, w] of graph[u]) {
+    dist[v] = Math.min(dist[v], dist[u] + w)
+  }
+}
+return dist[n - 1]
+
+@@ dijkstra
+[[heap.ts]]
+[[weighted.ts]]
+const queue = makeHeap<number[]>((x, y) => x[0] < y[0])
+queue.push([0, 0])
+while (queue.size()) {
+  const [cost, u] = queue.pop()
+  if (cost !== dist[u]) continue
+  if (u === n - 1) return cost
+  for (const [v, w] of graph[u]) {
+    if (cost + w >= dist[v]) continue
+    dist[v] = cost + w
+    queue.push([dist[v], v])
+  }
+}
+return -1
+
+@@ zero-one
+[[weighted.ts]]
+const queue = new Map([[0, 0]])
+let front = 0, back = 1
+const visited = new Set<number>()
+while (front < back) {
+  const u = queue.get(front)!
+  queue.delete(front++)
+  if (visited.has(u)) continue
+  visited.add(u)
+  for (const [v, w] of graph[u]) {
+    if (dist[u] + w >= dist[v]) continue
+    dist[v] = dist[u] + w
+    if (w === 0) queue.set(--front, v)
+    else queue.set(back++, v)
+  }
+}
+return dist[n - 1] === Infinity ? -1 : dist[n - 1]
+
+@@ edge-budget
+const [n, k] = a
+let dist = Array(n).fill(Infinity)
+dist[0] = 0
+for (let step = 0; step < k; step++) {
+  const next = dist.slice()
+  for (let i = 2; i < a.length; i += 3) {
+    const u = a[i], v = a[i + 1], w = a[i + 2]
+    next[v] = Math.min(next[v], dist[u] + w)
+  }
+  dist = next
+}
+return dist[n - 1]
+
+@@ network-diameter
+const n = a[0]
+const dist = Array.from({length: n}, () => Array(n).fill(Infinity))
+for (let i = 0; i < n; i++) dist[i][i] = 0
+for (let i = 1; i < a.length; i += 3) {
+  const u = a[i], v = a[i + 1]
+  dist[u][v] = dist[v][u] = Math.min(dist[u][v], a[i + 2])
+}
+for (let k = 0; k < n; k++) {
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      dist[i][j] = Math.min(dist[i][j], dist[i][k] + dist[k][j])
+    }
+  }
+}
+const best = Math.max(...dist.map(row => Math.max(...row)))
+return best === Infinity ? -1 : best
+
+@@ components
+[[union.ts]]
+let groups = a[0]
+for (let i = 1; i < a.length; i += 2) {
+  if (merge(a[i], a[i + 1])) groups--
+}
+return groups
+
+@@ cycle-edge
+[[union.ts]]
+for (let i = 1; i < a.length; i += 2) {
+  if (!merge(a[i], a[i + 1])) return (i + 1) / 2
+}
+return 0
+
+@@ largest-group
+[[union.ts]]
+for (let i = 1; i < a.length; i += 2) merge(a[i], a[i + 1])
+return Math.max(...size)
+
+@@ mst
+[[union.ts]]
+[[edges.ts]]
+let total = 0, groups = a[0]
+for (const [u, v, w] of edges) {
+  if (merge(u, v)) {
+    total += w
+    groups--
+  }
+}
+return groups === 1 ? total : -1
+
+@@ threshold
+if (a[0] === 1) return 0
+[[union.ts]]
+[[edges.ts]]
+for (const [u, v, w] of edges) {
+  merge(u, v)
+  if (find(0) === find(a[0] - 1)) return w
+}
+return -1
+
+@@ popcount
+let n = a[0], count = 0
+while (n) {
+  n &= n - 1
+  count++
+}
+return count
+
+@@ lonely
+return a.reduce((x, y) => x ^ y, 0)
+
+@@ gcd-all
+function gcd(x: number, y: number) {
+  while (y) [x, y] = [y, x % y]
+  return x
+}
+return a.reduce(gcd)
+
+@@ mod-power
+let [b, e, m] = a
+let value = 1 % m
+while (e) {
+  if (e & 1) value = value * b % m
+  b = b * b % m
+  e >>= 1
+}
+return value
+
+@@ sieve
+const n = a[0], composite = Array(n + 1).fill(false)
+let count = 0
+for (let p = 2; p <= n; p++) {
+  if (composite[p]) continue
+  count++
+  for (let j = p * p; j <= n; j += p) composite[j] = true
+}
+return count
+
+@@ lowbit
+return a[0] & -a[0]
+
+@@ prefix-blocks
+let count = 0
+for (let i = a[0]; i > 0; i -= i & -i) count++
+return count
+
+@@ fenwick
+const tree = Array(a[0] + 1).fill(0)
+function prefix(i: number) {
+  let total = 0
+  for (; i > 0; i -= i & -i) total += tree[i]
+  return total
+}
+let result = 0
+for (let i = 1; i < a.length; i += 3) {
+  const x = a[i + 1], y = a[i + 2]
+  if (a[i] === 1) {
+    for (let j = x; j <= a[0]; j += j & -j) tree[j] += y
+  } else result += prefix(y) - prefix(x - 1)
+}
+return result
+
+@@ rank-pairs
+const values = [...new Set(a)].sort((x, y) => x - y)
+const tree = Array(values.length + 1).fill(0)
+function upper(x: number) {
+  let l = 0, r = values.length
+  while (l < r) {
+    const mid = Math.floor((l + r) / 2)
+    if (values[mid] <= x) l = mid + 1
+    else r = mid
+  }
+  return l
+}
+let pairs = 0
+for (let i = 0; i < a.length; i++) {
+  let smaller = 0
+  for (let j = upper(2 * a[i]); j > 0; j -= j & -j) smaller += tree[j]
+  pairs += i - smaller
+  for (let j = upper(a[i]); j < tree.length; j += j & -j) tree[j]++
+}
+return pairs
+
+@@ segment
+let base = 1
+while (base < a[0]) base *= 2
+const tree = Array(2 * base).fill(0)
+let total = 0
+for (let i = 1; i < a.length; i += 3) {
+  let l = base + a[i + 1] - 1
+  if (a[i] === 1) {
+    tree[l] = a[i + 2]
+    for (l >>= 1; l > 0; l >>= 1) {
+      tree[l] = Math.max(tree[2 * l], tree[2 * l + 1])
+    }
+  } else {
+    let r = base + a[i + 2], best = -Infinity
+    while (l < r) {
+      if (l & 1) best = Math.max(best, tree[l++])
+      if (r & 1) best = Math.max(best, tree[--r])
+      l >>= 1
+      r >>= 1
+    }
+    total += best
+  }
+}
+return total

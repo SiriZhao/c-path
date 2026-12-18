@@ -1,3 +1,4 @@
+import { replaceProgram } from './replaceProgram'
 import { expect, type Page } from '@playwright/test'
 import { readdirSync, readFileSync } from 'node:fs'
 import type { Question } from '../src/types'
@@ -6,6 +7,14 @@ const read = (file: string): Question[] => JSON.parse(readFileSync(new URL(file,
 export const originals = readdirSync(folder)
   .filter((f) => /^originals(-[a-z0-9-]+)?\.json$/.test(f))
   .flatMap(read)
+export const library = JSON.parse(readFileSync(new URL('generated/library.json', folder), 'utf8')) as {
+  tracks: { id: string; name: string; chapters: { id: string; title: string[]; drill?: { id: string } }[] }[]
+  problems: { id: string; title: string[] }[]
+}
+export const distinctCount =
+  originals.length +
+  library.problems.length +
+  library.tracks.flatMap((c) => c.chapters.filter((u) => u.drill)).length
 export const archive = read('questions.json')
 export const sum = 'orig-sum-two-integers'
 export const source = originals.find((q) => q.id === sum)!.referenceSolution
@@ -18,9 +27,7 @@ export async function tab(page: Page, name: string) {
 export async function write(page: Page, source: string) {
   await tab(page, '代码')
   const box = editor(page)
-  await box.click()
-  await box.selectText()
-  await page.keyboard.insertText(source)
+  await replaceProgram(page, box, source)
 }
 export async function open(page: Page, id = sum) {
   await page.goto('./#/practice/' + id)

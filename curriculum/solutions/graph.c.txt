@@ -1,0 +1,8 @@
+static int head[1000], to[1001], next[1001], edges;
+
+void linkEdge(int u, int v) {
+    ++edges;
+    to[edges] = v;
+    next[edges] = head[u];
+    head[u] = edges;
+}

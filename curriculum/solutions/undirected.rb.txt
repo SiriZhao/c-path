@@ -1,0 +1,6 @@
+n = a[0]
+graph = Array.new(n) { [] }
+a.drop(1).each_slice(2) do |u, v|
+  graph[u] << v
+  graph[v] << u
+end

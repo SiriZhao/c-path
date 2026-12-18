@@ -73,7 +73,7 @@ test('return to search and recover an interrupted module download', async ({ pag
   await page.getByRole('button', { name: '打开 两个整数求和' }).click()
   await expect(page.locator('.problem')).toBeVisible()
   await page.goBack()
-  await expect(page.getByLabel('章节', { exact: true })).toHaveValue('变量与表达式')
+  await expect(page.getByLabel('章节', { exact: true })).toHaveValue('chapter-2')
   await expect(page.getByPlaceholder('搜索题号、标题或知识点')).toHaveValue('整数')
   await page.route(/\/assets\/Info-.*\.js$/, (route) => route.abort(), { times: 1 })
   await page.goto('./#/settings')

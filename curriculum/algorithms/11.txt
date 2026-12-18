@@ -1,0 +1,23 @@
+堆与优先队列¦Heaps and priority queues
+只关心最大的三个数时，用小根堆保存当前前三名。堆顶是其中最小的值，也就是新候选要跨过的门槛。¦For the largest three entries keep a min-heap of three leaders. The root is the weakest leader, the threshold a new candidate must beat.
+压入第四项后删除最小值，剩下的仍是已读前缀中最大的三项。维护前 k 名需 O(n log(k+1)) 时间和 O(k) 空间。堆内部并非有序数组。¦Push a fourth item and remove the smallest. The remaining three are still the largest seen. Top k takes O(n log(k+1)) time and O(k) space. A heap is only partially ordered.
+5
+import heapq
+h = []
+for x in [7, 2, 5, 9, 1]:
+    heapq.heappush(h, x)
+    if len(h) > 3:
+        heapq.heappop(h)
+print(h[0])
+---
+*7¦堆里只有 7。¦Seven is the only candidate.
+*2 7¦插入 2，新的最小值在根。¦Two becomes the root.
+*2 7 5¦前三名刚好填满。¦The third slot fills.
+*5 7 9¦加入 9，最小的 2 出局。¦Nine displaces two.
+*5 7 9¦1 刚进入就出局，第三名仍是 5。¦One is immediately removed. Third place remains five.
+---
+kth¦实时第 k 名¦Kth largest¦返回第 k 大的数，重复值按出现次数占名次。¦Return the kth largest value, counting repeats separately.¦合法名次 k 从 1 开始，后接整数数组。¦A valid one-based rank k followed by an array.¦只保留 k 个 / 用小根堆 / 超容量就弹出最小值¦Keep only k / Use a min-heap / Pop the minimum on overflow¦堆顶始终是保留项的最小值。O(n log(k+1)) 时间，O(k) 空间。¦The root is the minimum of the retained leaders. O(n log(k+1)) time and O(k) space.¦3 7 2 5 9 1=5;1 -3 -1=-1;2 4 4 2=4;1 8=8;3 1 2 3=1;2 0 -1 3=0¦import heapq↵↵h = []↵for i in range(1, len(a)):↵    heapq.heappush(h, a[i])↵    if len(h) > a[0]:↵        heapq.heappop(h)↵return h[0]
+heap-check¦小根堆体检¦Check a min-heap¦判断给定数组是否满足每个父节点的值都不大于其孩子。是输出 1，否则 0。¦Return 1 if each parent is at most each of its children, else 0.¦非空完全二叉树的层序数组，从下标 0 开始。¦Nonempty level-order array of a complete binary tree, indexed from zero.¦从非根节点出发 / 只与父亲比较 / 父下标是 (i−1) 整除 2¦Start after the root / Compare with the parent / Parent index is floor((i−1) divided by two)¦逐条检查父子边即可，兄弟之间无大小要求。O(n) 时间，O(1) 额外空间。¦Check each parent edge once. Siblings need no ordering. O(n) time and O(1) extra space.¦1 4 2 5=1;2 1=0;0=1;2 2 2=1;1 2 3 0=0;-3 -2 -1=1¦return int(all(a[(i - 1) // 2] <= a[i] for i in range(1, len(a))))
+stones¦相撞的石块¦Colliding stones¦每次取最重的两块石头，相撞后留下重量差，差为零就都消失。求最终重量，无石头为 0。¦Take the two heaviest stones repeatedly. Replace them by their difference, discarding zero. Return the final weight or zero if none remain.¦非空正整数重量序列。¦A nonempty sequence of positive weights.¦每轮要取两次最大值 / 可用负数模拟大根堆 / 非零差放回¦Extract two maxima / Negate weights for a max-heap / Reinsert nonzero differences¦相撞至少减少一块石头，至多 n−1 轮。堆实现时间 O(n log n)，空间 O(n)。¦Each collision removes at least one stone, so there are fewer than n rounds. O(n log n) time and O(n) space.¦2 7 4 1 8 1=1;2 2=0;8=8;5 2=3;3 3 3=3;1 2 3=0¦import heapq as h↵↵q = [-x for x in a]↵h.heapify(q)↵while len(q) > 1:↵    x, y = h.heappop(q), h.heappop(q)↵    if x != y:↵        h.heappush(q, x - y)↵return -q[0] if q else 0
+servers¦先空闲的窗口¦Earliest free server¦任务按顺序依次派给最早空闲的服务台。所有服务台初始空闲，求最后完成时刻。¦Assign jobs in order to the earliest available server. All start free at time zero. Find the final completion time.¦服务台数 k（1 到 100），随后是一组非空正整数时长。¦Server count k from 1 to 100 followed by positive durations.¦每台记录下次空闲时刻 / 选择最小值 / 加上任务时长放回¦Store each next availability / Select the minimum / Add the duration and reinsert¦堆顶决定开始时刻，最终答案是所有结束时刻中的最大值。O(k+n log(k+1)) 时间，O(k) 空间。¦The minimum determines the start time. The latest finish is the maximum remaining availability. O(k+n log(k+1)) time and O(k) space.¦2 4 2 3=5;1 4 2 3=9;4 1 2=2;2 5 5 5 5=10;1 7=7;2 1 2 3 4=6¦import heapq↵↵q = [0] * a[0]↵for i in range(1, len(a)):↵    heapq.heapreplace(q, q[0] + a[i])↵return max(q)
+ropes¦绳索拼接¦Joining ropes¦每次拼接两段绳，代价为两段长度之和，新绳可继续使用。求拼成一段的最小总代价。¦Joining two ropes costs their combined length. Reuse the resulting rope. Find the minimum cost to obtain one rope.¦非空正整数绳长序列。¦A nonempty list of positive lengths.¦越早合并越可能被重复计费 / 最短两段适合放在最深的兄弟位置 / 小根堆反复取两项¦Early merges are charged repeatedly / Put two smallest weights at deepest sibling leaves / Pop two minima repeatedly¦合并树代价是叶长乘深度的总和。交换叶子可把最短两段放到最深的一对兄弟处，收缩后递归成立。O(n log n) 时间，O(n) 空间。¦Tree cost sums each length times its depth. Swapping leaves can place the lightest pair at deepest siblings without increasing cost. Contract that pair and repeat. O(n log n) time and O(n) space.¦4 3 2 6=29;1=0;1 1=2;1 2 3=9;5 5 5 5=40;1 1 1 9=17¦import heapq as h↵↵h.heapify(a)↵cost = 0↵while len(a) > 1:↵    x = h.heappop(a) + h.heappop(a)↵    cost += x↵    h.heappush(a, x)↵return cost

@@ -2,7 +2,14 @@ export type SourceKind = 'pat-import' | 'original'
 export type ReviewStatus = 'source-imported-needs-statement-and-tests' | 'reviewed'
 export type ContentStatus = 'imported' | 'statement-verified' | 'tests-verified' | 'ready-for-local-judge'
 export type LearningState =
-  'not-started' | 'in-progress' | 'self-completed' | 'sample-passed' | 'local-tests-passed' | 'needs-review'
+  | 'not-started'
+  | 'in-progress'
+  | 'self-completed'
+  | 'sample-passed'
+  | 'local-tests-passed'
+  | 'online-tests-passed'
+  | 'drill-passed'
+  | 'needs-review'
 export type LearningEventKind =
   | 'opened'
   | 'draft-saved'
@@ -10,6 +17,8 @@ export type LearningEventKind =
   | 'test-executed'
   | 'sample-passed'
   | 'local-tests-passed'
+  | 'online-tests-passed'
+  | 'drill-passed'
   | 'self-completed'
   | 'needs-review'
 
@@ -42,7 +51,16 @@ export type Question = {
   author: string | null
 }
 
+// Imported C records retain their audited source metadata. New exercises
+// carry only the fields consumed by the workspace and their solution language.
+export type PracticeQuestion = Omit<
+  Question,
+  'provenance' | 'reviewStatus' | 'contentStatus' | 'testVersion' | 'author'
+> & { provenance?: Question['provenance']; solutionLanguage?: string; walkthrough?: string[] }
+
 export type Progress = {
+  plan?: { id: string; language: string }
+  algorithmLanguage?: string
   completed: string[]
   code: Record<string, string>
   attempts: Record<string, number>

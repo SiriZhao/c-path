@@ -7,13 +7,15 @@ body:
     attributes:
       value: |
         这里的内容会公开。请用虚构数据复现，勿粘贴学习记录、完整草稿、个人信息或密钥。
-        如果只是想了解错误提示，可先看[使用帮助](https://sirizhao.github.io/c-path/#/help)。
+        如果只是想了解错误提示，可先看[使用帮助](https://sirizhao.github.io/code-trail/#/help)。
   - type: dropdown
     id: area
     attributes:
       label: 出现问题的位置
       options:
-        - 编译、运行或本地测试
+        - 编译、运行或提交测试
+        - HTML 与 CSS 预览或检查
+        - 学习计划、算法推演或界面语言
         - 编辑器或键盘输入
         - 页面显示、导航或无障碍
         - 草稿、进度或导入导出

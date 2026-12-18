@@ -6,13 +6,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        先在[题库](https://sirizhao.github.io/c-path/#/bank)查找相似题，再看[投稿规范](https://github.com/SiriZhao/c-path/blob/main/docs/question-authoring.md)。
+        先在[题库](https://sirizhao.github.io/code-trail/#/bank)查找相似题，再看[投稿规范](https://github.com/SiriZhao/code-trail/blob/main/docs/question-authoring.md)。
         这里讨论构思即可。请勿公开学生作业、完整答案或未经授权的题面。
   - type: input
     id: goal
     attributes:
       label: 章节与学习目标
-      placeholder: 例如字符串，理解如何在扫描文本时保留连续空格
+      placeholder: 例如 Python 字符串，理解如何在扫描文本时保留连续空格
     validations:
       required: true
   - type: textarea

@@ -1,0 +1,29 @@
+function makeHeap<T>(before: (x: T, y: T) => boolean) {
+  const items: T[] = []
+  function push(value: T) {
+    let i = items.length
+    items.push(value)
+    while (i > 0) {
+      const p = Math.floor((i - 1) / 2)
+      if (!before(value, items[p])) break
+      items[i] = items[p]
+      i = p
+    }
+    items[i] = value
+  }
+  function pop() {
+    const top = items[0], last = items.pop()!
+    if (!items.length) return top
+    let i = 0
+    while (2 * i + 1 < items.length) {
+      let j = 2 * i + 1
+      if (j + 1 < items.length && before(items[j + 1], items[j])) j++
+      if (!before(items[j], last)) break
+      items[i] = items[j]
+      i = j
+    }
+    items[i] = last
+    return top
+  }
+  return {push, pop, size: () => items.length}
+}

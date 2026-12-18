@@ -10,17 +10,23 @@ dist = root / "dist"
 version = json.loads((root / "package.json").read_text(encoding="utf8"))["version"]
 out = root / ".qa-artifact"
 out.mkdir(exist_ok=True)
-name = f"c-path-v{version}-pages"
+name = f"code-trail-v{version}-pages"
 site = out / (name + ".zip")
 files = {f.relative_to(dist).as_posix(): f for f in sorted(dist.rglob("*")) if f.is_file()}
-for path in ("index.html", "icon.svg", "notebook.svg", "THIRD_PARTY.txt", "sandrun/cc.wasm",
+for path in ("index.html", "icon.svg", "notebook.svg", "summit.svg", "preview.png", "THIRD_PARTY.txt", "sandrun/cc.wasm",
              "sandrun/runtime.wasm", "sandrun/XCC-LICENSE"):
     if path not in files:
         raise SystemExit(f"Missing {path}. Run npm run build first.")
 html = files["index.html"].read_text(encoding="utf8")
 for url in re.findall(r'(?:src|href)="([^"]+)"', html):
-    if not url.startswith("/c-path/") or url.removeprefix("/c-path/") not in files:
+    if not url.startswith("/code-trail/") or url.removeprefix("/code-trail/") not in files:
         raise SystemExit(f"Invalid Pages URL: {url}")
+for engine in ("clang.wasm", "wasm-ld.wasm", "clang-fs.pack", "python-3.11.3.wasm",
+             "python-3.11.3.pack", "ruby-3.2.0.wasm", "ruby-3.2.0.pack",
+             "wasmedge_quickjs.wasm", "sqlite.wasm", "php-cgi-8.2.0.wasm"):
+    path = f"engines/0.10.3-v2/{engine}.data"
+    if path not in files:
+        raise SystemExit(f"Missing engine {path}")
 entries = {}
 with zipfile.ZipFile(site, "w") as archive:
     for path, file in files.items():
@@ -39,5 +45,8 @@ with zipfile.ZipFile(site) as archive:
         raise SystemExit("Archive validation failed")
 manifest = dict(version=version, name=site.name, bytes=site.stat().st_size,
                 sha256=sha256(site.read_bytes()).hexdigest(), files=entries)
-(out / (name + ".json")).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf8")
+digest = site.with_suffix(".json")
+digest.write_bytes((json.dumps(manifest, indent=2) + "\n").encode("utf8"))
+if json.loads(digest.read_text(encoding="utf8")) != manifest:
+    raise SystemExit("Manifest read-back failed")
 print(f"Verified {len(entries)} files. {site.name}  {manifest['bytes']} bytes  SHA256 {manifest['sha256']}")

@@ -1,0 +1,5 @@
+vector<tuple<int, int, int>> edges;
+for (int i = 1; i < a.size(); i += 3) {
+    edges.emplace_back(a[i + 2], a[i], a[i + 1]);
+}
+sort(edges.begin(), edges.end());

@@ -1,0 +1,23 @@
+static int heap[1002], size;
+
+void push(int value) {
+    int i = ++size;
+    while (i > 1 && value < heap[i / 2]) {
+        heap[i] = heap[i / 2];
+        i /= 2;
+    }
+    heap[i] = value;
+}
+
+int pop(void) {
+    int top = heap[1], last = heap[size--], i = 1;
+    while (2 * i <= size) {
+        int j = 2 * i;
+        if (j < size && heap[j + 1] < heap[j]) ++j;
+        if (last <= heap[j]) break;
+        heap[i] = heap[j];
+        i = j;
+    }
+    heap[i] = last;
+    return top;
+}

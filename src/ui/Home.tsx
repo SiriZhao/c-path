@@ -1,58 +1,32 @@
-import { useEffect, useRef } from 'react'
-import {
-  ArrowRight,
-  BookOpen,
-  ChevronRight,
-  Search,
-  Star,
-  Bookmark,
-  SquareTerminal,
-  Variable,
-  Split,
-  Repeat2,
-  Braces,
-  CaseSensitive,
-  Columns3,
-  Grid2x2,
-  TextCursor,
-  MousePointer2,
-  Boxes,
-  FolderKanban,
-  History,
-} from 'lucide-react'
-import {
-  formal,
-  chapters,
-  inChapter,
-  byId,
-  twoDigits,
-  chapterOf,
-  lessonLink,
-  practiceLink,
-  bankLink,
-  type Entry,
-} from '../data'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { ArrowRight, BookOpen, Bookmark, Star, Search, History, ChevronRight } from 'lucide-react'
 import { useLearning } from '../lib/learning'
-import { done, stateLabel } from '../lib/storage'
-const chapterIcons = [
-  SquareTerminal,
-  Variable,
-  Split,
-  Repeat2,
-  Braces,
-  CaseSensitive,
-  Columns3,
-  Grid2x2,
-  TextCursor,
-  MousePointer2,
-  Boxes,
-  FolderKanban,
-]
+import { stateLabel } from '../lib/storage'
+import { practiceLink } from '../data'
+import {
+  tracks,
+  preferred,
+  trackFor,
+  all,
+  byKey,
+  nameOf,
+  complete,
+  series,
+  courseLink,
+  nextItem,
+  uniqueDone,
+  type Item,
+} from '../data/library'
+import { chapterNumber, t } from '../i18n'
+import { Tracks, AlgorithmLink } from './Tracks'
+
+const PinnedPlan = lazy(() => import('./Plans').then(({ PinnedPlan }) => ({ default: PinnedPlan })))
+
 function TopicSearch() {
   const input = useRef<HTMLInputElement>(null)
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.key === '/' && document.activeElement !== input.current) {
+      if (e.key === '/' && document.activeElement !== input.current && !e.metaKey && !e.ctrlKey) {
         e.preventDefault()
         input.current?.focus()
       }
@@ -60,6 +34,7 @@ function TopicSearch() {
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
   }, [])
+  const placeholder = t('搜索题目或知识点', 'Search exercises and topics')
   return (
     <form
       role="search"
@@ -70,158 +45,139 @@ function TopicSearch() {
       }}
     >
       <Search />
-      <input aria-label="搜索题目或知识点" ref={input} type="search" placeholder="搜索题目或知识点" />
+      <input ref={input} type="search" aria-label={placeholder} placeholder={placeholder} />
       <kbd>/</kbd>
     </form>
   )
 }
+
 export default function Home() {
   const { progress: p } = useLearning()
-  const completed = formal.filter((q) => done(p, q.id)).length
-  const prev = byId.get(p.lastQuestion || '')
-  const resume = prev && prev.id.startsWith('orig-') && !done(p, prev.id)
-  const start = prev ? formal.indexOf(prev) + 1 : 0
-  const active = resume
-    ? prev
-    : ([...formal.slice(start), ...formal.slice(0, start)].find((q) => !done(p, q.id)) ?? formal[0])
-  const chapter = chapterOf(active)!
-  const recent = [...new Set(p.recent.map((a) => a.questionId))]
-    .map((id) => byId.get(id))
-    .filter((q): q is Entry => !!q)
+  const last = byKey.get(p.lastQuestion ?? '')
+  const [track, setTrack] = useState(
+    last && last.kind !== 'archive' ? last.track : (trackFor(p.currentChapter ?? '')?.id ?? 'c'),
+  )
+  const prev = last?.kind === 'archive' || last?.track !== track ? undefined : last
+  const resume = prev && !complete(p, prev)
+  const active = preferred(
+    prev
+      ? resume
+        ? prev
+        : (nextItem(p, prev) ?? prev)
+      : (series(track).find((q) => !complete(p, q)) ?? series(track)[0]),
+    p.algorithmLanguage,
+  )
+  const completed = uniqueDone(p)
+  const recent = [...new Set(p.recent.map((event) => event.questionId))]
+    .map((id) => byKey.get(id))
+    .filter((q): q is Item => !!q)
     .slice(0, 4)
-  const finished = completed === formal.length
-  const ratio = completed / formal.length
+  const ratio = completed / all.length
   return (
-    <div className="page">
+    <div className="page desk">
       <div className="page-head">
-        <h1>学习台</h1>
+        <h1>{t('学习台', 'Dashboard')}</h1>
         <TopicSearch />
       </div>
-      <div className="dashboard">
-        <div>
-          <section className="current">
-            <div className="chapter-caption">
-              <BookOpen />第 {twoDigits(chapter.number)} 章 <span>/</span> {chapter.title}
-            </div>
-            <h2>{active.title}</h2>
-            <p>
-              {active.id === 'orig-hello-world'
-                ? '运行第一段 C 程序，试着改写屏幕上的问候语。'
-                : active.topics.join(' · ')}
-            </p>
-            <div className="actions">
-              <a className="primary" href={practiceLink(active.id)}>
-                {resume ? '继续练习' : finished ? '重新练习' : completed ? '练习下一题' : '开始练习'}
-                <ArrowRight />
-              </a>
-              <a className="plain" href={lessonLink(active)}>
-                查看本章讲解
-              </a>
-            </div>
-          </section>
-          <section className="panel chapters">
-            <div className="heading">
-              <h2>章节练习</h2>
-              <a href="#/bank">
-                全部题目
-                <ChevronRight />
-              </a>
-            </div>
-            {chapters.map((c, i) => {
-              const group = inChapter(c.title)
-              const n = group.filter((q) => done(p, q.id)).length
-              const Icon = chapterIcons[i] ?? BookOpen
-              return (
-                <a className="chapter-row" key={c.id} href={bankLink(c.title)}>
-                  <span className={'chapter-icon tone-' + (i % 4)}>
-                    <Icon />
-                  </span>
-                  <div className="row-title">
-                    <strong>
-                      {twoDigits(c.number)}　{c.title}
-                    </strong>
-                    <small>{c.topics.join(' · ')}</small>
-                  </div>
-                  <progress aria-label={c.title + '完成进度'} max={group.length} value={n} />
-                  <span className="count">
-                    {n} / {group.length}
-                  </span>
-                  <ChevronRight />
-                </a>
-              )
-            })}
-          </section>
-        </div>
-        <aside>
-          <section className="panel">
-            <h2>学习进度</h2>
-            <div className="overview">
-              <div className="ring">
-                <svg viewBox="0 0 100 100" aria-hidden="true">
-                  <circle cx="50" cy="50" r="44" />
-                  <circle cx="50" cy="50" r="44" pathLength="100" strokeDasharray={ratio * 100 + ' 100'} />
-                </svg>
-                <b>{Math.floor(100 * ratio)}%</b>
-              </div>
-              <div>
-                <span>已完成练习</span>
-                <div className="total">
-                  <b>{completed}</b> / {formal.length} 题
-                </div>
-              </div>
-            </div>
-            <div className="shortcuts">
-              <a href="#/review">
-                <Bookmark />
-                待复习 <b>{p.review.filter((id) => byId.has(id)).length}</b>
-              </a>
-              <a href="#/review?tab=star">
-                <Star />
-                收藏 <b>{p.favorites.filter((id) => byId.has(id)).length}</b>
-              </a>
-            </div>
-          </section>
-          <section className="panel">
-            <h2>按知识点练习</h2>
-            <div className="topics">
-              {[
-                '输入输出',
-                '条件',
-                '循环',
-                '函数',
-                '数组',
-                '字符串',
-                '指针',
-                '结构体',
-                '递归',
-                '排序',
-                '动态内存',
-                '查找',
-              ].map((t) => (
-                <a key={t} href={'#/bank?q=' + encodeURIComponent(t)}>
-                  {t}
-                </a>
+      <div className="desk-top">
+        <section className="current">
+          <div className="chapter-caption">
+            <BookOpen />
+            <select
+              aria-label={t('切换学习路线', 'Switch path')}
+              value={track}
+              onChange={(e) => setTrack(e.target.value)}
+            >
+              {tracks.map((c) => (
+                <option value={c.id} key={c.id}>
+                  {nameOf(c.id)}
+                </option>
               ))}
+            </select>{' '}
+            <span>/</span> {chapterNumber(Number(active.unit.split('-').at(-1)))}
+          </div>
+          <h2>
+            {active.id === 'orig-hello-world' ? t('写下第一段 C 程序', 'Your first C program') : active.title}
+          </h2>
+          <p>
+            {active.id === 'orig-hello-world'
+              ? t(
+                  '先运行示例，再改写问候语，看看输出有什么变化。',
+                  'Run the example, then change the greeting and see what happens.',
+                )
+              : active.kind === 'read'
+                ? t('补全代码，再读一读背后的原理。', 'Fill in the missing code, then see why it works.')
+                : active.topics.join(' · ')}
+          </p>
+          <div className="actions">
+            <a className="primary" href={practiceLink(active.id)}>
+              {resume
+                ? t('继续练习', 'Resume')
+                : completed
+                  ? t('练习下一题', 'Next exercise')
+                  : t('开始练习', 'Start practicing')}
+              <ArrowRight />
+            </a>
+            <a className="plain" href={courseLink(active.unit)}>
+              {t('查看本章讲解', 'Read the lesson')}
+            </a>
+          </div>
+        </section>
+        <section className="panel desk-progress">
+          <div className="heading">
+            <h2>{t('学习进度', 'Your progress')}</h2>
+            <a href="#/bank?state=done">
+              {t('已完成', 'Solved')}
+              <ChevronRight />
+            </a>
+          </div>
+          <div className="overview">
+            <div className="ring">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="44" />
+                <circle cx="50" cy="50" r="44" pathLength="100" strokeDasharray={ratio * 100 + ' 100'} />
+              </svg>
+              <b>{Math.floor(ratio * 100)}%</b>
             </div>
-          </section>
-          <section className="panel">
-            <h2>最近练习</h2>
-            {recent.length ? (
-              recent.map((q) => (
-                <a className="recent" href={practiceLink(q.id)} key={q.id}>
-                  <span>{q.title}</span>
-                  <small>{stateLabel(p.states[q.id])}</small>
-                </a>
-              ))
-            ) : (
-              <div className="empty">
-                <History />
-                开始练习后，这里会显示最近打开的题目。
+            <div>
+              <span>{t('已完成练习', 'Exercises solved')}</span>
+              <div className="total">
+                <b>{completed}</b> / {all.length}
               </div>
-            )}
-          </section>
-        </aside>
+            </div>
+          </div>
+          <div className="shortcuts">
+            <a href="#/review">
+              <Bookmark />
+              {t('待复习', 'Review')}
+              <b>{p.review.filter((id) => byKey.has(id)).length}</b>
+            </a>
+            <a href="#/review?tab=star">
+              <Star />
+              {t('收藏', 'Saved')}
+              <b>{p.favorites.filter((id) => byKey.has(id)).length}</b>
+            </a>
+          </div>
+        </section>
       </div>
+      {p.plan && (
+        <Suspense fallback={null}>
+          <PinnedPlan />
+        </Suspense>
+      )}
+      <AlgorithmLink />
+      {!!recent.length && (
+        <section className="recent-strip">
+          <History />
+          <b>{t('最近练习', 'Recent')}</b>
+          {recent.map((q) => (
+            <a key={q.id} title={stateLabel(p.states[q.id])} href={practiceLink(q.id)}>
+              {nameOf(q.language)} · {q.title}
+            </a>
+          ))}
+        </section>
+      )}
+      <Tracks />
     </div>
   )
 }

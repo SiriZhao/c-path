@@ -1,70 +1,93 @@
-# C·Path
+<p align="center"><a href="https://sirizhao.github.io/code-trail/?lang=en"><img src="public/icon.svg" width="68" alt="CodeTrail"></a></p>
 
-[简体中文](README.md) · [First exercise](https://sirizhao.github.io/c-path/#/practice/orig-hello-world) · [Lessons](https://sirizhao.github.io/c-path/#/courses) · [All exercises](docs/exercises.md) · [Verification](docs/qa-status.md)
+<h1 align="center">CodeTrail</h1>
 
-C·Path is a Chinese-language C workbook for beginners. Run small examples, edit a program, inspect a compiler diagnostic and retry a local test in the browser. Students need no installation, account or API key. Screenshots and counts below describe **1.0.0** in this repository. The public site serves the last Pages deployment.
+<p align="center"><strong>Learn a language, debug a program and watch an algorithm run.</strong><br>
+38 languages · HTML and CSS · Data structures and algorithms · English and Chinese</p>
 
-![First exercise, chapter progress and topic shortcuts](assets/screenshots/v1.0.0/home.png)
+<p align="center">
+  <a href="https://sirizhao.github.io/code-trail/?lang=en"><strong>Open CodeTrail</strong></a> ·
+  <a href="https://sirizhao.github.io/code-trail/?lang=en#/plans">Pick a study plan</a> ·
+  <a href="docs/exercises.en.md">Browse the syllabus</a> ·
+  <a href="https://sirizhao.github.io/code-trail/?lang=en#/bank">Find an exercise</a> ·
+  <a href="README.md">简体中文</a>
+</p>
 
-## Try a first exercise
+<p align="center">
+  <a href="https://github.com/SiriZhao/code-trail/actions/workflows/pages.yml"><img alt="Build, reference programs and browser tests" src="https://github.com/SiriZhao/code-trail/actions/workflows/pages.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-08775e"></a>
+</p>
 
-1. Open [the first lesson](https://sirizhao.github.io/c-path/#/courses/chapter-1) to run a short example. Remove the first newline and predict what changes.
-2. Open [Hello, C·Path!](https://sirizhao.github.io/c-path/#/practice/orig-hello-world) and choose **运行**. The starter prints `Hello, C!`.
-3. Choose **提交本地测试** to compare the output. Edit the greeting and retry. Hints appear one at a time. The reference and explanation stay closed until requested.
-4. Continue to the next question, or mark it for review. Export a JSON backup in **设置** before clearing site data or changing browsers.
+**500 lessons · 1,320 distinct exercises · 8 study plans.** Start with any problem. The prompt stays beside your code, and the test panel shows the first place your output differs. You can try the same problem in another language and keep both drafts. No account required.
 
-![Search and filter the exercise bank](assets/screenshots/v1.0.0/bank.png)
+[![Dashboard with your current lesson, progress, search and language paths](assets/screenshots/v2.0.0/home-en.png)](https://sirizhao.github.io/code-trail/?lang=en)
 
-The 12 chapters cover output, variables, decisions, loops, functions, recursion, types, arrays, matrices, search, strings, pointers, allocation, records and small applications. Every chapter has an editable example. Selected lessons let students step through the original program's variables.
+## Pick something to build or solve
 
-| Collection | Scope |
-| --- | --- |
-| 200 original exercises | 1,323 distinct cases within their respective exercises. The 397 examples are a subset. Three no-input tasks use one case each. All other tasks have at least five. |
-| 38 C_PAT records | Separate provenance archive. The site exposes metadata and a scratch editor without a judge. |
-
-![Problem, CodeMirror editor and local console](assets/screenshots/v1.0.0/practice.png)
-
-Ctrl or Command + Enter runs the editor. Tab indents. Press Escape then Tab to move focus out. On phones, switch between the problem, code and results. The mobile symbol strip scrolls horizontally.
-
-| Phone | Editor | Dark mode |
+| Your goal | Try this now | Keep going |
 | --- | --- | --- |
-| ![Phone dashboard](assets/screenshots/v1.0.0/home-mobile.png) | ![Mobile editor](assets/screenshots/v1.0.0/editor-mobile.png) | ![Dark editor](assets/screenshots/v1.0.0/practice-dark-mobile.png) |
+| Write your first program | [Print a greeting in C](https://sirizhao.github.io/code-trail/?lang=en#/practice/orig-hello-world) | [C in twelve lessons](https://sirizhao.github.io/code-trail/?lang=en#/plans/c?language=c) |
+| Build a small tool | [Turn mixed-case names into badges](https://sirizhao.github.io/code-trail/?lang=en#/practice/project-python-badge) | [Six Python projects](https://sirizhao.github.io/code-trail/?lang=en#/plans/projects?language=python) |
+| Debug a tricky result | [Find out why the callbacks report the wrong score](https://sirizhao.github.io/code-trail/?lang=en#/practice/repair-javascript-callbacks) | [Six debugging sessions](https://sirizhao.github.io/code-trail/?lang=en#/plans/debug?language=javascript) |
+| Analyze data | [Compare each score with the previous one](https://sirizhao.github.io/code-trail/?lang=en#/practice/sql-delta) | [SQL through window functions](docs/courses/sql.en.md) |
+| Design a page | [Build a responsive forecast card](https://sirizhao.github.io/code-trail/?lang=en#/practice/css-lab-forecast) | [HTML](docs/courses/html.en.md) · [CSS](docs/courses/css.en.md) |
+| Get ready for interviews | [Trace a two-pointer search](https://sirizhao.github.io/code-trail/?lang=en#/courses/dsa-2) | [21 days of problems in C++](https://sirizhao.github.io/code-trail/?lang=en#/plans/interview?language=cpp) |
+| Take on a harder problem | [Maintain range sums as the data changes](https://sirizhao.github.io/code-trail/?lang=en#/practice/dsa-fenwick--rust) | [Algorithm deep dives in Rust](https://sirizhao.github.io/code-trail/?lang=en#/plans/deep-dive?language=rust) |
 
-## Execution and privacy
+[See the daily schedules](docs/practice-trails.en.md) · [Using the editor](https://sirizhao.github.io/code-trail/?lang=en#/help) · [Revisit saved problems](https://sirizhao.github.io/code-trail/?lang=en#/review)
 
-The browser downloads xcc-wasm from the same site on first use. A sandboxed frame hosts a Worker with disposable program instances, streams and temporary files. The supported single-file C subset differs from desktop C11 toolchains. See [runtime notes](docs/runtime.md) for limits and known input differences.
+## Is the direct train cheaper?
 
-The local judge compares actual stdout, normalizes line endings and allows one optional final newline. Spaces still matter. Local cases are visible and cannot enforce which algorithm was used. Reference programs are also checked with GCC and Clang in C11 mode.
+Open [Weighted graphs and shortest paths](https://sirizhao.github.io/code-trail/?lang=en#/courses/dsa-17). Choose **Change inputs → Run trace**. A direct ticket costs 9. The two legs of a connecting trip cost 1 and 2. Drag the slider until the distance to node 1 changes from 9 to 3. Now try `3 2 5`. Would you still change trains?
 
-Drafts, progress, review lists and preferences stay in the current browser. The settings page accepts v1 and v2 JSON backups. If another tab changes a record, export your local changes before reloading.
+[![A live shortest-path trace shows the current edge and tentative distances](assets/screenshots/v2.0.0/graph-en.png)](https://sirizhao.github.io/code-trail/?lang=en#/courses/dsa-17)
 
-## Development
+All 20 algorithm lessons let you change the input. CodeTrail runs the Python example in your browser, recording its state as it goes. Run the plain code below the trace to check the result, then [find the cheapest ticket yourself](https://sirizhao.github.io/code-trail/?lang=en#/practice/dsa-dijkstra). Open hints one at a time or work through the sample before comparing solutions.
 
-Use Node.js 24, npm, Python 3.12, GCC and Clang. On Windows, Ubuntu under WSL can run the native validator.
+The [algorithm path](docs/courses/dsa.en.md) has **100 problems** you can solve in 37 languages. Compare reference implementations in Python, C, C++, Java, Go, Rust, JavaScript, TypeScript, Ruby and PHP.
+
+## What counts as an exercise?
+
+| Collection | Count | What you do |
+| --- | ---: | --- |
+| Original C·Path course | 200 | Progress from standard I/O to pointers, structs and small applications |
+| Shared fundamentals | 36 | Solve the same task across 36 languages and compare idioms |
+| Debugging | 216 | Reproduce a failure, fix the starter and run the full test set |
+| Mini projects | 216 | Write text tools, summaries and small editors, with six projects per new general-purpose language |
+| SQL | 36 | Query SQLite tables and test against different data sets |
+| Data structures and algorithms | 100 | Explore prefix sums, stacks, graphs, dynamic programming and segment trees |
+| Code completion | 468 | Predict what a snippet will do, then fill in the missing piece |
+| HTML and CSS labs | 48 | Preview your page and check its structure, attributes and computed styles |
+
+There are **5,037 input/output cases** across 804 programming and SQL problems, plus **216 browser checks** in the web labs. Each of the 36 new general-purpose paths has 12 chapters and 60 exercises, including 36 shared problems. Language variants and study plans reuse existing exercises. The 38 historical source records stay outside the count.
+
+[![The Python badge project with an editable solution and six passing cases](assets/screenshots/v2.0.0/project-en.png)](https://sirizhao.github.io/code-trail/?lang=en#/practice/project-python-badge)
+
+## Where code runs
+
+- **In your browser** — C, C++, Python, JavaScript, TypeScript, Ruby, PHP and SQL. The site loads each runtime on demand. HTML and CSS have a live preview.
+- **Judge0 CE by default** — Java, Go, Rust, C#, Swift, Kotlin, Dart, Objective-C, Bash, Lua, Perl, Groovy, Scala, Haskell, F#, OCaml, Clojure, Common Lisp, Erlang, Elixir, Fortran, GNU Octave, Pascal, Visual Basic .NET, D and COBOL.
+- **Wandbox by default** — R, Julia, Nim and Zig.
+
+For the 30 online languages, you see the destination and decide whether to send code and input on each run. Public compilers may queue, rate-limit or retain submissions. Choose another provider in Settings where supported, or download a practice ZIP with your draft and tests. [Runtime details](docs/runtime.md)
+
+Your drafts, bookmarks and progress live in this browser. Switching between English and Chinese keeps your place. Existing C·Path records work on the same origin. To change devices, export your progress from Settings and import the JSON on the new device.
+
+## Develop locally
+
+Use Node.js 24 and npm.
 
 ~~~sh
+git clone https://github.com/SiriZhao/code-trail.git
+cd code-trail
 npm ci
 npm run dev
 ~~~
 
-Use the printed URL with the path `/c-path/`. Run `npm run catalog` after changing question data. The dev, test, typecheck and build commands regenerate the index automatically.
+Open the printed URL ending in `/code-trail/`. Development and production builds generate the catalog and prepare the runtime files. Use `npm run build` followed by `npm run preview` to preview the static site.
 
-~~~sh
-npm run audit:bank
-npm run audit:formal
-node tools/public-guide.mjs --check
-npm run audit:licenses
-npm run validate:originals
-npm run typecheck
-npm test
-npm run build
-npx playwright install chromium firefox webkit
-npm run test:e2e
-npm run preview
-~~~
+## Help improve a lesson
 
-Playwright starts its own production preview on port 4173. Set `PLAYWRIGHT_PORT` to select another test port. Serve `dist/` over HTTP at `/c-path/`. Run `python tools/package_site.py` for a checked ZIP and SHA-256 manifest. Only a validated push to main is eligible for Pages deployment.
+Found an ambiguous prompt, a missing edge case or a sentence that reads awkwardly? [Report it](https://github.com/SiriZhao/code-trail/issues/new?template=correction.yml) with the exercise ID, interface language and a small example. Contributions in English and Chinese are welcome.
 
-[Contributing](CONTRIBUTING.md) · [Architecture](docs/architecture.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [MIT](LICENSE)
-
-C·Path is independent of Zhejiang University, PAT and course providers.
+[Contributing](CONTRIBUTING.md) · [Writing exercises](docs/question-authoring.md) · [Architecture](docs/architecture.md) · [Verification](docs/qa-status.md) · [Changes](CHANGELOG.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

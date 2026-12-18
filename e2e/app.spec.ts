@@ -1,9 +1,22 @@
 import { test, expect } from '@playwright/test'
-import { open, tab, write, run, button, mobile, editor, sum, source, originals, archive } from './helpers'
+import {
+  open,
+  tab,
+  write,
+  run,
+  button,
+  mobile,
+  editor,
+  sum,
+  source,
+  originals,
+  archive,
+  distinctCount,
+} from './helpers'
 
 test('learner can search and open a practice workspace', async ({ page }, info) => {
   await page.goto('./')
-  await expect(page).toHaveTitle(/C·Path/)
+  await expect(page).toHaveTitle(/CodeTrail/)
   if (mobile(page)) await button(page, '打开导航').click()
   await page.getByRole('link', { name: '题库', exact: true }).click()
   await page.getByRole('link', { name: '查看来源档案' }).click()
@@ -41,12 +54,15 @@ test('practice draft survives immediate reload, navigation and closing a tab', a
 
 test('formal practice, filters and archive inventories stay separated', async ({ page }) => {
   await page.goto('./#/bank')
+  await expect(page.locator('h1 small')).toHaveText(distinctCount + ' 道')
+  await expect(page.locator('.table-head [aria-live]')).toHaveText('题目 · ' + distinctCount)
+  await page.getByLabel('学习路线', { exact: true }).selectOption('c')
   await expect(page.locator('h1 small')).toHaveText(originals.length + ' 道')
   await page.getByLabel('章节', { exact: true }).selectOption({ label: '变量与表达式' })
   await page.getByLabel('难度', { exact: true }).selectOption({ label: '入门' })
   await page.getByPlaceholder('搜索题号、标题或知识点').fill('两个整数求和')
   await page.getByRole('button', { name: /打开 两个整数求和/ }).click()
-  await expect(page.getByText('C·Path 原创')).toBeVisible()
+  await expect(page.getByText('CodeTrail · C 原创')).toBeVisible()
   await expect(page.getByText('本题配置 5 组本地测试')).toHaveCount(1)
   await expect(page.getByText('当前静态站点未配置 C 编译器')).toHaveCount(0)
   await tab(page, '结果')
@@ -59,8 +75,8 @@ test('formal practice, filters and archive inventories stay separated', async ({
 
 test('help and unknown deep links are recoverable', async ({ page }) => {
   await page.goto('./#/help')
-  await expect(page.getByRole('heading', { name: '第一次使用 C·Path？' })).toBeVisible()
-  await expect(page.getByText('编译错误、运行错误、超时和错误答案代表不同问题。')).toBeVisible()
+  await expect(page.getByRole('heading', { name: '第一次使用 CodeTrail？' })).toBeVisible()
+  await expect(page.getByText(/编译报错先看第一条提示/)).toBeVisible()
   await page.goto('./#/practice/orig-unknown')
   await expect(page.getByText('没有找到这个页面')).toBeVisible()
   await page.getByRole('link', { name: '在题库中查找' }).click()

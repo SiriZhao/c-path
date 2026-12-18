@@ -19,7 +19,7 @@ body:
     id: issue
     attributes:
       label: 哪里有误或容易误解
-      description: 指出相关句子、样例或测试编号。涉及判题时，请注明是运行样例还是提交本地测试。
+      description: 指出相关句子、样例或测试编号。请注明编程语言、界面语言，以及使用了样例、本地测试、在线测试还是页面检查。
     validations:
       required: true
   - type: textarea

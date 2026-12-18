@@ -1,0 +1,7 @@
+let n = a[0] as usize;
+let mut graph = vec![Vec::new(); n];
+for edge in a[1..].chunks_exact(3) {
+    graph[edge[0] as usize].push((edge[1] as usize, edge[2]));
+}
+let mut dist = vec![i32::MAX; n];
+dist[0] = 0;

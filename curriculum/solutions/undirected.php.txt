@@ -1,0 +1,6 @@
+$n = $a[0];
+$graph = array_fill(0, $n, []);
+for ($i = 1; $i < count($a); $i += 2) {
+    $graph[$a[$i]][] = $a[$i + 1];
+    $graph[$a[$i + 1]][] = $a[$i];
+}

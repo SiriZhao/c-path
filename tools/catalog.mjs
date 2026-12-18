@@ -1,3 +1,4 @@
+import { buildLibrary } from './library.mjs'
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -37,6 +38,7 @@ export function generate() {
     throw Error('duplicate question id')
   const dir = resolve(root, 'generated')
   mkdirSync(dir, { recursive: true })
+  buildLibrary(records)
   const write = (name, data) => writeFileSync(resolve(dir, name + '.json'), JSON.stringify(data) + '\n')
   const summary = ({ id, title, chapter, topics, difficulty }) => ({ id, title, chapter, topics, difficulty })
   write('index', { formal: records.map(summary), archive: archive.map(summary) })

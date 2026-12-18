@@ -1,11 +1,11 @@
 blank_issues_enabled: true
 contact_links:
   - name: 打开学习路径 · Start learning
-    url: "https://sirizhao.github.io/c-path/#/courses"
+    url: "https://sirizhao.github.io/code-trail/#/courses"
     about: 选择章节，在浏览器里运行示例并进入练习。
   - name: 使用帮助 · Help
-    url: "https://sirizhao.github.io/c-path/#/help"
-    about: 查看运行、样例和本地测试的区别，以及常见错误的处理方法。
+    url: "https://sirizhao.github.io/code-trail/#/help"
+    about: 查看运行、样例和提交测试的区别，以及常见错误的处理方法。
   - name: 贡献指南 · Contributing
-    url: "https://github.com/SiriZhao/c-path/blob/main/CONTRIBUTING.md"
+    url: "https://github.com/SiriZhao/code-trail/blob/main/CONTRIBUTING.md"
     about: 了解题目投稿、代码修改和验证流程。

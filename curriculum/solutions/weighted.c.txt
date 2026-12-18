@@ -1,0 +1,13 @@
+static int head[1000], to[1000], next[1000], weight[1000], dist[1000];
+static const int INF = 1000000000;
+
+void build(int a[], int n) {
+    for (int u = 1; u < a[0]; ++u) dist[u] = INF;
+    for (int i = 1, e = 1; i < n; i += 3, ++e) {
+        int u = a[i];
+        to[e] = a[i + 1];
+        weight[e] = a[i + 2];
+        next[e] = head[u];
+        head[u] = e;
+    }
+}

@@ -1,0 +1,24 @@
+字符串与模式匹配¦Strings and pattern matching
+把字符映射为整数也能用同一套算法。KMP 的前缀表记录每个前缀的最长相同真前缀与后缀长度，真前缀不能包含整串。¦The same matching algorithm works on letters or integer tokens. The KMP prefix table stores the longest proper prefix that also ends each prefix. A proper prefix excludes the whole string.
+不匹配时，长度 j 的候选只能退到它自己的边界 p[j−1]。回退不移动文本游标，所有回退的总量不会超过此前的增长量。时间 O(n)，空间 O(n)。¦On a mismatch, the next candidate is the border of the current match, p[j−1]. The text cursor never retreats. Total fallback is bounded by previous growth. O(n) time and space.
+[0, 0, 1, 2, 0]
+s = "ababc"
+p = [0] * len(s)
+for i in range(1, len(s)):
+    j = p[i-1]
+    while j and s[i] != s[j]:
+        j = p[j-1]
+    p[i] = j + (s[i] == s[j])
+print(p)
+---
+*0 · · · ·¦a 没有非空真前缀。¦A single a has no nonempty proper prefix.
+0 *0 · · ·¦ab 的首尾不同。¦The ends of ab differ.
+0 0 *1 · ·¦aba 首尾都是 a。¦Both ends of aba are a.
+0 0 1 *2 ·¦abab 的共同部分扩展成 ab。¦The border of abab grows to ab.
+0 0 1 2 *0¦c 与 a 不同，回退到 0 仍不匹配。¦The c fails against a, even after falling back to zero.
+---
+runs¦压缩后的段数¦Run count¦将连续相同字符压成一段，输出段数。¦Collapse adjacent identical characters into runs. Return the number of runs.¦非空字符序列，0 到 25 表示 a 到 z。¦Nonempty character codes, 0 through 25 for a through z.¦首字符自成一段 / 每次变化新开一段 / 数相邻不等的次数再加 1¦The first character starts a run / A change starts another / Count unequal neighbours plus one¦每段对应唯一开始位置，首项或与前项不同的项。时间 O(n)，空间 O(1)。¦Each run starts at the first item or a change from its predecessor. O(n) time and O(1) space.¦0 0 1 0=3;3=1;1 2 3=3;0 0=1;2 2 2 3 3=2;1 1 1 1=1¦return 1 + sum(a[i] != a[i - 1] for i in range(1, len(a)))
+anagram¦重排成回文¦Rearrange into a palindrome¦字符可以任意重排。若能得到回文返回 1，否则 0。¦Return 1 if some rearrangement forms a palindrome, else 0.¦非空字符编码序列，每项 0 至 25。¦Nonempty character codes from 0 through 25.¦对称位置必须成对 / 中心只能有一个 / 数出现奇数次的字符种类¦Symmetric positions pair up / Only one middle is possible / Count odd frequencies¦所有偶数次字符都可对半分配，至多一个奇数次字符占据中心。O(n) 时间，固定字母表下 O(1) 空间。¦Split each even count between the two halves. At most one odd count supplies the middle. O(n) time and constant space for a fixed alphabet.¦1 2 1=1;1 2=0;1=1;0 0 1 1=1;0 1 2 2 3=0;3 3 3=1¦from collections import Counter↵↵return int(sum(x % 2 for x in Counter(a).values()) <= 1)
+border¦最长首尾重合¦Longest border¦求同时为前缀和后缀的最长真前缀长度，允许重叠。¦Find the longest proper prefix that is also a suffix. Overlap is allowed.¦一个非空整数序列。¦A nonempty token sequence.¦单个元素答案为 0 / 按前缀逐步扩展 / 失败时借助已有的前缀表回退¦One item has answer zero / Extend one prefix at a time / Fall back using earlier entries¦最后一格正是整串的最长边界。回退总量受增长量限制，O(n) 时间和空间。¦The final prefix entry is the longest border. Total fallback is bounded by growth, giving O(n) time and space.¦1 2 1 2=2;1=0;5 5 5=2;1 2 3=0;1 2 1 2 1=3;2 2 1 2=1¦p = [0] * len(a)↵for i in range(1, len(a)):↵    j = p[i - 1]↵    while j and a[i] != a[j]:↵        j = p[j - 1]↵    p[i] = j + (a[i] == a[j])↵return p[-1]
+find-all¦重叠匹配次数¦Overlapping occurrences¦统计模式在文本中的出现次数，允许重叠。¦Count all occurrences of the pattern in the text, including overlapping matches.¦模式长度 m ≥ 1、m 个模式符号、剩余为文本。符号为 0 至 25 的整数。¦Positive pattern length m, m pattern symbols, then text. All symbols are integers from 0 through 25.¦串联模式与文本 / 中间加入不会出现的 −1 / 数前缀表等于模式长度的位置¦Join pattern to text / Separate them with the absent symbol −1 / Count prefix lengths equal to m¦分隔符防止匹配跨越模式结尾。每个达到 m 的位置对应一个不同的结束下标。总长度 n，O(n) 时间与空间。¦The separator prevents a match from extending beyond the pattern. Each entry of length m identifies one distinct ending index. O(n) time and space for n total symbols.¦2 1 1 1 1 1=2;1 2 2 1 2=2;2 0 1=0;3 1 2 1 1 2 1 2 1=2;1 1 0=0;2 1 2 1 2=1¦m = a[0]↵s = a[1 : m + 1] + [-1] + a[m + 1 :]↵p = [0] * len(s)↵for i in range(1, len(s)):↵    j = p[i - 1]↵    while j and s[i] != s[j]:↵        j = p[j - 1]↵    p[i] = j + (s[i] == s[j])↵return p.count(m)
+trie¦前缀树有多大¦How large is the trie?¦把所有单词插入空前缀树，求包含根节点的节点总数。相同前缀共享节点。¦Insert every word into an empty trie. Count all nodes including the root. Identical prefixes share nodes.¦用 1 到 26 表示字母，0 结束一个非空单词。至少一个单词，末尾有 0。¦Letters 1 through 26 form nonempty words, each terminated by zero. At least one word, including a final terminator.¦从一个根开始 / 每个节点维护子边字典 / 仅在新建边时计数¦Begin with one root / Store child maps / Count only newly created edges¦每个非空不同前缀对应一条新边及其末端节点。终止标记只需回到根。总字符数 n，平均 O(n) 时间与空间。¦Each distinct nonempty prefix creates one edge and child. A delimiter resets the cursor to the root. For n characters use expected O(n) time and O(n) space.¦1 2 0 1 3 0=4;1 0=2;3 0 3 0=2;1 2 0 1 0=3;1 0 2 0=3;2 2 2 0=4¦root = {}↵node = root↵count = 1↵for x in a:↵    if x == 0:↵        node = root↵        continue↵    if x not in node:↵        node[x] = {}↵        count += 1↵    node = node[x]↵return count

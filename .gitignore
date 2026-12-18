@@ -14,3 +14,4 @@ playwright-report
 src/data/generated/
 __pycache__/
 debug.log
+public/engines/

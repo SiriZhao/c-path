@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import type { TestCase } from '../types'
 
 export type Comparison = { passed: boolean; expected: string; actual: string; diff?: string }
@@ -17,12 +18,21 @@ export function compareOutput(expected: string, actual: string): Comparison {
   while (index < max && a[index] === b[index]) index += 1
   const lines = a.slice(0, index).join('').split('\n')
   const show = (c: string) =>
-    c === undefined ? '已结束' : c === ' ' ? '空格' : c === '\n' ? '换行' : JSON.stringify(c)
+    c === undefined
+      ? t('已结束', 'end of output')
+      : c === ' '
+        ? t('空格', 'space')
+        : c === '\n'
+          ? t('换行', 'line break')
+          : JSON.stringify(c)
   return {
     passed: false,
     expected,
     actual,
-    diff: `第 ${lines.length} 行第 ${Array.from(lines.at(-1)!).length + 1} 列，期望 ${show(a[index])}，实际 ${show(b[index])}`,
+    diff: t(
+      `第 ${lines.length} 行第 ${Array.from(lines.at(-1)!).length + 1} 列，期望 ${show(a[index])}，实际 ${show(b[index])}`,
+      `Line ${lines.length}, column ${Array.from(lines.at(-1)!).length + 1}. Expected ${show(a[index])}, got ${show(b[index])}.`,
+    ),
   }
 }
 

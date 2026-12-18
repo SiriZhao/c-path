@@ -1,0 +1,6 @@
+const int n = a[0];
+vector<vector<int>> graph(n);
+for (int i = 1; i < a.size(); i += 2) {
+    graph[a[i]].push_back(a[i + 1]);
+    graph[a[i + 1]].push_back(a[i]);
+}

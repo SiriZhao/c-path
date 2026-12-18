@@ -1,88 +1,99 @@
-# C·Path · C 语言练习台
+<p align="center"><a href="https://sirizhao.github.io/code-trail/"><img src="public/icon.svg" width="68" alt="CodeTrail"></a></p>
 
-[**开始第一题**](https://sirizhao.github.io/c-path/#/practice/orig-hello-world)　·　[继续学习](https://sirizhao.github.io/c-path/)　·　[在线题库](https://sirizhao.github.io/c-path/#/bank)　·　[我的复习](https://sirizhao.github.io/c-path/#/review)　·　[English](README.en.md)
+<h1 align="center">CodeTrail 码途</h1>
 
-第一次写 C？打开浏览器就能改代码、运行程序、检查答案。每一章都有能动手改的例子。无需安装编译器、登录或填写密钥，草稿和进度保存在当前浏览器。
+<p align="center"><strong>在浏览器里学编程，写代码，逐步推演算法。</strong><br>
+38 门语言 · HTML 与 CSS · 数据结构与算法 · 中英双语</p>
 
-<!-- inventory:start -->
-**12 章可运行课程**　·　**200 道原创练习**　·　**1,323 组本地测试**
-<!-- inventory:end -->
+<p align="center">
+  <a href="https://sirizhao.github.io/code-trail/"><strong>打开学习台</strong></a>　·　
+  <a href="https://sirizhao.github.io/code-trail/?lang=zh#/plans">选学习计划</a>　·　
+  <a href="docs/exercises.md">全部课程与题目</a>　·　
+  <a href="https://sirizhao.github.io/code-trail/?lang=zh#/bank">在线刷题</a>　·　
+  <a href="README.en.md">English</a>
+</p>
 
-<a href="https://sirizhao.github.io/c-path/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/v1.0.0/home-dark.png">
-    <img src="assets/screenshots/v1.0.0/home.png" alt="打开 C·Path 学习台，继续上次的练习，或从章节和知识点选题" width="100%">
-  </picture>
-</a>
+<p align="center">
+  <a href="https://github.com/SiriZhao/code-trail/actions/workflows/pages.yml"><img alt="构建、参考程序与浏览器测试" src="https://github.com/SiriZhao/code-trail/actions/workflows/pages.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-08775e"></a>
+</p>
 
-## 先试一次
+**500 章课程　·　1,320 道去重练习　·　8 套学习计划**。打开一道题就能运行，无需注册。题面、编辑器和测试结果放在一起，草稿和进度随手保存。想换一种语言重写同一道题，切换语言即可保留两份实现。
 
-打开 [Hello, C·Path!](https://sirizhao.github.io/c-path/#/practice/orig-hello-world)，先点 **运行**。程序顺利结束了，为什么点 **提交本地测试** 还会看到差异？
+[![CodeTrail 中文学习台，包含搜索、当前课程、进度、算法入口和语言路径](assets/screenshots/v2.0.0/home-zh.png)](https://sirizhao.github.io/code-trail/?lang=zh)
 
-展开结果，把程序输出和题目要求逐字对照。只改引号里的文字，再提交一次。通过后，试试 [把路径写进字符串](https://sirizhao.github.io/c-path/#/practice/orig-escape-path)。
+## 现在就能动手
 
-[![练习区，左侧看题，右侧编写 C 程序并查看运行结果](assets/screenshots/v1.0.0/practice.png)](https://sirizhao.github.io/c-path/#/practice/orig-hello-world)
+| 想学什么 | 先用几分钟试一试 | 接着练 |
+| --- | --- | --- |
+| 第一次写程序 | [让 C 程序输出第一句问候](https://sirizhao.github.io/code-trail/?lang=zh#/practice/orig-hello-world) | [C 语言十二讲](https://sirizhao.github.io/code-trail/?lang=zh#/plans/c?language=c) |
+| 写一个有用的小工具 | [把大小写混杂的姓名印在名牌上](https://sirizhao.github.io/code-trail/?lang=zh#/practice/project-python-badge) | [六个 Python 小项目](https://sirizhao.github.io/code-trail/?lang=zh#/plans/projects?language=python) |
+| 学会调试 | [为什么延迟执行的计分器算错了](https://sirizhao.github.io/code-trail/?lang=zh#/practice/repair-javascript-callbacks) | [六次 JavaScript 故障排查](https://sirizhao.github.io/code-trail/?lang=zh#/plans/debug?language=javascript) |
+| 用 SQL 分析数据 | [计算每次成绩与上一次的差值](https://sirizhao.github.io/code-trail/?lang=zh#/practice/sql-delta) | [从查询到窗口函数](docs/courses/sql.md) |
+| 做网页 | [给天气卡片写自适应布局](https://sirizhao.github.io/code-trail/?lang=zh#/practice/css-lab-forecast) | [HTML](docs/courses/html.md) · [CSS](docs/courses/css.md) |
+| 准备面试 | [用两根指针查找目标和](https://sirizhao.github.io/code-trail/?lang=zh#/courses/dsa-2) | [21 天算法计划](https://sirizhao.github.io/code-trail/?lang=zh#/plans/interview?language=cpp) |
+| 挑战进阶题 | [用树状数组维护动态区间和](https://sirizhao.github.io/code-trail/?lang=zh#/practice/dsa-fenwick--rust) | [算法难题精练](https://sirizhao.github.io/code-trail/?lang=zh#/plans/deep-dive?language=rust) |
 
-遇到编译错误，先看诊断指向的行和上一行。能运行但结果有误，就从第一组失败的输入开始，手算一次。题面下方的提示可以逐条打开，参考解法默认收起。
+[按天查看 8 套计划](docs/practice-trails.md) · [首次使用指南](README.zh-CN.md) · [回到我的复习](https://sirizhao.github.io/code-trail/?lang=zh#/review)
 
-## 选一章动手
+## 一张车票，走哪条路更便宜
 
-按顺序学就从第 1 章开始。想围绕一个难点连做几题，可以选[六条专项练习路线](docs/practice-trails.md)，每条都有自测和核对结果。也可以在 GitHub 里直接查[全部练习目录](docs/exercises.md)。
+打开[带权图与最短路](https://sirizhao.github.io/code-trail/?lang=zh#/courses/dsa-17)，点 **换组数据 → 生成推演**。直达要花 9，绕道只花 1 + 2。拖动滑块，看看距离表里的 9 什么时候变成了 3。再把三条边的权重改为 `3 2 5`，这一次还值得绕道吗？
 
-<!-- chapters:start -->
-| 章节与示例 | 选一道练习 | 全章题目 |
-| --- | --- | ---: |
-| [01 第一段输出](https://sirizhao.github.io/c-path/#/courses/chapter-1) | [把路径写进字符串](https://sirizhao.github.io/c-path/#/practice/orig-escape-path) | [5 题](https://sirizhao.github.io/c-path/#/bank?chapter=%E7%AC%AC%E4%B8%80%E6%AE%B5%E8%BE%93%E5%87%BA) |
-| [02 变量与表达式](https://sirizhao.github.io/c-path/#/courses/chapter-2) | [装满几盒](https://sirizhao.github.io/c-path/#/practice/orig-box-remainder) | [18 题](https://sirizhao.github.io/c-path/#/bank?chapter=%E5%8F%98%E9%87%8F%E4%B8%8E%E8%A1%A8%E8%BE%BE%E5%BC%8F) |
-| [03 条件与分支](https://sirizhao.github.io/c-path/#/courses/chapter-3) | [判断闰年](https://sirizhao.github.io/c-path/#/practice/orig-leap-year) | [23 题](https://sirizhao.github.io/c-path/#/bank?chapter=%E6%9D%A1%E4%BB%B6%E4%B8%8E%E5%88%86%E6%94%AF) |
-| [04 循环与模拟](https://sirizhao.github.io/c-path/#/courses/chapter-4) | [各位数字之和](https://sirizhao.github.io/c-path/#/practice/orig-sum-digits) | [30 题](https://sirizhao.github.io/c-path/#/bank?chapter=%E5%BE%AA%E7%8E%AF%E4%B8%8E%E6%A8%A1%E6%8B%9F) |
-| [05 函数与递归](https://sirizhao.github.io/c-path/#/courses/chapter-5) | [递归计算阶乘](https://sirizhao.github.io/c-path/#/practice/orig-recursive-factorial) | [18 题](https://sirizhao.github.io/c-path/#/bank?chapter=%E5%87%BD%E6%95%B0%E4%B8%8E%E9%80%92%E5%BD%92) |
-| [06 字符与类型](https://sirizhao.github.io/c-path/#/courses/chapter-6) | [读出冒号两侧的字符](https://sirizhao.github.io/c-path/#/practice/orig-two-keys) | [10 题](https://sirizhao.github.io/c-path/#/bank?chapter=%E5%AD%97%E7%AC%A6%E4%B8%8E%E7%B1%BB%E5%9E%8B) |
-| [07 一维数组](https://sirizhao.github.io/c-path/#/courses/chapter-7) | [一组数的平均值](https://sirizhao.github.io/c-path/#/practice/orig-average) | [25 题](https://sirizhao.github.io/c-path/#/bank?chapter=%E4%B8%80%E7%BB%B4%E6%95%B0%E7%BB%84) |
-| [08 矩阵与查找](https://sirizhao.github.io/c-path/#/courses/chapter-8) | [矩阵外圈之和](https://sirizhao.github.io/c-path/#/practice/orig-boundary-sum) | [15 题](https://sirizhao.github.io/c-path/#/bank?chapter=%E7%9F%A9%E9%98%B5%E4%B8%8E%E6%9F%A5%E6%89%BE) |
-| [09 字符串](https://sirizhao.github.io/c-path/#/courses/chapter-9) | [整理句子中的空格](https://sirizhao.github.io/c-path/#/practice/orig-space-cleanup) | [22 题](https://sirizhao.github.io/c-path/#/bank?chapter=%E5%AD%97%E7%AC%A6%E4%B8%B2) |
-| [10 指针与内存](https://sirizhao.github.io/c-path/#/courses/chapter-10) | [使用指针交换两个数](https://sirizhao.github.io/c-path/#/practice/orig-pointer-swap) | [11 题](https://sirizhao.github.io/c-path/#/bank?chapter=%E6%8C%87%E9%92%88%E4%B8%8E%E5%86%85%E5%AD%98) |
-| [11 结构体与枚举](https://sirizhao.github.io/c-path/#/courses/chapter-11) | [核对购物小票](https://sirizhao.github.io/c-path/#/practice/orig-receipt-total) | [11 题](https://sirizhao.github.io/c-path/#/bank?chapter=%E7%BB%93%E6%9E%84%E4%BD%93%E4%B8%8E%E6%9E%9A%E4%B8%BE) |
-| [12 综合实践](https://sirizhao.github.io/c-path/#/courses/chapter-12) | [图书借还菜单](https://sirizhao.github.io/c-path/#/practice/orig-borrow-menu) | [12 题](https://sirizhao.github.io/c-path/#/bank?chapter=%E7%BB%BC%E5%90%88%E5%AE%9E%E8%B7%B5) |
-<!-- chapters:end -->
+[![最短路实验，图上的高亮边和距离数组随 Python 的执行一起变化](assets/screenshots/v2.0.0/graph-zh.png)](https://sirizhao.github.io/code-trail/?lang=zh#/courses/dsa-17)
 
-## 在手机上练习
+20 章算法都可以换数据推演。浏览器运行带观察点的 Python 示例，记录每一步的状态。你也可以直接改写下方的代码。接下来试试[最省的车票](https://sirizhao.github.io/code-trail/?lang=zh#/practice/dsa-dijkstra)，从三层提示、样例推导到参考实现，按需要逐步展开。
 
-用 **题目、代码、结果** 切换工作区。编辑器上方有括号、分号等常用符号。电脑按 `Ctrl` 或 `⌘` 加 `Enter` 运行，按 `Esc` 再按 `Tab` 离开编辑器。
+算法区的 **100 道题**可以用 37 种语言作答，提供 Python、C、C++、Java、Go、Rust、JavaScript、TypeScript、Ruby 和 PHP 十种参考实现。[浏览算法目录](docs/courses/dsa.md)
+
+## 学完一章，能独立解决什么
+
+| 内容 | 练习数 | 练习方式 |
+| --- | ---: | --- |
+| 原 C·Path 课程 | 200 | 从标准输入输出到指针、结构体和综合题，保留旧题号 |
+| 跨语言基础题 | 36 | 同一题切换 36 门语言，比较写法和边界行为 |
+| 代码修复 | 216 | 运行第一个反例，定位错误，修复后复测 |
+| 小项目 | 216 | 写出文本工具、统计程序和小型编辑器，每门通用语言各 6 题 |
+| SQL 查询 | 36 | 在 SQLite 上读表、写查询，检查多组数据和排序 |
+| 数据结构与算法 | 100 | 从前缀和、栈和二分到图、动态规划与线段树 |
+| 代码补全 | 468 | 预测输出或页面效果，补全关键代码并阅读原理 |
+| HTML 与 CSS 实作 | 48 | 实时预览，检查 DOM 结构、属性和计算样式 |
+
+804 道程序与查询题共 **5,037 组输入输出用例**，另有 **216 项网页检查**。同一题的多语言实现、学习计划里重复选用的题目、38 条历史来源记录均不重复计入题量。每门新增通用语言的 12 章共 60 道练习，其中 36 道是共享基础题。
+
+[![Python 小项目，左边是需求与样例，右边是代码和六组测试的通过结果](assets/screenshots/v2.0.0/project-zh.png)](https://sirizhao.github.io/code-trail/?lang=zh#/practice/project-python-badge)
 
 <details>
-<summary>查看手机界面、编译诊断与判题结果</summary>
+<summary><strong>查看全部语言与运行方式</strong></summary>
 
-| 选题 | 编辑代码 | 深色模式 |
-| --- | --- | --- |
-| ![手机学习台](assets/screenshots/v1.0.0/home-mobile.png) | ![手机编辑器和输入框](assets/screenshots/v1.0.0/editor-mobile.png) | ![深色编辑器](assets/screenshots/v1.0.0/practice-dark-mobile.png) |
-
-![带行号的编译诊断](assets/screenshots/v1.0.0/compile-error.png)
-![程序执行结果](assets/screenshots/v1.0.0/result.png)
+| 运行位置 | 路径 |
+| --- | --- |
+| 浏览器内运行 | [C](docs/courses/c.md) · [C++](docs/courses/cpp.md) · [Python](docs/courses/python.md) · [JavaScript](docs/courses/javascript.md) · [TypeScript](docs/courses/typescript.md) · [Ruby](docs/courses/ruby.md) · [PHP](docs/courses/php.md) · [SQL](docs/courses/sql.md) |
+| 浏览器预览 | [HTML](docs/courses/html.md) · [CSS](docs/courses/css.md) |
+| 默认用 Judge0 CE | [Java](docs/courses/java.md) · [Go](docs/courses/go.md) · [Rust](docs/courses/rust.md) · [C#](docs/courses/csharp.md) · [Swift](docs/courses/swift.md) · [Kotlin](docs/courses/kotlin.md) · [Dart](docs/courses/dart.md) · [Objective-C](docs/courses/objc.md) · [Bash](docs/courses/bash.md) · [Lua](docs/courses/lua.md) · [Perl](docs/courses/perl.md) · [Groovy](docs/courses/groovy.md) · [Scala](docs/courses/scala.md) · [Haskell](docs/courses/haskell.md) · [F#](docs/courses/fsharp.md) · [OCaml](docs/courses/ocaml.md) · [Clojure](docs/courses/clojure.md) · [Common Lisp](docs/courses/lisp.md) · [Erlang](docs/courses/erlang.md) · [Elixir](docs/courses/elixir.md) · [Fortran](docs/courses/fortran.md) · [GNU Octave](docs/courses/octave.md) · [Pascal](docs/courses/pascal.md) · [Visual Basic .NET](docs/courses/vb.md) · [D](docs/courses/d.md) · [COBOL](docs/courses/cobol.md) |
+| 默认用 Wandbox | [R](docs/courses/r.md) · [Julia](docs/courses/julia.md) · [Nim](docs/courses/nim.md) · [Zig](docs/courses/zig.md) |
 
 </details>
 
-**换设备前先备份。** 在[设置](https://sirizhao.github.io/c-path/#/settings)中导出 JSON，再到新浏览器导入。清除站点数据也会清除本地记录。更多操作见[使用指南](README.zh-CN.md)。
+8 门语言的运行工具在首次使用时从本站加载。其余 30 门在每次运行前显示目标服务，确认后才发送代码和输入。公共服务可能排队、限流或保留提交。可在设置中为兼容的语言选择服务，也可从工作台下载带草稿和用例的 ZIP。[运行环境与限制](docs/runtime.md)
 
-## 运行与判题
+切换中英文不影响进度。在原浏览器、同一站点域名下，CodeTrail 可接续 C·Path 的学习记录。换设备时，在设置中导出 JSON，再到新设备导入。
 
-- 代码在浏览器内通过 xcc-wasm 编译运行。每组测试都有独立的程序内存、标准流和临时文件。浏览器支持单文件 C 子集，具体差异见[运行器说明](docs/runtime.md)。
-- 本地测试可见，按实际标准输出判定。换行风格统一，末尾可以相差一个换行，空格、大小写和标点参与比较。通过测试无法证明使用了指定算法。
-- 原创参考程序同时用 GCC 和 Clang 校验，并在生产工作区执行全题测试。C_PAT 来源档案[单独列出](https://sirizhao.github.io/c-path/#/bank?archive=1)，不计入正式题量。
+## 本地开发
 
-## 参与项目
-
-[![主分支构建、测试与部署](https://github.com/SiriZhao/c-path/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/SiriZhao/c-path/actions/workflows/pages.yml?query=branch%3Amain)　[验收记录](docs/qa-status.md) · [更新日志](CHANGELOG.md) · [MIT 许可](LICENSE)
-
-发现题意有歧义、样例有误或运行异常，请[提交反馈](https://github.com/SiriZhao/c-path/issues/new/choose)。附题号、最小输入和预期结果即可。请勿公开个人学习记录。
-
-开发者使用 Node.js 24、npm 和 Python 3.12。在仓库根目录运行以下命令，然后打开终端显示的 `/c-path/` 地址。
+使用 Node.js 24 和 npm。克隆仓库后运行以下命令。
 
 ~~~sh
+git clone https://github.com/SiriZhao/code-trail.git
+cd code-trail
 npm ci
 npm run dev
 ~~~
 
-[开发与验收命令](README.zh-CN.md#本地开发) · [贡献指南](CONTRIBUTING.md) · [添加原创练习](docs/question-authoring.md) · [架构与部署](docs/architecture.md) · [第三方许可](THIRD_PARTY_NOTICES.md)
+打开终端显示的 `/code-trail/` 地址。开发和构建命令会生成课程索引并准备浏览器运行工具。运行 `npm run build` 生成静态站点，`npm run preview` 可在本地预览。
 
-本项目独立维护，与浙江大学、PAT 或课程平台无隶属关系。
+## 一起改进教材
+
+发现一道题有歧义，或想补充一个能暴露错误的反例？[提交纠错](https://github.com/SiriZhao/code-trail/issues/new?template=correction.yml)时附上题号、界面语言和最小例子，读者就能跟着复现。欢迎[贡献新题](docs/question-authoring.md)、改进英文讲解或完善运行工具。
+
+[贡献指南](CONTRIBUTING.md) · [架构](docs/architecture.md) · [验证记录](docs/qa-status.md) · [更新日志](CHANGELOG.md) · [MIT 许可](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)

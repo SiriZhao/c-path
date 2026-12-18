@@ -1,0 +1,4 @@
+List<int[]> edges = new ArrayList<>();
+for (int i = 1; i < a.length; i += 3) edges.add(Arrays.copyOfRange(a, i, i + 3));
+edges.sort(Comparator.comparingInt(edge -> edge[2]));
+Groups groups = new Groups(a[0]);

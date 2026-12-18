@@ -1,0 +1,24 @@
+栈与单调栈¦Stacks and monotonic stacks
+记录还没等到更高气温的日期。新气温升高时，从栈顶逐个解决较冷日期。栈里存下标，才能计算等待天数。¦Stack the indices of days still waiting for a warmer reading. A warmer day resolves colder days at the top. Indices let us measure the wait.
+从栈底到栈顶温度非递增。每个下标只入栈、出栈各一次，总时间 O(n)，空间 O(n)。试把 24 换成 22，观察相同温度的处理。¦Temperatures are nonincreasing from bottom to top. Each index enters and leaves once at most. Total time O(n), space O(n). Replace 24 with 22 to test ties.
+[2, 1, 0, 0]
+a = [22, 20, 24, 23]
+stack, wait = [], [0] * len(a)
+for i, x in enumerate(a):
+    while stack and a[stack[-1]] < x:
+        j = stack.pop()
+        wait[j] = i - j
+    stack.append(i)
+print(wait)
+---
+*0¦第 0 天，22 度，等待更高气温。¦Day zero waits at 22 degrees.
+0 *1¦20 度没有解决前一天，压入下标 1。¦Twenty is cooler. Push index one.
+*0¦24 度，弹出 1，等了 1 天。¦At 24, pop day one after a one-day wait.
+∅¦继续弹出 0，等了 2 天。¦Pop day zero too. It waited two days.
+*2 3¦剩下两天没有更高气温，等待值保持 0。¦The last two days have no warmer successor. Their answers stay zero.
+---
+undo¦撤销输入¦Undo keystrokes¦正数表示键入一个符号，0 表示撤销最后一次仍存在的输入，空时忽略。返回最后的符号，空时返回 −1。¦A positive number types a symbol. Zero erases the last remaining symbol if any. Return the last symbol or −1 if empty.¦至少一次操作。¦One or more operations.¦后进先出 / 非空才弹出 / 最后查看栈顶¦Last in, first out / Pop only when nonempty / Inspect the top¦列表尾部模拟栈顶，空栈撤销不改变状态。O(n) 时间与空间。¦Use the end of a list as the top. Erasing from an empty stack changes nothing. O(n) time and space.¦1 2 0=1;0=-1;4 0 0=-1;2 3=3;1 2 0 7=7;0 3=3¦s = []↵for x in a:↵    if x:↵        s.append(x)↵    elif s:↵        s.pop()↵return s[-1] if s else -1
+brackets¦括号配对¦Nested pairs¦正数开括号，负数闭括号，绝对值为类型。所有括号正确嵌套且配对输出 1，否则 0。¦Positive values open brackets and negatives close them. Magnitude identifies type. Return 1 for complete proper nesting, else 0.¦非空非零整数序列。¦A nonempty list of nonzero integers.¦最近的未闭合括号必须先匹配 / 闭合前先检查栈 / 最后必须为空¦Match the latest open first / Check before popping / Finish with an empty stack¦计数无法识别交错嵌套。栈保存精确顺序，遇错即可返回。O(n) 时间与空间。¦Counts miss crossed pairs. A stack preserves the exact order and reveals the earliest mismatch. O(n) time and space.¦1 2 -2 -1=1;1 2 -1 -2=0;-1 1=0;1=0;2 -2 1 -1=1;3 -2=0¦s = []↵for x in a:↵    if x > 0:↵        s.append(x)↵    elif not s or s.pop() != -x:↵        return 0↵return int(not s)
+postfix¦后缀计算器¦Postfix calculator¦非负数是操作数，−1、−2、−3 依次表示加、减、乘。计算后缀表达式的值。¦Nonnegative values are operands. Codes −1, −2 and −3 mean add, subtract and multiply. Evaluate the postfix expression.¦合法表达式，中间结果在 32 位有符号整数范围内。¦A valid expression with signed 32-bit intermediate results.¦数值入栈 / 运算时取两个值 / 先弹出的是右操作数¦Push operands / Pop two values per operation / The first pop is the right operand¦栈中每项是一段已求值的子表达式。减法的顺序能检验弹栈次序。O(n) 时间与空间。¦Each stack entry represents an evaluated subexpression. Subtraction exposes reversed operands. O(n) time and space.¦4 2 -2=2;2 4 -2=-2;3 4 -1 2 -3=14;7=7;2 3 4 -3 -1=14;0 4 -3=0¦s = []↵for x in a:↵    if x >= 0:↵        s.append(x)↵    else:↵        r, l = s.pop(), s.pop()↵        s.append(l + r if x == -1 else l - r if x == -2 else l * r)↵return s[0]
+warm¦最长等待¦Longest wait¦每一天找下一个严格更暖的日子，找不到算 0 天。求这些等待天数中的最大值。¦For each day wait until the next strictly warmer day, counting zero if none exists. Return the longest of these waits.¦非空温度序列。¦A nonempty temperature series.¦存还没有答案的下标 / 新温度高于栈顶时弹出 / 用下标差刷新最大值¦Store unresolved indices / Pop colder tops / Update with the index distance¦某天下标被弹出时，当前日一定是第一个更暖的日子，否则早已出栈。每项最多进出各一次，O(n) 时间和空间。¦A popped day must be meeting its first warmer day, or it would have left earlier. One push and at most one pop per item give O(n) time and space.¦22 20 24 23=2;4 4 4=0;1 2 3=1;5 4 3 6=3;1=0;2 2 3=2¦s = []↵best = 0↵for i, x in enumerate(a):↵    while s and a[s[-1]] < x:↵        best = max(best, i - s.pop())↵    s.append(i)↵return best
+histogram¦海报最大面积¦Histogram poster¦相邻柱子宽均为 1。在柱形图下方能放下的最大轴对齐矩形面积是多少？¦Bars of unit width stand side by side. Find the largest axis-aligned rectangle that fits under their histogram.¦非空非负高度序列。¦A nonempty list of nonnegative heights.¦选一个高度作短板 / 单调栈记录它能延伸到的最左端 / 末尾增加高度 0 结算剩余柱¦Fix a limiting height / Store its earliest possible start / Append a zero to flush remaining bars¦遇到更矮的柱时，弹出的高度不能再向右延伸。新高度可继承左端，每柱最多进出一次。O(n) 时间与空间。¦A lower bar closes each taller rectangle at its widest right extent. Inherit the earliest start for the new height. One push and pop per bar give O(n) time and space.¦2 1 5 6 2 3=10;3 3 3=9;0=0;5=5;1 2 3 4=6;4 0 4=4¦s = []↵best = 0↵for i, h in enumerate(a + [0]):↵    start = i↵    while s and s[-1][1] > h:↵        start, height = s.pop()↵        best = max(best, height * (i - start))↵    s.append((start, h))↵return best

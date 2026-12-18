@@ -1,3 +1,4 @@
+import { t } from '../../i18n'
 import { Sandbox } from './bridge'
 import type { CompilerAdapter, ExecutionLimits, ExecutionResult, OnProgress } from './types'
 
@@ -39,13 +40,31 @@ export class BrowserCompilerAdapter implements CompilerAdapter {
   ): Promise<ExecutionResult> {
     if (signal?.aborted) return { ...failure('CANCELLED'), durationMs: 0 }
     if (!this.available)
-      return { ...failure('UNAVAILABLE', '浏览器需要支持 WebAssembly、Worker 和沙箱页面。'), durationMs: 0 }
+      return {
+        ...failure(
+          'UNAVAILABLE',
+          t(
+            '浏览器需要支持 WebAssembly、Worker 和沙箱页面。',
+            'This browser needs WebAssembly, workers and sandboxed frames.',
+          ),
+        ),
+        durationMs: 0,
+      }
     if (encoder.encode(source).length > 256_000)
-      return { ...failure('RUNTIME_ERROR', '源代码超过 256 KB 限制。'), durationMs: 0 }
+      return {
+        ...failure('RUNTIME_ERROR', t('源代码超过 256 KB 限制。', 'Source code exceeds 256 KiB.')),
+        durationMs: 0,
+      }
     if (encoder.encode(input).length > limits.maxInputBytes)
-      return { ...failure('RUNTIME_ERROR', '输入超过限制。'), durationMs: 0 }
+      return { ...failure('RUNTIME_ERROR', t('输入超过限制。', 'Input is too long.')), durationMs: 0 }
     if (this.queue.length >= 16)
-      return { ...failure('UNAVAILABLE', '运行任务过多，请稍后重试。'), durationMs: 0 }
+      return {
+        ...failure(
+          'UNAVAILABLE',
+          t('运行任务过多，请稍后重试。', 'Too many active runs. Try again shortly.'),
+        ),
+        durationMs: 0,
+      }
     const start = performance.now()
     return new Promise((resolve) => {
       const abort = () => {
@@ -102,7 +121,10 @@ export class BrowserCompilerAdapter implements CompilerAdapter {
   }
 
   private compile(job: Pending) {
-    this.deadline(Math.min(10_000, job.limits.compileTimeoutMs), failure('TIME_LIMIT_EXCEEDED', '编译超时。'))
+    this.deadline(
+      Math.min(10_000, job.limits.compileTimeoutMs),
+      failure('TIME_LIMIT_EXCEEDED', t('编译超时。', 'Compilation timed out.')),
+    )
     this.sandbox?.run(job.source, job.input, job.limits.maxOutputBytes)
     job.progress?.('compiling')
   }
@@ -118,7 +140,10 @@ export class BrowserCompilerAdapter implements CompilerAdapter {
     this.active = job
     try {
       if (this.sandbox) return this.compile(job)
-      this.deadline(job.limits.compileTimeoutMs, failure('UNAVAILABLE', '加载编译器超时。'))
+      this.deadline(
+        job.limits.compileTimeoutMs,
+        failure('UNAVAILABLE', t('加载编译器超时。', 'The compiler took too long to load.')),
+      )
       const sandbox = new Sandbox((reply) => {
         if (this.sandbox !== sandbox) return
         const current = this.active

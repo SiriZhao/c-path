@@ -1,0 +1,1118 @@
+@@ slice
+vector<int> prefix(a.size() - 1);
+for (int i = 2; i < a.size(); ++i) {
+    prefix[i - 1] = prefix[i - 2] + a[i];
+}
+return prefix[a[1] + 1] - prefix[a[0]];
+
+@@ pivot
+int left = 0, right = accumulate(a.begin(), a.end(), 0);
+for (int i = 0; i < a.size(); ++i) {
+    right -= a[i];
+    if (left == right) return i;
+    left += a[i];
+}
+return -1;
+
+@@ equal-bits
+unordered_map<int, int> first{{0, -1}};
+int balance = 0, longest = 0;
+for (int i = 0; i < a.size(); ++i) {
+    balance += a[i] ? 1 : -1;
+    auto [it, inserted] = first.emplace(balance, i);
+    if (!inserted) longest = max(longest, i - it->second);
+}
+return longest;
+
+@@ overlap
+vector<int> changes(a[0] + 1);
+for (int i = 1; i < a.size(); i += 3) {
+    changes[a[i]] += a[i + 2];
+    changes[a[i + 1] + 1] -= a[i + 2];
+}
+int count = 0, peak = 0;
+for (int delta : changes) {
+    count += delta;
+    peak = max(peak, count);
+}
+return peak;
+
+@@ target-sum
+unordered_map<int, int> counts{{0, 1}};
+int sum = 0, total = 0;
+for (int i = 1; i < a.size(); ++i) {
+    sum += a[i];
+    auto it = counts.find(sum - a[0]);
+    if (it != counts.end()) total += it->second;
+    ++counts[sum];
+}
+return total;
+
+@@ mirror
+for (int l = 0, r = a.size() - 1; l < r; ++l, --r) {
+    if (a[l] != a[r]) return 0;
+}
+return 1;
+
+@@ two-sum
+int l = 1, r = a.size() - 1;
+while (l < r) {
+    int sum = a[l] + a[r];
+    if (sum == a[0]) return 1;
+    if (sum < a[0]) ++l;
+    else --r;
+}
+return 0;
+
+@@ fixed
+int k = a[0];
+int sum = accumulate(a.begin() + 1, a.begin() + 1 + k, 0);
+int best = sum;
+for (int i = k + 1; i < a.size(); ++i) {
+    sum += a[i] - a[i - k];
+    best = max(best, sum);
+}
+return best;
+
+@@ minimum-span
+int l = 1, n = a.size(), best = n, sum = 0;
+for (int r = 1; r < n; ++r) {
+    sum += a[r];
+    while (sum >= a[0]) {
+        best = min(best, r - l + 1);
+        sum -= a[l++];
+    }
+}
+return best == n ? 0 : best;
+
+@@ at-most
+unordered_map<int, int> counts;
+int l = 1, best = 0;
+for (int r = 1; r < a.size(); ++r) {
+    ++counts[a[r]];
+    while (counts.size() > a[0]) {
+        int x = a[l++];
+        if (--counts[x] == 0) counts.erase(x);
+    }
+    best = max(best, r - l + 1);
+}
+return best;
+
+@@ lower
+int l = 1, r = a.size();
+while (l < r) {
+    int mid = l + (r - l) / 2;
+    if (a[mid] < a[0]) l = mid + 1;
+    else r = mid;
+}
+return l - 1;
+
+@@ copies
+auto first = lower_bound(a.begin() + 1, a.end(), a[0]);
+auto past = upper_bound(first, a.end(), a[0]);
+return past - first;
+
+@@ root
+int l = 0, r = a[0] + 1;
+while (l + 1 < r) {
+    int mid = l + (r - l) / 2;
+    if (mid * mid <= a[0]) l = mid;
+    else r = mid;
+}
+return l;
+
+@@ rotation
+int l = 0, r = a.size() - 1;
+while (l < r) {
+    int mid = l + (r - l) / 2;
+    if (a[mid] > a[r]) l = mid + 1;
+    else r = mid;
+}
+return l;
+
+@@ capacity
+int l = *max_element(a.begin() + 1, a.end());
+int r = accumulate(a.begin() + 1, a.end(), 0);
+while (l < r) {
+    int cap = l + (r - l) / 2;
+    int days = 1, load = 0;
+    for (int i = 1; i < a.size(); ++i) {
+        if (load + a[i] > cap) {
+            ++days;
+            load = 0;
+        }
+        load += a[i];
+    }
+    if (days <= a[0]) r = cap;
+    else l = cap + 1;
+}
+return l;
+
+@@ swaps
+int count = 0;
+for (int i = 1; i < a.size(); ++i) {
+    if (a[i - 1] > a[i]) {
+        swap(a[i - 1], a[i]);
+        ++count;
+    }
+}
+return count;
+
+@@ stable
+vector<int> indices(a.size() - 1);
+iota(indices.begin(), indices.end(), 0);
+stable_sort(indices.begin(), indices.end(), [&](int i, int j) {
+    return a[i + 1] > a[j + 1];
+});
+return indices[a[0] - 1];
+
+@@ merge-rank
+int middle = 2 + a[1], n = a.size();
+int i = 2, j = middle, value = 0;
+for (int k = 0; k < a[0]; ++k) {
+    bool left = j == n || (i < middle && a[i] <= a[j]);
+    value = left ? a[i++] : a[j++];
+}
+return value;
+
+@@ intervals
+vector<pair<int, int>> ranges;
+for (int i = 0; i < a.size(); i += 2) {
+    ranges.emplace_back(a[i], a[i + 1]);
+}
+sort(ranges.begin(), ranges.end());
+int count = 0, end = numeric_limits<int>::min();
+for (auto [l, r] : ranges) {
+    if (l > end) ++count;
+    end = max(end, r);
+}
+return count;
+
+@@ inversions
+vector<int> buffer(a.size());
+function<int(int, int)> count = [&](int l, int r) {
+    if (r - l < 2) return 0;
+    int mid = l + (r - l) / 2;
+    int total = count(l, mid) + count(mid, r);
+    int i = l, j = mid;
+    for (int k = l; k < r; ++k) {
+        if (j == r || (i < mid && a[i] <= a[j])) buffer[k] = a[i++];
+        else {
+            buffer[k] = a[j++];
+            total += mid - i;
+        }
+    }
+    copy(buffer.begin() + l, buffer.begin() + r, a.begin() + l);
+    return total;
+};
+return count(0, a.size());
+
+@@ repeat
+unordered_set<int> seen;
+for (int i = 0; i < a.size(); ++i) {
+    if (!seen.insert(a[i]).second) return i;
+}
+return -1;
+
+@@ intersection
+auto mid = a.begin() + 1 + a[0];
+unordered_set<int> left(a.begin() + 1, mid);
+int total = 0;
+for (auto it = mid; it != a.end(); ++it) total += left.erase(*it);
+return total;
+
+@@ bags
+if (a.size() != 2 * a[0] + 1) return 0;
+unordered_map<int, int> counts;
+for (int i = 1; i <= a[0]; ++i) ++counts[a[i]];
+for (int i = a[0] + 1; i < a.size(); ++i) {
+    if (--counts[a[i]] < 0) return 0;
+}
+return 1;
+
+@@ nearby
+unordered_map<int, int> last;
+for (int i = 1; i < a.size(); ++i) {
+    auto it = last.find(a[i]);
+    if (it != last.end() && i - it->second <= a[0]) return 1;
+    last[a[i]] = i;
+}
+return 0;
+
+@@ consecutive
+unordered_set<int> values(a.begin(), a.end());
+int best = 0;
+for (int x : values) {
+    if (values.count(x - 1)) continue;
+    int end = x;
+    while (values.count(end + 1)) ++end;
+    best = max(best, end - x + 1);
+}
+return best;
+
+@@ undo
+vector<int> stack;
+for (int x : a) {
+    if (x) stack.push_back(x);
+    else if (!stack.empty()) stack.pop_back();
+}
+return stack.empty() ? -1 : stack.back();
+
+@@ brackets
+vector<int> stack;
+for (int x : a) {
+    if (x > 0) stack.push_back(x);
+    else {
+        if (stack.empty() || stack.back() != -x) return 0;
+        stack.pop_back();
+    }
+}
+return stack.empty();
+
+@@ postfix
+vector<int> stack;
+for (int x : a) {
+    if (x >= 0) stack.push_back(x);
+    else {
+        int right = stack.back();
+        stack.pop_back();
+        int& left = stack.back();
+        if (x == -1) left += right;
+        else if (x == -2) left -= right;
+        else left *= right;
+    }
+}
+return stack.back();
+
+@@ warm
+vector<int> days;
+int longest = 0;
+for (int i = 0; i < a.size(); ++i) {
+    while (!days.empty() && a[days.back()] < a[i]) {
+        longest = max(longest, i - days.back());
+        days.pop_back();
+    }
+    days.push_back(i);
+}
+return longest;
+
+@@ histogram
+vector<pair<int, int>> stack;
+int best = 0;
+for (int i = 0; i <= a.size(); ++i) {
+    int h = i < a.size() ? a[i] : 0, start = i;
+    while (!stack.empty() && stack.back().second > h) {
+        auto [left, height] = stack.back();
+        stack.pop_back();
+        best = max(best, height * (i - left));
+        start = left;
+    }
+    stack.emplace_back(start, h);
+}
+return best;
+
+@@ tickets
+queue<int> line;
+for (int x : a) {
+    if (x) line.push(x);
+    else if (!line.empty()) line.pop();
+}
+return line.empty() ? -1 : line.front();
+
+@@ capacity-queue
+int waiting = 0, rejected = 0;
+for (int i = 1; i < a.size(); ++i) {
+    if (!a[i]) waiting = max(0, waiting - 1);
+    else if (waiting == a[0]) ++rejected;
+    else ++waiting;
+}
+return rejected;
+
+@@ circle
+int survivor = 0;
+for (int size = 2; size <= a[0]; ++size) {
+    survivor = (survivor + a[1]) % size;
+}
+return survivor + 1;
+
+@@ maxima
+deque<int> window;
+int k = a[0], total = 0;
+for (int i = 1; i < a.size(); ++i) {
+    if (!window.empty() && window.front() <= i - k) window.pop_front();
+    while (!window.empty() && a[window.back()] <= a[i]) window.pop_back();
+    window.push_back(i);
+    if (i >= k) total += a[window.front()];
+}
+return total;
+
+@@ shortest-signed
+vector<int> sum(a.size());
+deque<int> queue{0};
+int best = a.size();
+for (int i = 1; i < a.size(); ++i) {
+    sum[i] = sum[i - 1] + a[i];
+    while (!queue.empty() && sum[i] - sum[queue.front()] >= a[0]) {
+        best = min(best, i - queue.front());
+        queue.pop_front();
+    }
+    while (!queue.empty() && sum[queue.back()] >= sum[i]) queue.pop_back();
+    queue.push_back(i);
+}
+return best == a.size() ? -1 : best;
+
+@@ chain-size
+int count = 0;
+for (int i = 0; i != -1; i = a[i]) ++count;
+return count;
+
+@@ tail-k
+int slow = 0, fast = 0;
+for (int step = 0; step < a[0]; ++step) {
+    if (fast == -1) return -1;
+    fast = a[fast + 1];
+}
+while (fast != -1) {
+    fast = a[fast + 1];
+    slow = a[slow + 1];
+}
+return slow;
+
+@@ reverse-link
+int previous = -1, node = 0;
+while (node != -1) {
+    int next = a[node + 1];
+    a[node + 1] = previous;
+    previous = node;
+    node = next;
+}
+return a[a[0] + 1];
+
+@@ cycle-size
+int slow = 0, fast = 0;
+while (fast != -1 && a[fast] != -1) {
+    slow = a[slow];
+    fast = a[a[fast]];
+    if (slow != fast) continue;
+    int size = 1;
+    for (int i = a[slow]; i != slow; i = a[i]) ++size;
+    return size;
+}
+return 0;
+
+@@ entry
+int slow = 0, fast = 0;
+do {
+    if (fast == -1 || a[fast] == -1) return -1;
+    slow = a[slow];
+    fast = a[a[fast]];
+} while (slow != fast);
+slow = 0;
+while (slow != fast) {
+    slow = a[slow];
+    fast = a[fast];
+}
+return slow;
+
+@@ runs
+int count = 1;
+for (int i = 1; i < a.size(); ++i) {
+    if (a[i] != a[i - 1]) ++count;
+}
+return count;
+
+@@ anagram
+int frequency[26] = {};
+for (int x : a) ++frequency[x];
+int odd = 0;
+for (int n : frequency) odd += n % 2;
+return odd <= 1;
+
+@@ border
+vector<int> prefix(a.size());
+for (int i = 1, j = 0; i < a.size(); ++i) {
+    while (j && a[i] != a[j]) j = prefix[j - 1];
+    if (a[i] == a[j]) ++j;
+    prefix[i] = j;
+}
+return prefix.back();
+
+@@ find-all
+int m = a[0], count = 0;
+vector<int> prefix(m);
+auto extend = [&](int j, int x) {
+    while (j && a[j + 1] != x) j = prefix[j - 1];
+    return a[j + 1] == x ? j + 1 : j;
+};
+for (int i = 1; i < m; ++i) prefix[i] = extend(prefix[i - 1], a[i + 1]);
+for (int i = m + 1, j = 0; i < a.size(); ++i) {
+    j = extend(j, a[i]);
+    if (j == m) {
+        ++count;
+        j = prefix[m - 1];
+    }
+}
+return count;
+
+@@ trie
+vector<vector<int>> nodes(1, vector<int>(27));
+int node = 0;
+for (int x : a) {
+    if (!x) { node = 0; continue; }
+    if (!nodes[node][x]) {
+        nodes[node][x] = nodes.size();
+        nodes.emplace_back(27);
+    }
+    node = nodes[node][x];
+}
+return nodes.size();
+
+@@ leaves
+auto exists = [&](int i) { return i < a.size() && a[i] >= 0; };
+int count = 0;
+for (int i = 0; i < a.size(); ++i) {
+    if (exists(i) && !exists(2 * i + 1) && !exists(2 * i + 2)) ++count;
+}
+return count;
+
+@@ height
+function<int(int)> height = [&](int i) {
+    if (i >= a.size() || a[i] == -1) return 0;
+    return 1 + max(height(2 * i + 1), height(2 * i + 2));
+};
+return height(0);
+
+@@ tree-width
+queue<int> level;
+if (a[0] >= 0) level.push(0);
+int best = 0;
+while (!level.empty()) {
+    int width = level.size();
+    best = max(best, width);
+    for (int k = 0; k < width; ++k) {
+        int i = level.front();
+        level.pop();
+        for (int j : {2 * i + 1, 2 * i + 2}) {
+            if (j < a.size() && a[j] >= 0) level.push(j);
+        }
+    }
+}
+return best;
+
+@@ bst
+function<bool(int, int, int)> valid = [&](int i, int lo, int hi) {
+    if (i >= a.size() || a[i] == -1) return true;
+    return lo < a[i] && a[i] < hi &&
+           valid(2 * i + 1, lo, a[i]) && valid(2 * i + 2, a[i], hi);
+};
+return valid(0, -1, numeric_limits<int>::max());
+
+@@ diameter
+int longest = 0;
+function<int(int)> depth = [&](int i) {
+    if (i >= a.size() || a[i] == -1) return 0;
+    int l = depth(2 * i + 1), r = depth(2 * i + 2);
+    longest = max(longest, l + r);
+    return 1 + max(l, r);
+};
+depth(0);
+return longest;
+
+@@ kth
+priority_queue<int, vector<int>, greater<int>> top;
+for (int i = 1; i < a.size(); ++i) {
+    top.push(a[i]);
+    if (top.size() > a[0]) top.pop();
+}
+return top.top();
+
+@@ heap-check
+for (int i = 1; i < a.size(); ++i) {
+    if (a[(i - 1) / 2] > a[i]) return 0;
+}
+return 1;
+
+@@ stones
+priority_queue<int> stones(a.begin(), a.end());
+while (stones.size() > 1) {
+    int x = stones.top();
+    stones.pop();
+    int y = stones.top();
+    stones.pop();
+    if (x != y) stones.push(x - y);
+}
+return stones.empty() ? 0 : stones.top();
+
+@@ servers
+priority_queue<int, vector<int>, greater<int>> free;
+for (int i = 0; i < a[0]; ++i) free.push(0);
+int last = 0;
+for (int i = 1; i < a.size(); ++i) {
+    int end = free.top() + a[i];
+    free.pop();
+    free.push(end);
+    last = max(last, end);
+}
+return last;
+
+@@ ropes
+priority_queue<int, vector<int>, greater<int>> ropes(a.begin(), a.end());
+int total = 0;
+while (ropes.size() > 1) {
+    int length = ropes.top();
+    ropes.pop();
+    length += ropes.top();
+    ropes.pop();
+    total += length;
+    ropes.push(length);
+}
+return total;
+
+@@ power
+function<int(int)> power = [&](int n) {
+    if (!n) return 1;
+    int half = power(n / 2);
+    int square = half * half % 10007;
+    return n % 2 ? square * a[0] % 10007 : square;
+};
+return power(a[1]);
+
+@@ subset
+function<int(int, int)> count = [&](int i, int rest) {
+    if (rest == 0) return 1;
+    if (i == a.size() || rest < 0) return 0;
+    return count(i + 1, rest) + count(i + 1, rest - a[i]);
+};
+return count(1, a[0]);
+
+@@ balanced
+function<int(int, int)> count = [&](int open, int closed) {
+    if (closed == a[0]) return 1;
+    int ways = 0;
+    if (open < a[0]) ways += count(open + 1, closed);
+    if (closed < open) ways += count(open, closed + 1);
+    return ways;
+};
+return count(0, 0);
+
+@@ arrange
+vector<bool> used(a[0] + 1);
+function<int(int)> place = [&](int i) {
+    if (i > a[0]) return 1;
+    int ways = 0;
+    for (int x = 1; x <= a[0]; ++x) {
+        if (x == i || used[x]) continue;
+        used[x] = true;
+        ways += place(i + 1);
+        used[x] = false;
+    }
+    return ways;
+};
+return place(1);
+
+@@ queens
+int n = a[0];
+vector<bool> column(n), down(2 * n), up(2 * n);
+function<int(int)> place = [&](int r) {
+    if (r == n) return 1;
+    int ways = 0;
+    for (int c = 0; c < n; ++c) {
+        if (column[c] || down[r - c + n] || up[r + c]) continue;
+        column[c] = down[r - c + n] = up[r + c] = true;
+        ways += place(r + 1);
+        column[c] = down[r - c + n] = up[r + c] = false;
+    }
+    return ways;
+};
+return place(0);
+
+@@ meetings
+vector<pair<int, int>> events;
+for (int i = 0; i < a.size(); i += 2) events.emplace_back(a[i + 1], a[i]);
+sort(events.begin(), events.end());
+int count = 0, free = 0;
+for (auto [end, start] : events) {
+    if (start < free) continue;
+    ++count;
+    free = end;
+}
+return count;
+
+@@ change-greedy
+int rest = a[0], count = 0;
+for (int coin : {20, 10, 5, 1}) {
+    count += rest / coin;
+    rest %= coin;
+}
+return count;
+
+@@ boats
+sort(a.begin() + 1, a.end());
+int l = 1, r = a.size() - 1, count = 0;
+while (l <= r) {
+    if (l < r && a[l] + a[r] <= a[0]) ++l;
+    --r;
+    ++count;
+}
+return count;
+
+@@ jump
+int reach = 0;
+for (int i = 0; i <= reach && i < a.size(); ++i) {
+    reach = max(reach, i + a[i]);
+}
+return reach >= a.size() - 1;
+
+@@ gas
+int start = 0, total = 0, tank = 0;
+for (int i = 0; i < a.size(); ++i) {
+    total += a[i];
+    tank += a[i];
+    if (tank < 0) {
+        start = i + 1;
+        tank = 0;
+    }
+}
+return total >= 0 ? start : -1;
+
+@@ stairs
+int previous = 0, current = 1;
+for (int i = 0; i < a[0]; ++i) {
+    int next = previous + current;
+    previous = current;
+    current = next;
+}
+return current;
+
+@@ coins
+int target = a[0];
+vector<int> dp(target + 1, target + 1);
+dp[0] = 0;
+for (int i = 1; i < a.size(); ++i) {
+    for (int t = a[i]; t <= target; ++t) {
+        dp[t] = min(dp[t], 1 + dp[t - a[i]]);
+    }
+}
+return dp[target] > target ? -1 : dp[target];
+
+@@ spaced
+auto best = [&](int l, int r) {
+    int twoBack = 0, oneBack = 0;
+    for (int i = l; i < r; ++i) {
+        int value = max(oneBack, twoBack + a[i]);
+        twoBack = oneBack;
+        oneBack = value;
+    }
+    return oneBack;
+};
+if (a.size() == 1) return max(0, a[0]);
+return max(best(0, a.size() - 1), best(1, a.size()));
+
+@@ lis
+vector<int> tails;
+for (int x : a) {
+    auto it = lower_bound(tails.begin(), tails.end(), x);
+    if (it == tails.end()) tails.push_back(x);
+    else *it = x;
+}
+return tails.size();
+
+@@ decode
+int twoBack = 1, oneBack = a[0] > 0;
+for (int i = 1; i < a.size(); ++i) {
+    int pair = 10 * a[i - 1] + a[i];
+    int ways = a[i] ? oneBack : 0;
+    if (10 <= pair && pair <= 26) ways += twoBack;
+    twoBack = oneBack;
+    oneBack = ways;
+}
+return oneBack;
+
+@@ grid-cost
+int rows = a[0], cols = a[1];
+vector<int> dp(cols + 1, 1000000000);
+dp[1] = 0;
+for (int i = 0; i < rows; ++i) {
+    for (int j = 1; j <= cols; ++j) {
+        dp[j] = min(dp[j - 1], dp[j]) + a[1 + i * cols + j];
+    }
+}
+return dp[cols];
+
+@@ knapsack
+int capacity = a[0];
+vector<int> dp(capacity + 1);
+for (int i = 1; i < a.size(); i += 2) {
+    int w = a[i], value = a[i + 1];
+    for (int c = capacity; c >= w; --c) {
+        dp[c] = max(dp[c], dp[c - w] + value);
+    }
+}
+return dp[capacity];
+
+@@ coin-combos
+int target = a[0];
+vector<int> ways(target + 1);
+ways[0] = 1;
+for (int i = 1; i < a.size(); ++i) {
+    for (int t = a[i]; t <= target; ++t) ways[t] += ways[t - a[i]];
+}
+return ways[target];
+
+@@ lcs
+int n = a[0], m = a.size() - n - 1;
+vector<int> dp(m + 1);
+for (int i = 1; i <= n; ++i) {
+    int diagonal = 0;
+    for (int j = 1; j <= m; ++j) {
+        int above = dp[j];
+        dp[j] = a[i] == a[n + j] ? diagonal + 1 : max(above, dp[j - 1]);
+        diagonal = above;
+    }
+}
+return dp[m];
+
+@@ edit
+int n = a[0], m = a.size() - n - 1;
+vector<int> dp(m + 1);
+iota(dp.begin(), dp.end(), 0);
+for (int i = 1; i <= n; ++i) {
+    int diagonal = dp[0];
+    dp[0] = i;
+    for (int j = 1; j <= m; ++j) {
+        int above = dp[j];
+        dp[j] = a[i] == a[n + j] ? diagonal : 1 + min({above, dp[j - 1], diagonal});
+        diagonal = above;
+    }
+}
+return dp[m];
+
+@@ reachable
+vector<vector<int>> graph(a[0]);
+for (int i = 1; i < a.size(); i += 2) graph[a[i]].push_back(a[i + 1]);
+vector<bool> seen(a[0]);
+vector<int> stack{0};
+seen[0] = true;
+int count = 0;
+while (!stack.empty()) {
+    int u = stack.back();
+    stack.pop_back();
+    ++count;
+    for (int v : graph[u]) {
+        if (seen[v]) continue;
+        seen[v] = true;
+        stack.push_back(v);
+    }
+}
+return count;
+
+@@ hops
+[[undirected.cpp]]
+vector<int> dist(n, -1);
+queue<int> q;
+dist[0] = 0;
+q.push(0);
+while (!q.empty()) {
+    int u = q.front();
+    q.pop();
+    for (int v : graph[u]) {
+        if (dist[v] >= 0) continue;
+        dist[v] = dist[u] + 1;
+        q.push(v);
+    }
+}
+return dist[n - 1];
+
+@@ islands
+int rows = a[0], cols = a[1], count = 0;
+for (int i = 2; i < a.size(); ++i) {
+    if (!a[i]) continue;
+    ++count;
+    vector<int> stack{i};
+    a[i] = 0;
+    while (!stack.empty()) {
+        int pos = stack.back();
+        stack.pop_back();
+        int r = (pos - 2) / cols, c = (pos - 2) % cols;
+        auto visit = [&](int y, int x) {
+            if (y < 0 || y >= rows || x < 0 || x >= cols) return;
+            int next = 2 + y * cols + x;
+            if (!a[next]) return;
+            a[next] = 0;
+            stack.push_back(next);
+        };
+        visit(r - 1, c);
+        visit(r + 1, c);
+        visit(r, c - 1);
+        visit(r, c + 1);
+    }
+}
+return count;
+
+@@ two-colors
+[[undirected.cpp]]
+vector<int> color(n);
+for (int s = 0; s < n; ++s) {
+    if (color[s]) continue;
+    color[s] = 1;
+    queue<int> q;
+    q.push(s);
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int v : graph[u]) {
+            if (color[v] == color[u]) return 0;
+            if (color[v]) continue;
+            color[v] = -color[u];
+            q.push(v);
+        }
+    }
+}
+return 1;
+
+@@ prerequisites
+int n = a[0];
+vector<vector<int>> graph(n);
+vector<int> degree(n);
+for (int i = 1; i < a.size(); i += 2) {
+    graph[a[i]].push_back(a[i + 1]);
+    ++degree[a[i + 1]];
+}
+queue<int> q;
+for (int u = 0; u < n; ++u) if (!degree[u]) q.push(u);
+int count = 0;
+while (!q.empty()) {
+    int u = q.front();
+    q.pop();
+    ++count;
+    for (int v : graph[u]) if (--degree[v] == 0) q.push(v);
+}
+return count == n;
+
+@@ dag-cost
+[[weighted.cpp]]
+for (int u = 0; u < n; ++u) {
+    if (dist[u] == inf) continue;
+    for (auto [v, w] : graph[u]) dist[v] = min(dist[v], dist[u] + w);
+}
+return dist[n - 1];
+
+@@ dijkstra
+[[weighted.cpp]]
+using State = pair<int, int>;
+priority_queue<State, vector<State>, greater<State>> q;
+q.emplace(0, 0);
+while (!q.empty()) {
+    auto [cost, u] = q.top();
+    q.pop();
+    if (cost != dist[u]) continue;
+    if (u == n - 1) return cost;
+    for (auto [v, w] : graph[u]) {
+        if (cost + w >= dist[v]) continue;
+        dist[v] = cost + w;
+        q.emplace(dist[v], v);
+    }
+}
+return -1;
+
+@@ zero-one
+[[weighted.cpp]]
+vector<bool> settled(n);
+deque<int> q{0};
+while (!q.empty()) {
+    int u = q.front();
+    q.pop_front();
+    if (settled[u]) continue;
+    settled[u] = true;
+    for (auto [v, w] : graph[u]) {
+        if (dist[u] + w >= dist[v]) continue;
+        dist[v] = dist[u] + w;
+        if (w == 0) q.push_front(v);
+        else q.push_back(v);
+    }
+}
+return dist[n - 1] == inf ? -1 : dist[n - 1];
+
+@@ edge-budget
+int n = a[0], k = a[1], inf = 1000000000;
+vector<int> dist(n, inf);
+dist[0] = 0;
+for (int step = 0; step < k; ++step) {
+    auto next = dist;
+    for (int i = 2; i < a.size(); i += 3) {
+        int u = a[i], v = a[i + 1], w = a[i + 2];
+        if (dist[u] != inf) next[v] = min(next[v], dist[u] + w);
+    }
+    dist.swap(next);
+}
+return dist[n - 1];
+
+@@ network-diameter
+int n = a[0], inf = 1000000000;
+vector<vector<int>> dist(n, vector<int>(n, inf));
+for (int i = 0; i < n; ++i) dist[i][i] = 0;
+for (int i = 1; i < a.size(); i += 3) {
+    int u = a[i], v = a[i + 1];
+    dist[u][v] = dist[v][u] = min(dist[u][v], a[i + 2]);
+}
+for (int k = 0; k < n; ++k) {
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]);
+        }
+    }
+}
+int best = 0;
+for (const auto& row : dist) best = max(best, *max_element(row.begin(), row.end()));
+return best == inf ? -1 : best;
+
+@@ components
+[[union.cpp]]
+int groups = a[0];
+for (int i = 1; i < a.size(); i += 2) {
+    if (unite(a[i], a[i + 1])) --groups;
+}
+return groups;
+
+@@ cycle-edge
+[[union.cpp]]
+for (int i = 1; i < a.size(); i += 2) {
+    if (!unite(a[i], a[i + 1])) return (i + 1) / 2;
+}
+return 0;
+
+@@ largest-group
+[[union.cpp]]
+for (int i = 1; i < a.size(); i += 2) unite(a[i], a[i + 1]);
+return *max_element(size.begin(), size.end());
+
+@@ mst
+[[union.cpp]]
+[[edges.cpp]]
+int total = 0, groups = a[0];
+for (auto [w, u, v] : edges) {
+    if (unite(u, v)) {
+        total += w;
+        --groups;
+    }
+}
+return groups == 1 ? total : -1;
+
+@@ threshold
+if (a[0] == 1) return 0;
+[[union.cpp]]
+[[edges.cpp]]
+for (auto [w, u, v] : edges) {
+    unite(u, v);
+    if (root(0) == root(a[0] - 1)) return w;
+}
+return -1;
+
+@@ popcount
+int n = a[0], count = 0;
+while (n) {
+    n &= n - 1;
+    ++count;
+}
+return count;
+
+@@ lonely
+int value = 0;
+for (int x : a) value ^= x;
+return value;
+
+@@ gcd-all
+int result = 0;
+for (int x : a) {
+    while (x) {
+        int r = result % x;
+        result = x;
+        x = r;
+    }
+}
+return result;
+
+@@ mod-power
+int b = a[0], e = a[1], m = a[2], value = 1 % m;
+while (e) {
+    if (e & 1) value = value * b % m;
+    b = b * b % m;
+    e >>= 1;
+}
+return value;
+
+@@ sieve
+int n = a[0], count = 0;
+vector<bool> composite(n + 1);
+for (int p = 2; p <= n; ++p) {
+    if (composite[p]) continue;
+    ++count;
+    for (int j = p * p; j <= n; j += p) composite[j] = true;
+}
+return count;
+
+@@ lowbit
+return a[0] & -a[0];
+
+@@ prefix-blocks
+int count = 0;
+for (int i = a[0]; i > 0; i -= i & -i) ++count;
+return count;
+
+@@ fenwick
+vector<int> tree(a[0] + 1);
+auto prefix = [&](int i) {
+    int sum = 0;
+    for (; i > 0; i -= i & -i) sum += tree[i];
+    return sum;
+};
+int result = 0;
+for (int i = 1; i < a.size(); i += 3) {
+    int x = a[i + 1], y = a[i + 2];
+    if (a[i] == 1) {
+        for (int j = x; j <= a[0]; j += j & -j) tree[j] += y;
+    } else result += prefix(y) - prefix(x - 1);
+}
+return result;
+
+@@ rank-pairs
+auto values = a;
+sort(values.begin(), values.end());
+values.erase(unique(values.begin(), values.end()), values.end());
+vector<int> tree(values.size() + 1);
+auto upper = [&](int x) {
+    return upper_bound(values.begin(), values.end(), x) - values.begin();
+};
+int pairs = 0;
+for (int i = 0; i < a.size(); ++i) {
+    int smaller = 0;
+    for (int j = upper(2 * a[i]); j > 0; j -= j & -j) smaller += tree[j];
+    pairs += i - smaller;
+    for (int j = upper(a[i]); j < tree.size(); j += j & -j) ++tree[j];
+}
+return pairs;
+
+@@ segment
+int base = 1;
+while (base < a[0]) base *= 2;
+vector<int> tree(2 * base);
+int total = 0;
+for (int i = 1; i < a.size(); i += 3) {
+    int l = base + a[i + 1] - 1;
+    if (a[i] == 1) {
+        tree[l] = a[i + 2];
+        for (l >>= 1; l > 0; l >>= 1) {
+            tree[l] = max(tree[2 * l], tree[2 * l + 1]);
+        }
+    } else {
+        int r = base + a[i + 2], best = numeric_limits<int>::min();
+        while (l < r) {
+            if (l & 1) best = max(best, tree[l++]);
+            if (r & 1) best = max(best, tree[--r]);
+            l >>= 1;
+            r >>= 1;
+        }
+        total += best;
+    }
+}
+return total;

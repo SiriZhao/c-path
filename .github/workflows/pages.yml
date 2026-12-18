@@ -1,4 +1,4 @@
-name: C·Path validation and Pages
+name: CodeTrail 码途 · 验证与发布
 on:
   push:
     branches: [main]
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: c-path-${{ github.workflow }}-${{ github.ref }}
+  group: code-trail-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -29,11 +29,23 @@ jobs:
       - run: npm ci
       - run: npm run audit:bank
       - run: npm run audit:formal
-      - run: node tools/public-guide.mjs --check
-      - run: node tools/licenses.mjs --check
+      - run: npm run audit:guides
+      - run: npm run audit:links
+      - run: npm run audit:locales
+      - run: npm run audit:licenses
       - run: npm run typecheck
       - run: npm test
+      - run: npm run test:typescript
       - run: npm run build
+      - run: python tools/package_site.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: code-trail-pages
+          path: .qa-artifact/code-trail-v*-pages.*
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
       - uses: actions/upload-artifact@v4
         with:
           name: production
@@ -55,6 +67,47 @@ jobs:
         with:
           python-version: "3.12"
       - run: python tools/validate_originals.py --compiler ${{ matrix.compiler }}
+
+  runtimes:
+    name: 课程验证 · ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [browser-engines, algorithm-editions, java-go-rust]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: matrix.suite == 'java-go-rust'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - if: matrix.suite == 'java-go-rust'
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.5"
+          cache: false
+      - run: npm ci
+      - if: matrix.suite == 'browser-engines'
+        run: |
+          npm run test:traces
+          node tools/check-engines.mjs cpp javascript typescript python ruby php sql dsa
+      - if: matrix.suite == 'algorithm-editions'
+        run: npm run test:cross
+      - if: matrix.suite == 'java-go-rust'
+        run: |
+          rustc --version
+          npm run test:native
 
   browsers:
     runs-on: ubuntu-latest
@@ -84,7 +137,8 @@ jobs:
         with:
           name: production
           path: dist
-      - run: npm run test:e2e -- ${{ matrix.projects }} --workers=2
+      - run: npm run catalog
+      - run: npx playwright test ${{ matrix.projects }} --workers=2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -93,7 +147,7 @@ jobs:
           retention-days: 7
 
   deploy:
-    needs: [build, native, browsers]
+    needs: [build, native, runtimes, browsers]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

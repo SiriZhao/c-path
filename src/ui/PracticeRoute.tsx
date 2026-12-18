@@ -1,23 +1,25 @@
+import { reloadPage } from '../lib/reload'
 import { useEffect, useState, type ReactElement } from 'react'
-import { loadQuestion, type Entry } from '../data'
+import { loadItem, type Item } from '../data/library'
+import { t } from '../i18n'
 
 // Start both independent downloads at navigation time. The route is keyed
 // by question ID, so pending imports cannot replace a newer workspace.
-export default function Practice({ entry }: { entry: Entry }) {
+export default function Practice({ entry }: { entry: Item }) {
   const [content, setContent] = useState<ReactElement>()
   useEffect(() => {
     let active = true
-    Promise.all([import('./Practice'), loadQuestion(entry)]).then(
+    Promise.all([import('./Practice'), loadItem(entry)]).then(
       ([{ default: Workspace }, question]) => {
-        if (active) setContent(<Workspace q={question} />)
+        if (active) setContent(<Workspace q={question} item={entry} />)
       },
       () => {
         if (active)
           setContent(
             <section role="alert" className="page">
-              <h1>练习暂时无法打开</h1>
-              <p>请检查网络连接，再重新加载本题。</p>
-              <button onClick={() => location.reload()}>重新加载</button>
+              <h1>{t('练习暂时无法打开', 'Could not open this exercise')}</h1>
+              <p>{t('请检查网络连接，再重新加载本题。', 'Check your connection and reload the exercise.')}</p>
+              <button onClick={reloadPage}>{t('重新加载', 'Reload')}</button>
             </section>,
           )
       },
@@ -29,7 +31,7 @@ export default function Practice({ entry }: { entry: Entry }) {
   return (
     content ?? (
       <div className="page" role="status">
-        正在打开练习…
+        {t('正在打开练习…', 'Opening exercise…')}
       </div>
     )
   )

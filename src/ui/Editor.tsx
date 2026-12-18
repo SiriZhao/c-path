@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { EditorState } from '@codemirror/state'
+import { Compartment, EditorState } from '@codemirror/state'
 import {
   EditorView,
   keymap,
@@ -25,9 +25,12 @@ import {
   indentOnInput,
 } from '@codemirror/language'
 import { closeBrackets, closeBracketsKeymap } from '@codemirror/autocomplete'
-import { cpp } from '@codemirror/lang-cpp'
+import { languageMode } from './languageMode'
+import { nameOf, trackById, type Item } from '../data/library'
+import { practiceLink } from '../data'
+import { t } from '../i18n'
 import { tags } from '@lezer/highlight'
-import { Undo2, Redo2, RotateCcw, Copy, FileCode2 } from 'lucide-react'
+import { Undo2, Redo2, RotateCcw, Copy, FileCode2, Download } from 'lucide-react'
 
 const colors = HighlightStyle.define([
   { tag: [tags.keyword, tags.typeName, tags.modifier], color: 'var(--keyword)' },
@@ -39,7 +42,8 @@ const colors = HighlightStyle.define([
   },
   { tag: tags.comment, color: 'var(--muted)', fontStyle: 'italic' },
 ])
-const extensions = [
+const syntax = new Compartment()
+const extensions = (language: string) => [
   lineNumbers(),
   highlightActiveLineGutter(),
   highlightActiveLine(),
@@ -50,11 +54,11 @@ const extensions = [
   indentOnInput(),
   EditorState.tabSize.of(4),
   indentUnit.of('    '),
-  cpp(),
+  syntax.of([]),
   syntaxHighlighting(colors),
   EditorView.lineWrapping,
   EditorView.contentAttributes.of({
-    'aria-label': 'C 代码编辑器',
+    'aria-label': nameOf(language) + t(' 代码编辑器', ' code editor'),
     autocorrect: 'off',
     autocapitalize: 'off',
     spellcheck: 'false',
@@ -72,6 +76,9 @@ const extensions = [
   }),
 ]
 type Props = {
+  language: string
+  variants: Item[]
+  download?: (source: string) => Promise<void>
   initial: string
   starter: string
   onChange: (code: string) => void
@@ -79,12 +86,22 @@ type Props = {
   go?: { line: number }
   save: string
 }
-export default function Editor({ initial, starter, onChange, run, go, save }: Props) {
+export default function Editor({
+  initial,
+  starter,
+  onChange,
+  run,
+  go,
+  save,
+  language,
+  variants,
+  download,
+}: Props) {
   const node = useRef<HTMLDivElement>(null)
   const editor = useRef<EditorView | null>(null)
   const first = useRef(initial)
   const callbacks = useRef({ onChange, run })
-  const [pos, setPos] = useState('行 1，列 1')
+  const [pos, setPos] = useState(t('行 1，列 1', 'Ln 1, Col 1'))
   const [copied, setCopied] = useState('')
   useLayoutEffect(() => {
     callbacks.current = { onChange, run }
@@ -94,7 +111,7 @@ export default function Editor({ initial, starter, onChange, run, go, save }: Pr
       parent: node.current!,
       doc: first.current,
       extensions: [
-        ...extensions,
+        ...extensions(language),
         keymap.of([
           ...['Ctrl-Enter', 'Meta-Enter'].map((key) => ({
             key,
@@ -113,12 +130,19 @@ export default function Editor({ initial, starter, onChange, run, go, save }: Pr
           if (e.selectionSet || e.docChanged) {
             const head = e.state.selection.main.head,
               line = e.state.doc.lineAt(head)
-            setPos('行 ' + line.number + '，列 ' + (head - line.from + 1))
+            setPos(t('行 ', 'Ln ') + line.number + t('，列 ', ', Col ') + (head - line.from + 1))
           }
         }),
       ],
     })
     editor.current = view
+    void languageMode(language)
+      .then((mode) => {
+        if (editor.current === view) view.dispatch({ effects: syntax.reconfigure(mode) })
+      })
+      .catch(() => {
+        /* Keep plain text editing available if a grammar fails to load. */
+      })
     return () => {
       view.destroy()
       editor.current = null
@@ -139,12 +163,23 @@ export default function Editor({ initial, starter, onChange, run, go, save }: Pr
       v.focus()
     }
   }
+  async function savePack() {
+    if (!download || !editor.current) return
+    const source = editor.current.state.doc.toString()
+    try {
+      await download(source)
+      setCopied(t('已生成练习包', 'Pack ready'))
+    } catch {
+      setCopied(t('下载失败，请重试', 'Download failed. Try again.'))
+    }
+    setTimeout(() => setCopied(''), 2400)
+  }
   async function copy() {
     try {
       await navigator.clipboard.writeText(editor.current!.state.doc.toString())
-      setCopied('已复制')
+      setCopied(t('已复制', 'Copied'))
     } catch {
-      setCopied('请手动选择复制')
+      setCopied(t('请手动选择复制', 'Select the code to copy it'))
     }
     setTimeout(() => setCopied(''), 2200)
   }
@@ -153,23 +188,52 @@ export default function Editor({ initial, starter, onChange, run, go, save }: Pr
       <div className="toolbar">
         <strong>
           <FileCode2 />
-          main.c
+          {variants.length > 1 ? (
+            <select
+              aria-label={t('解题语言', 'Solution language')}
+              value={language}
+              onChange={(e) =>
+                (location.hash = practiceLink(variants.find((item) => item.language === e.target.value)!.id))
+              }
+            >
+              {variants.map((v) => (
+                <option key={v.language} value={v.language}>
+                  {nameOf(v.language)}
+                </option>
+              ))}
+            </select>
+          ) : (
+            'main.' + trackById.get(language)!.ext
+          )}
         </strong>
         <small aria-live="polite">{copied || save}</small>
-        <button title="撤销" aria-label="撤销" onClick={() => act(undo)}>
+        <button title={t('撤销', 'Undo')} aria-label={t('撤销', 'Undo')} onClick={() => act(undo)}>
           <Undo2 />
         </button>
-        <button title="重做" aria-label="重做" onClick={() => act(redo)}>
+        <button title={t('重做', 'Redo')} aria-label={t('重做', 'Redo')} onClick={() => act(redo)}>
           <Redo2 />
         </button>
-        <button title="复制代码" aria-label="复制代码" onClick={copy}>
+        {download && (
+          <button
+            title={t('下载练习包（代码与测试）', 'Download practice pack (code and tests)')}
+            aria-label={t('下载练习包', 'Download practice pack')}
+            onClick={savePack}
+          >
+            <Download />
+          </button>
+        )}
+        <button title={t('复制代码', 'Copy code')} aria-label={t('复制代码', 'Copy code')} onClick={copy}>
           <Copy />
         </button>
         <button
-          title="恢复初始代码"
-          aria-label="恢复初始代码"
+          title={t('恢复初始代码', 'Reset code')}
+          aria-label={t('恢复初始代码', 'Reset code')}
           onClick={() => {
-            if (confirm('恢复本题初始代码？可用撤销找回。'))
+            if (
+              confirm(
+                t('恢复本题初始代码？可用撤销找回。', 'Restore the starter code? You can undo this change.'),
+              )
+            )
               act((v) => v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: starter } }))
           }}
         >
@@ -177,21 +241,23 @@ export default function Editor({ initial, starter, onChange, run, go, save }: Pr
         </button>
       </div>
       <div className="symbols">
-        <button onClick={() => act(indentMore)}>缩进</button>
-        {['{', '}', '(', ')', '[', ']', ';', '"', '#', '&', '%', '=', '*', '\\'].map((s) => (
-          <button
-            key={s}
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => act((v) => v.dispatch(v.state.replaceSelection(s)))}
-          >
-            {s}
-          </button>
-        ))}
+        <button onClick={() => act(indentMore)}>{t('缩进', 'Indent')}</button>
+        {['{', '}', '(', ')', '[', ']', ';', '"', "'", ':', '$', '_', '/', '#', '&', '%', '=', '*', '\\'].map(
+          (s) => (
+            <button
+              key={s}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => act((v) => v.dispatch(v.state.replaceSelection(s)))}
+            >
+              {s}
+            </button>
+          ),
+        )}
       </div>
       <div className="editor-node" ref={node} />
       <div className="statusline">
         <span>{pos}</span>
-        <span>Ctrl / ⌘ + Enter 运行</span>
+        <span>Ctrl / ⌘ + Enter {t('运行', 'Run')}</span>
       </div>
     </div>
   )

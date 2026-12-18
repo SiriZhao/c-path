@@ -1,0 +1,23 @@
+struct Groups {
+    parent: Vec<usize>,
+    size: Vec<i32>,
+}
+impl Groups {
+    fn find(&mut self, mut x: usize) -> usize {
+        while x != self.parent[x] {
+            self.parent[x] = self.parent[self.parent[x]];
+            x = self.parent[x];
+        }
+        x
+    }
+    fn merge(&mut self, u: usize, v: usize) -> bool {
+        let (mut x, mut y) = (self.find(u), self.find(v));
+        if x == y { return false; }
+        if self.size[x] < self.size[y] { std::mem::swap(&mut x, &mut y); }
+        self.parent[y] = x;
+        self.size[x] += self.size[y];
+        true
+    }
+}
+let n = a[0] as usize;
+let mut groups = Groups { parent: (0..n).collect(), size: vec![1; n] };

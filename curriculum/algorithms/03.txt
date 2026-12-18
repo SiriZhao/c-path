@@ -1,0 +1,24 @@
+二分查找与答案边界¦Binary search and feasible bounds
+寻找第一个不小于 4 的位置。维护半开区间 [lo, hi)，左边已经确定更小，右边已经确定不小于目标。¦Find the first position at least four. Keep a half-open search range [lo, hi). Values before it are smaller and those after it are large enough.
+遇到相等也要收缩右界，重复值中才会选中第一个。区间每次至少缩小近一半，时间 O(log n)，空间 O(1)。把目标换成 11，返回数组长度就是合法的尾后位置。¦Equality moves the upper bound left, finding the first duplicate. Halving costs O(log n) time and O(1) space. Try eleven to see the insertion point past the end.
+1
+a = [1, 4, 4, 6, 9]
+lo, hi = 0, len(a)
+while lo < hi:
+    mid = (lo + hi) // 2
+    if a[mid] < 4:
+        lo = mid + 1
+    else:
+        hi = mid
+print(lo)
+---
+1 4 *4 6 9¦[0,5) 的中点为 2，值 4 符合，继续向左。¦In [0,5), index 2 qualifies. Look left.
+1 *4 · · ·¦[0,2) 的中点为 1，也符合。¦Index 1 in [0,2) also qualifies.
+*1 · · · ·¦下标 0 太小，lo 变为 1。¦Index 0 falls short. Set lo to one.
+· *4 · · ·¦lo 和 hi 重合。下标 1 是第一个可插入的位置。¦The bounds meet. Index one is the earliest insertion point.
+---
+lower¦插队位置¦Insertion point¦求第一个大于或等于 k 的下标。所有值都更小时返回数组长度。¦Find the first zero-based index at least k in value, or the array length when all values are smaller.¦目标 k，随后是非降数组，可为空。¦Target k followed by a possibly empty nondecreasing array.¦允许答案在末尾 / 右界初始化为长度 / 相等时保留左半边¦Allow a past-end answer / Initialize the right bound to the length / Search left on equality¦第一个符合的位置等于严格较小的元素个数。半开区间二分 O(log n) 时间，O(1) 空间。¦The boundary counts strictly smaller elements. Half-open binary search takes O(log n) time and O(1) space.¦4 1 4 4 6 9=1;7 1 2 3=3;0 4 6=0;1=0;3 1 2 4=2;3 3 3=0¦from bisect import bisect_left↵↵return bisect_left(a, a[0], 1) - 1
+copies¦编号出现次数¦Copies in order¦统计给定编号出现次数，要求对数时间查找。¦Count the copies of a target ID in logarithmic search time.¦目标 k，随后是非降数组，可为空。¦Target k and a possibly empty nondecreasing array.¦相同项相邻 / 找第一个不小于 k 的位置 / 再找第一个大于 k 的位置¦Copies are contiguous / Find the first value at least k / Then find the first value above k¦左右插入点之差就是次数。目标缺失时两点相等。O(log n) 时间，O(1) 空间。¦The two insertion points coincide on a miss. Their distance is the count. O(log n) time and O(1) space.¦3 1 3 3 7=2;2 1 3=0;1=0;7 7 7 7=3;-1 -2 -1 0=1;9 2 9=1¦from bisect import bisect_left, bisect_right↵↵return bisect_right(a, a[0], 1) - bisect_left(a, a[0], 1)
+root¦铺出正方形¦Largest tiled square¦给 n 块单位砖，能铺成的最大实心正方形边长是多少？允许剩余。¦Build the largest solid square from n unit tiles, with leftovers allowed. Return its side length.¦非负整数 n。¦One nonnegative integer n.¦边长越大越费砖 / 可行条件是边长平方不超过 n / 维护左可行右不可行¦Larger sides need more tiles / Test whether the square fits / Keep a feasible left bound and an infeasible right bound¦0 一定可行，n+1 一定不行。两端相邻时返回左端。O(log(n+2)) 时间，O(1) 空间。¦Zero always fits and n+1 never does. Stop with adjacent bounds and return the left. O(log(n+2)) time, O(1) space.¦17=4;16=4;0=0;1=1;99=9;10000=100¦n = a[0]↵l, r = 0, n + 1↵while r - l > 1:↵    m = (l + r) // 2↵    if m * m <= n:↵        l = m↵    else:↵        r = m↵return l
+rotation¦旋转后的起点¦Rotated minimum¦一个严格递增数组循环移位若干次，求最小值从 0 开始的下标。¦A strictly increasing array has been rotated. Find the zero-based index of its minimum.¦非空数组，元素互异，也可能未旋转。¦Nonempty array of distinct values. Zero rotation is allowed.¦观察右端点 / 中点更大时断点在右边 / 否则中点也可能是最小值¦Inspect the right endpoint / A larger midpoint puts the break on its right / Otherwise the midpoint can still be the minimum¦比较中点和末项可判断是否跨过断点。保留可能的最小项，O(log n) 时间，O(1) 空间。¦Comparing the middle and right values tells which side crosses the break. Retain the midpoint if it can be minimal. O(log n) time, O(1) space.¦4 6 8 1 3=3;1 2 3=0;8=0;2 1=1;7 -2 0 4=1;2 4 6 1=3¦l, r = 0, len(a) - 1↵while l < r:↵    m = (l + r) // 2↵    if a[m] > a[r]:↵        l = m + 1↵    else:↵        r = m↵return l
+capacity¦最小货舱¦Minimum cargo capacity¦依次装运包裹，每天一次，不能拆分或改变顺序。求在 d 天内运完所需最小日容量。¦Ship packages in order with one load per day. No splitting or reordering. Find the minimum daily capacity to finish within d days.¦天数 d ≥ 1，随后是至少一个正整数重量。¦Day budget d ≥ 1 followed by positive package weights.¦最重一件必须放得下 / 固定容量时每天尽量多装 / 容量越大所需天数不会增加¦Fit the heaviest package / Pack as many as fit each day / Increasing capacity never raises the days needed¦固定容量时贪心装满会使每天结束的位置尽可能靠后。对容量二分寻找首个可行值。总重量 S，O(n log(S+1)) 时间与 O(1) 额外空间。¦With a fixed capacity, packing greedily gets at least as far as any schedule each day. Binary search the first feasible capacity. For total weight S use O(n log(S+1)) time and O(1) extra space.¦3 1 2 3 4 5=6;1 3 4=7;4 5 2 3=5;2 7=7;2 3 2 2 4 1 4=9;2 1 1 1=2¦lo = max(a[i] for i in range(1, len(a)))↵hi = sum(a) - a[0]↵while lo < hi:↵    mid = (lo + hi) // 2↵    days, load = 1, 0↵    for i in range(1, len(a)):↵        if load + a[i] > mid:↵            days, load = days + 1, 0↵        load += a[i]↵    if days <= a[0]:↵        hi = mid↵    else:↵        lo = mid + 1↵return lo

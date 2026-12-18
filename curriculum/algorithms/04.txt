@@ -1,0 +1,24 @@
+排序与逆序对¦Sorting and inversions
+插入排序每轮把一个新元素放进有序前缀。把比它大的数向右挪一格，最后用暂存的值填补空位。¦Insertion sort grows a sorted prefix. Shift larger entries to the right and fill the resulting hole with the saved value.
+比较时只移动严格更大的项，相同键的原顺序就得以保留。移动总次数等于逆序对数。最坏 O(n²) 时间，已排序时 O(n)，额外空间 O(1)。¦Shifting only strictly larger items preserves the order of equal keys. Every shift removes one inversion. Time ranges from O(n) to O(n²), with O(1) extra space.
+[1, 2, 3, 4]
+a = [3, 1, 4, 2]
+for i in range(1, len(a)):
+    key, j = a[i], i
+    while j and a[j-1] > key:
+        a[j] = a[j-1]
+        j -= 1
+    a[j] = key
+print(a)
+---
+3 *1 4 2¦取出 1，向左找插入位置。¦Pick up 1 and search to its left.
+*1 3 4 2¦3 后移一格，填入 1。¦Move 3 right and insert 1.
+1 3 *4 2¦4 已在有序前缀末端。¦4 is already in place.
+1 3 4 *2¦暂存 2，依次移动 4 和 3。¦Save 2 and shift 4 and 3.
+1 *2 3 4¦在 1 之后填入 2，排序完成。¦Insert 2 after 1 to finish.
+---
+swaps¦冒泡第一趟¦One bubble pass¦从左向右逐对比较，若左大右小就交换。只做一趟，返回交换次数。¦Scan adjacent pairs left to right, swapping when the left value is larger. Return the swaps in this one pass.¦一个非空数组。¦A nonempty array.¦交换会影响下一次比较 / 左侧最大值会继续向右冒泡 / 相等无需交换¦Each swap affects the next comparison / The prefix maximum bubbles right / Skip ties¦一趟结束后最大值在末尾。若输入只读，保存当前前缀的最大值即可。下一个数比它小时一定会交换，否则由这个新数继续向右比较。每个相邻位置比较一次，O(n) 时间，O(1) 空间。¦The maximum reaches the end. For a read-only slice, carry the largest value seen so far. A smaller next value triggers a swap, and a larger one becomes the new value to carry. One comparison per adjacent position takes O(n) time and O(1) extra space.¦4 2 3 1=3;1 2 3=0;2 2=0;8=0;2 1 3 0=2;3 1 2=2¦count = 0↵for i in range(1, len(a)):↵    if a[i - 1] > a[i]:↵        a[i - 1], a[i] = a[i], a[i - 1]↵        count += 1↵return count
+stable¦同分保序¦Stable ranking¦按分数降序稳定排序，输出第 k 名在原数组中的下标，从 0 开始。¦Rank by descending score, keeping input order on ties. Return the original zero-based index of place k.¦先给从 1 开始的合法名次 k，再给分数数组。¦A valid one-based rank k followed by the scores.¦保留原下标 / 以负分数作第一关键字 / 同分时下标升序¦Retain original indices / Use negated scores as primary keys / Prefer smaller indices on ties¦对下标排序，比较时查对应分数。稳定排序自然保留同分顺序。O(n log n) 时间，O(n) 空间。¦Sort indices by their associated scores. Stable sorting leaves tied indices in arrival order. O(n log n) time and O(n) space.¦2 8 9 8=0;1 4 4=0;3 4 4 4=2;2 -2 -1=0;1 8=0;3 1 2 3=0¦ids = sorted(range(1, len(a)), key=lambda i: -a[i])↵return ids[a[0] - 1] - 1
+merge-rank¦双路归并¦Merge to a rank¦从两条非降序列合并出的序列中取第 k 小值，重复元素各占一位。¦Find the kth smallest entry across two sorted sequences. Count duplicates separately.¦k、第一列长度 m、第一列、第二列。k 从 1 开始且合法，任一列可为空。¦One-based valid rank k, length m of the first list, then both nondecreasing lists. Either may be empty.¦两个游标 / 每次取较小的首项 / 一列耗尽后只取另一列¦Use two cursors / Consume the smaller head / Respect exhausted lists¦每次选出的元素都是剩余全局最小值，取够 k 次就可以停止。O(k) 时间，O(1) 空间。¦Each selected head is globally minimal among remaining items. Stop after k selections. O(k) time and O(1) extra space.¦3 2 1 5 2 4=4;1 0 9=9;2 2 1 2=2;4 2 2 2 2 2=2;1 1 -5 0=-5;3 1 6 2 3=6¦i, end = 2, 2 + a[1]↵j = end↵for _ in range(a[0]):↵    if i < end and (j == len(a) or a[i] <= a[j]):↵        x = a[i]↵        i += 1↵    else:↵        x = a[j]↵        j += 1↵return x
+intervals¦合并闭区间¦Merge closed intervals¦合并有交集的闭区间，端点相接也合并。求最后的区间数。¦Merge overlapping closed intervals, including pairs sharing an endpoint. Count the resulting intervals.¦一对或多对 l r，l ≤ r。¦One or more pairs l r with l ≤ r.¦按左端点排序 / 保存已覆盖的最远右端 / 新左端严格更大时才另开一段¦Sort by starts / Track the farthest covered endpoint / Open a new interval only beyond it¦排序后若出现空隙，后续区间不可能再填补。嵌套时右端只能增大。O(n log n) 时间，O(n) 空间。¦Once sorted, future starts cannot close an existing gap. Never shorten the right endpoint for a nested interval. O(n log n) time, O(n) space.¦1 3 3 5 8 9=2;0 0=1;1 9 2 3 8 10=1;5 8 1 2=2;1 1 2 2=2;-3 -1 -2 0=1¦end = float("-inf")↵count = 0↵for l, r in sorted(zip(a[::2], a[1::2])):↵    count += l > end↵    end = max(end, r)↵return count
+inversions¦乱序对数¦Count inversions¦求满足 i < j 且 a[i] > a[j] 的下标对数量。¦Count pairs i < j with a[i] > a[j].¦一个非空整数数组。¦A nonempty integer array.¦把逆序对分成左右内部和跨界 / 利用归并时两边已有序 / 右项更小时加上左侧未取数量¦Separate internal and crossing pairs / Merge sorted halves / A smaller right item beats every remaining left item¦归并取出右边的较小项时，一次统计它参与的全部跨界逆序对。相等先取左边。O(n log n) 时间，O(n) 额外空间。¦Taking a smaller right element counts all its cross inversions at once. Take left first on ties. O(n log n) time and O(n) auxiliary space.¦3 1 4 2=3;4 3 2 1=6;2 2 1=2;1=0;1 2 3=0;0 -1 1 -2=4¦def sort(v):↵    if len(v) < 2:↵        return v, 0↵    m = len(v) // 2↵    l, x = sort(v[:m])↵    r, y = sort(v[m:])↵    out = []↵    i = j = 0↵    count = x + y↵    while i < len(l) and j < len(r):↵        if l[i] <= r[j]:↵            out.append(l[i])↵            i += 1↵        else:↵            count += len(l) - i↵            out.append(r[j])↵            j += 1↵    return out + l[i:] + r[j:], count↵↵return sort(a)[1]

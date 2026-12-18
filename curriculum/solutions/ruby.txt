@@ -1,0 +1,1067 @@
+@@ slice
+l, r = a
+prefix = [0]
+a.drop(2).each { |x| prefix << prefix.last + x }
+prefix[r + 1] - prefix[l]
+
+@@ pivot
+left, right = 0, a.sum
+a.each_with_index do |x, i|
+  right -= x
+  return i if left == right
+  left += x
+end
+-1
+
+@@ equal-bits
+first = { 0 => -1 }
+balance = longest = 0
+a.each_with_index do |bit, i|
+  balance += 2 * bit - 1
+  first[balance] ||= i
+  longest = [longest, i - first[balance]].max
+end
+longest
+
+@@ overlap
+changes = Array.new(a[0] + 1, 0)
+a.drop(1).each_slice(3) do |l, r, size|
+  changes[l] += size
+  changes[r + 1] -= size
+end
+current = peak = 0
+changes.each do |delta|
+  current += delta
+  peak = [peak, current].max
+end
+peak
+
+@@ target-sum
+counts = Hash.new(0)
+counts[0] = 1
+sum = total = 0
+a.drop(1).each do |x|
+  sum += x
+  total += counts[sum - a[0]]
+  counts[sum] += 1
+end
+total
+
+@@ mirror
+(a.length / 2).times do |i|
+  return 0 if a[i] != a[-i - 1]
+end
+1
+
+@@ two-sum
+l, r = 1, a.length - 1
+while l < r
+  sum = a[l] + a[r]
+  return 1 if sum == a[0]
+  sum < a[0] ? l += 1 : r -= 1
+end
+0
+
+@@ fixed
+k = a[0]
+sum = 0
+1.upto(k) { |i| sum += a[i] }
+best = sum
+(k + 1...a.length).each do |i|
+  sum += a[i] - a[i - k]
+  best = [sum, best].max
+end
+best
+
+@@ minimum-span
+l, sum, best = 1, 0, a.length
+(1...a.length).each do |r|
+  sum += a[r]
+  while sum >= a[0]
+    best = [best, r - l + 1].min
+    sum -= a[l]
+    l += 1
+  end
+end
+best == a.length ? 0 : best
+
+@@ at-most
+counts = Hash.new(0)
+l, best = 1, 0
+(1...a.length).each do |r|
+  counts[a[r]] += 1
+  while counts.size > a[0]
+    counts[a[l]] -= 1
+    counts.delete(a[l]) if counts[a[l]].zero?
+    l += 1
+  end
+  best = [best, r - l + 1].max
+end
+best
+
+@@ lower
+index = (1...a.length).bsearch { |i| a[i] >= a[0] }
+(index || a.length) - 1
+
+@@ copies
+range = 1...a.length
+left = range.bsearch { |i| a[i] >= a[0] } || a.length
+right = range.bsearch { |i| a[i] > a[0] } || a.length
+right - left
+
+@@ root
+l, r = 0, a[0] + 1
+while l + 1 < r
+  mid = (l + r) / 2
+  if mid * mid <= a[0]
+    l = mid
+  else
+    r = mid
+  end
+end
+l
+
+@@ rotation
+l, r = 0, a.length - 1
+while l < r
+  mid = (l + r) / 2
+  if a[mid] > a[r]
+    l = mid + 1
+  else
+    r = mid
+  end
+end
+l
+
+@@ capacity
+days = a[0]
+low = high = 0
+(1...a.length).each do |i|
+  low = [low, a[i]].max
+  high += a[i]
+end
+(low..high).bsearch do |cap|
+  used, load = 1, 0
+  (1...a.length).each do |i|
+    if load + a[i] > cap
+      load = 0
+      used += 1
+    end
+    load += a[i]
+  end
+  used <= days
+end
+
+@@ swaps
+count = 0
+(1...a.length).each do |i|
+  next if a[i - 1] <= a[i]
+  a[i - 1], a[i] = a[i], a[i - 1]
+  count += 1
+end
+count
+
+@@ stable
+indices = (0...a.length - 1).sort_by { |i| [-a[i + 1], i] }
+indices[a[0] - 1]
+
+@@ merge-rank
+middle = a[1] + 2
+i, j, value = 2, middle, 0
+a[0].times do
+  if j == a.length || (i < middle && a[i] <= a[j])
+    value = a[i]
+    i += 1
+  else
+    value = a[j]
+    j += 1
+  end
+end
+value
+
+@@ intervals
+ranges = a.each_slice(2).sort
+count, finish = 0, -Float::INFINITY
+ranges.each do |l, r|
+  count += 1 if l > finish
+  finish = [finish, r].max
+end
+count
+
+@@ inversions
+buffer = Array.new(a.length)
+count = lambda do |l, r|
+  next 0 if r - l < 2
+  mid = (l + r) / 2
+  total = count.call(l, mid) + count.call(mid, r)
+  i, j = l, mid
+  (l...r).each do |k|
+    if j == r || (i < mid && a[i] <= a[j])
+      buffer[k] = a[i]
+      i += 1
+    else
+      buffer[k] = a[j]
+      j += 1
+      total += mid - i
+    end
+  end
+  (l...r).each { |k| a[k] = buffer[k] }
+  total
+end
+count.call(0, a.length)
+
+@@ repeat
+seen = {}
+a.each_with_index do |x, i|
+  return i if seen[x]
+  seen[x] = true
+end
+-1
+
+@@ intersection
+left = a[1, a[0]].tally
+a.drop(a[0] + 1).count { |x| left.delete(x) }
+
+@@ bags
+left = a[1, a[0]].tally
+right = a.drop(a[0] + 1).tally
+left == right ? 1 : 0
+
+@@ nearby
+last = {}
+(1...a.length).each do |i|
+  j = last[a[i]]
+  return 1 if j && i - j <= a[0]
+  last[a[i]] = i
+end
+0
+
+@@ consecutive
+values = a.tally
+longest = 0
+values.each_key do |x|
+  next if values.key?(x - 1)
+  stop = x
+  stop += 1 while values.key?(stop + 1)
+  longest = [longest, stop - x + 1].max
+end
+longest
+
+@@ undo
+stack = []
+a.each do |x|
+  x.zero? ? stack.pop : stack.push(x)
+end
+stack.last || -1
+
+@@ brackets
+stack = []
+a.each do |x|
+  if x > 0
+    stack << x
+  elsif stack.pop != -x
+    return 0
+  end
+end
+stack.empty? ? 1 : 0
+
+@@ postfix
+stack = []
+a.each do |x|
+  if x >= 0
+    stack << x
+  else
+    left, right = stack.pop(2)
+    stack << case x
+             when -1 then left + right
+             when -2 then left - right
+             else left * right
+             end
+  end
+end
+stack.last
+
+@@ warm
+days = []
+best = 0
+a.each_with_index do |t, i|
+  while !days.empty? && a[days.last] < t
+    best = [best, i - days.pop].max
+  end
+  days << i
+end
+best
+
+@@ histogram
+stack = []
+best = 0
+(a + [0]).each_with_index do |h, i|
+  start = i
+  while !stack.empty? && stack.last[1] > h
+    start, height = stack.pop
+    best = [best, (i - start) * height].max
+  end
+  stack << [start, h]
+end
+best
+
+@@ tickets
+queue = []
+a.each { |x| x.zero? ? queue.shift : queue.push(x) }
+queue.first || -1
+
+@@ capacity-queue
+waiting = rejected = 0
+(1...a.length).each do |i|
+  if a[i].zero?
+    waiting = [0, waiting - 1].max
+  elsif waiting == a[0]
+    rejected += 1
+  else
+    waiting += 1
+  end
+end
+rejected
+
+@@ circle
+survivor = 0
+2.upto(a[0]) { |size| survivor = (survivor + a[1]) % size }
+survivor + 1
+
+@@ maxima
+k, queue, total = a[0], [], 0
+(1...a.length).each do |i|
+  queue.shift if !queue.empty? && queue.first <= i - k
+  queue.pop while !queue.empty? && a[queue.last] <= a[i]
+  queue << i
+  total += a[queue.first] if i >= k
+end
+total
+
+@@ shortest-signed
+sums, queue, best = [0], [0], a.length
+(1...a.length).each do |i|
+  sums << sums.last + a[i]
+  while !queue.empty? && sums[i] - sums[queue.first] >= a[0]
+    best = [best, i - queue.shift].min
+  end
+  queue.pop while !queue.empty? && sums[queue.last] >= sums[i]
+  queue << i
+end
+best == a.length ? -1 : best
+
+@@ chain-size
+node = count = 0
+until node == -1
+  count += 1
+  node = a[node]
+end
+count
+
+@@ tail-k
+slow = fast = 0
+a[0].times do
+  return -1 if fast == -1
+  fast = a[fast + 1]
+end
+until fast == -1
+  slow, fast = a[slow + 1], a[fast + 1]
+end
+slow
+
+@@ reverse-link
+previous, node = -1, 0
+until node == -1
+  successor = a[node + 1]
+  a[node + 1] = previous
+  previous, node = node, successor
+end
+a[a[0] + 1]
+
+@@ cycle-size
+slow = fast = 0
+while fast != -1 && a[fast] != -1
+  slow, fast = a[slow], a[a[fast]]
+  next unless slow == fast
+  size, i = 1, a[slow]
+  until i == slow
+    i = a[i]
+    size += 1
+  end
+  return size
+end
+0
+
+@@ entry
+slow = fast = 0
+loop do
+  return -1 if fast == -1 || a[fast] == -1
+  slow, fast = a[slow], a[a[fast]]
+  break if slow == fast
+end
+slow = 0
+until slow == fast
+  slow, fast = a[slow], a[fast]
+end
+slow
+
+@@ runs
+1 + a.each_cons(2).count { |x, y| x != y }
+
+@@ anagram
+a.tally.values.count(&:odd?) <= 1 ? 1 : 0
+
+@@ border
+prefix = [0]
+j = 0
+(1...a.length).each do |i|
+  j = prefix[j - 1] while j > 0 && a[i] != a[j]
+  j += 1 if a[i] == a[j]
+  prefix << j
+end
+prefix.last
+
+@@ find-all
+m, prefix = a[0], [0]
+pattern = a[1, m]
+extend = lambda do |j, x|
+  j = prefix[j - 1] while j > 0 && pattern[j] != x
+  pattern[j] == x ? j + 1 : j
+end
+(1...m).each { |i| prefix << extend.call(prefix.last, pattern[i]) }
+count = j = 0
+(m + 1...a.length).each do |i|
+  j = extend.call(j, a[i])
+  if j == m
+    count += 1
+    j = prefix[m - 1]
+  end
+end
+count
+
+@@ trie
+root = {}
+node = root
+count = 1
+a.each do |x|
+  if x == 0
+    node = root
+    next
+  end
+  unless node.key?(x)
+    node[x] = {}
+    count += 1
+  end
+  node = node[x]
+end
+count
+
+@@ leaves
+exists = ->(i) { i < a.length && a[i] >= 0 }
+a.each_index.count do |i|
+  exists.call(i) && !exists.call(2*i+1) && !exists.call(2*i+2)
+end
+
+@@ height
+height = lambda do |i|
+  next 0 if i >= a.length || a[i] == -1
+  1 + [height.call(2*i+1), height.call(2*i+2)].max
+end
+height.call(0)
+
+@@ tree-width
+level = a[0] == -1 ? [] : [0]
+best = 0
+until level.empty?
+  best = [best, level.length].max
+  level = level.flat_map { |i| [2*i+1, 2*i+2] }
+               .select { |j| j < a.length && a[j] >= 0 }
+end
+best
+
+@@ bst
+valid = lambda do |i, lo, hi|
+  next true if i >= a.length || a[i] == -1
+  lo < a[i] && a[i] < hi &&
+    valid.call(2*i+1, lo, a[i]) && valid.call(2*i+2, a[i], hi)
+end
+valid.call(0, -Float::INFINITY, Float::INFINITY) ? 1 : 0
+
+@@ diameter
+longest = 0
+depth = lambda do |i|
+  next 0 if i >= a.length || a[i] < 0
+  l = depth.call(2*i+1)
+  r = depth.call(2*i+2)
+  longest = [longest, l+r].max
+  1 + [l, r].max
+end
+depth.call(0)
+longest
+
+@@ kth
+[[heap.rb]]
+(1...a.length).each do |i|
+  push.call(a[i])
+  pop.call if heap.length > a[0]
+end
+heap.first
+
+@@ heap-check
+(1...a.length).all? { |i| a[(i-1)/2] <= a[i] } ? 1 : 0
+
+@@ stones
+[[heap.rb]]
+a.each { |x| push.call(-x) }
+while heap.size > 1
+  x, y = -pop.call, -pop.call
+  push.call(y - x) if x != y
+end
+heap.empty? ? 0 : -heap.first
+
+@@ servers
+[[heap.rb]]
+a[0].times { push.call(0) }
+last = 0
+(1...a.length).each do |i|
+  finish = pop.call + a[i]
+  last = [last, finish].max
+  push.call(finish)
+end
+last
+
+@@ ropes
+[[heap.rb]]
+a.each { |x| push.call(x) }
+total = 0
+while heap.length > 1
+  length = pop.call + pop.call
+  total += length
+  push.call(length)
+end
+total
+
+@@ power
+power = lambda do |n|
+  next 1 if n == 0
+  half = power.call(n / 2)
+  square = half * half % 10007
+  n.odd? ? square * a[0] % 10007 : square
+end
+power.call(a[1])
+
+@@ subset
+count = lambda do |i, rest|
+  next 1 if rest.zero?
+  next 0 if i == a.length || rest < 0
+  count.call(i + 1, rest) + count.call(i + 1, rest - a[i])
+end
+count.call(1, a[0])
+
+@@ balanced
+count = lambda do |opened, closed|
+  next 1 if closed == a[0]
+  ways = 0
+  ways += count.call(opened + 1, closed) if opened < a[0]
+  ways += count.call(opened, closed + 1) if closed < opened
+  ways
+end
+count.call(0, 0)
+
+@@ arrange
+used = Array.new(a[0] + 1, false)
+place = lambda do |i|
+  next 1 if i > a[0]
+  total = 0
+  1.upto(a[0]) do |x|
+    next if x == i || used[x]
+    used[x] = true
+    total += place.call(i + 1)
+    used[x] = false
+  end
+  total
+end
+place.call(1)
+
+@@ queens
+n = a[0]
+cols, down, up = {}, {}, {}
+place = lambda do |r|
+  next 1 if r == n
+  ways = 0
+  n.times do |c|
+    next if cols[c] || down[r - c] || up[r + c]
+    cols[c] = down[r - c] = up[r + c] = true
+    ways += place.call(r + 1)
+    cols[c] = down[r - c] = up[r + c] = false
+  end
+  ways
+end
+place.call(0)
+
+@@ meetings
+events = a.each_slice(2).sort_by(&:last)
+count = free = 0
+events.each do |start, finish|
+  next if start < free
+  count += 1
+  free = finish
+end
+count
+
+@@ change-greedy
+rest, count = a[0], 0
+[20, 10, 5, 1].each do |coin|
+  number, rest = rest.divmod(coin)
+  count += number
+end
+count
+
+@@ boats
+people = a.drop(1).sort
+l, r, count = 0, people.length - 1, 0
+while l <= r
+  l += 1 if l < r && people[l] + people[r] <= a[0]
+  r -= 1
+  count += 1
+end
+count
+
+@@ jump
+reach = 0
+a.each_with_index do |step, i|
+  return 0 if i > reach
+  reach = [reach, i + step].max
+end
+1
+
+@@ gas
+start = total = tank = 0
+a.each_with_index do |x, i|
+  total += x
+  tank += x
+  if tank < 0
+    start = i + 1
+    tank = 0
+  end
+end
+total < 0 ? -1 : start
+
+@@ stairs
+previous, current = 0, 1
+a[0].times { previous, current = current, previous + current }
+current
+
+@@ coins
+target = a[0]
+dp = Array.new(target + 1, Float::INFINITY)
+dp[0] = 0
+(1...a.length).each do |i|
+  a[i].upto(target) do |t|
+    dp[t] = [dp[t], dp[t - a[i]] + 1].min
+  end
+end
+dp[target].infinite? ? -1 : dp[target]
+
+@@ spaced
+best = lambda do |l, r|
+  two = one = 0
+  (l...r).each { |i| two, one = one, [one, two + a[i]].max }
+  one
+end
+return [0, a[0]].max if a.length == 1
+[best.call(0, a.length - 1), best.call(1, a.length)].max
+
+@@ lis
+tails = []
+a.each do |x|
+  i = tails.bsearch_index { |y| y >= x } || tails.length
+  tails[i] = x
+end
+tails.length
+
+@@ decode
+two, one = 1, a[0].zero? ? 0 : 1
+a.each_cons(2) do |x, y|
+  ways = y.zero? ? 0 : one
+  ways += two if (10..26).cover?(10*x + y)
+  two, one = one, ways
+end
+one
+
+@@ grid-cost
+rows, cols = a
+dp = Array.new(cols + 1, Float::INFINITY)
+dp[1] = 0
+rows.times do |i|
+  1.upto(cols) do |j|
+    dp[j] = [dp[j], dp[j - 1]].min + a[1 + i * cols + j]
+  end
+end
+dp[cols]
+
+@@ knapsack
+dp = Array.new(a[0] + 1, 0)
+1.step(a.length - 1, 2) do |i|
+  weight, value = a[i], a[i + 1]
+  a[0].downto(weight) do |c|
+    dp[c] = [dp[c], dp[c - weight] + value].max
+  end
+end
+dp.last
+
+@@ coin-combos
+ways = Array.new(a[0] + 1, 0)
+ways[0] = 1
+(1...a.length).each do |i|
+  a[i].upto(a[0]) { |t| ways[t] += ways[t - a[i]] }
+end
+ways.last
+
+@@ lcs
+n, m = a[0], a.length - a[0] - 1
+dp = Array.new(m + 1, 0)
+1.upto(n) do |i|
+  diagonal = 0
+  1.upto(m) do |j|
+    above = dp[j]
+    dp[j] = a[i] == a[n+j] ? diagonal + 1 : [above, dp[j-1]].max
+    diagonal = above
+  end
+end
+dp[m]
+
+@@ edit
+n, m = a[0], a.length - a[0] - 1
+dp = (0..m).to_a
+1.upto(n) do |i|
+  diagonal, dp[0] = dp[0], i
+  1.upto(m) do |j|
+    above = dp[j]
+    dp[j] = a[i] == a[n+j] ? diagonal : 1 + [above, dp[j-1], diagonal].min
+    diagonal = above
+  end
+end
+dp[m]
+
+@@ reachable
+graph = Array.new(a[0]) { [] }
+a.drop(1).each_slice(2) { |u, v| graph[u] << v }
+stack, seen = [0], { 0 => true }
+until stack.empty?
+  u = stack.pop
+  graph[u].each do |v|
+    next if seen[v]
+    seen[v] = true
+    stack << v
+  end
+end
+seen.size
+
+@@ hops
+[[undirected.rb]]
+dist = Array.new(n, -1)
+dist[0] = 0
+queue = [0]
+until queue.empty?
+  u = queue.shift
+  graph[u].each do |v|
+    next if dist[v] != -1
+    dist[v] = dist[u] + 1
+    queue << v
+  end
+end
+dist.last
+
+@@ islands
+rows, cols = a
+count = 0
+(2...a.length).each do |i|
+  next if a[i].zero?
+  count += 1
+  stack = [i]
+  a[i] = 0
+  until stack.empty?
+    r, c = (stack.pop - 2).divmod(cols)
+    [[r-1,c], [r+1,c], [r,c-1], [r,c+1]].each do |y, x|
+      next if y < 0 || y >= rows || x < 0 || x >= cols
+      pos = 2 + y*cols + x
+      next if a[pos].zero?
+      a[pos] = 0
+      stack << pos
+    end
+  end
+end
+count
+
+@@ two-colors
+[[undirected.rb]]
+color = Array.new(n)
+n.times do |s|
+  next if color[s]
+  color[s] = 1
+  queue = [s]
+  until queue.empty?
+    u = queue.shift
+    graph[u].each do |v|
+      return 0 if color[u] == color[v]
+      next if color[v]
+      color[v] = -color[u]
+      queue << v
+    end
+  end
+end
+1
+
+@@ prerequisites
+n = a[0]
+graph = Array.new(n) { [] }
+degree = Array.new(n, 0)
+a.drop(1).each_slice(2) do |u, v|
+  graph[u] << v
+  degree[v] += 1
+end
+queue = (0...n).select { |u| degree[u].zero? }
+count = 0
+until queue.empty?
+  u = queue.shift
+  count += 1
+  graph[u].each do |v|
+    degree[v] -= 1
+    queue << v if degree[v].zero?
+  end
+end
+count == n ? 1 : 0
+
+@@ dag-cost
+[[weighted.rb]]
+n.times do |u|
+  graph[u].each do |v, w|
+    dist[v] = [dist[v], dist[u] + w].min
+  end
+end
+dist.last
+
+@@ dijkstra
+[[heap.rb]]
+[[weighted.rb]]
+push.call([0, 0])
+until heap.empty?
+  cost, u = pop.call
+  next if cost != dist[u]
+  return cost if u == n - 1
+  graph[u].each do |v, w|
+    next if cost + w >= dist[v]
+    dist[v] = cost + w
+    push.call([dist[v], v])
+  end
+end
+-1
+
+@@ zero-one
+[[weighted.rb]]
+settled = Array.new(n, false)
+queue = [0]
+until queue.empty?
+  u = queue.shift
+  next if settled[u]
+  settled[u] = true
+  graph[u].each do |v, w|
+    next if dist[u] + w >= dist[v]
+    dist[v] = dist[u] + w
+    w.zero? ? queue.unshift(v) : queue.push(v)
+  end
+end
+dist.last.infinite? ? -1 : dist.last
+
+@@ edge-budget
+n, k = a
+dist = Array.new(n, Float::INFINITY)
+dist[0] = 0
+k.times do
+  row = dist.dup
+  2.step(a.length - 1, 3) do |i|
+    u, v, w = a[i], a[i+1], a[i+2]
+    row[v] = [row[v], dist[u] + w].min
+  end
+  dist = row
+end
+dist.last
+
+@@ network-diameter
+n = a[0]
+dist = Array.new(n) { Array.new(n, Float::INFINITY) }
+n.times { |i| dist[i][i] = 0 }
+a.drop(1).each_slice(3) do |u, v, w|
+  dist[u][v] = dist[v][u] = [w, dist[u][v]].min
+end
+n.times do |k|
+  n.times do |i|
+    n.times do |j|
+      dist[i][j] = [dist[i][j], dist[i][k] + dist[k][j]].min
+    end
+  end
+end
+best = dist.map(&:max).max
+best.infinite? ? -1 : best
+
+@@ components
+[[union.rb]]
+groups = a[0]
+a.drop(1).each_slice(2) { |u, v| groups -= 1 if merge.call(u, v) }
+groups
+
+@@ cycle-edge
+[[union.rb]]
+a.drop(1).each_slice(2).with_index(1) do |(u, v), i|
+  return i unless merge.call(u, v)
+end
+0
+
+@@ largest-group
+[[union.rb]]
+a.drop(1).each_slice(2) { |u, v| merge.call(u, v) }
+size.max
+
+@@ mst
+[[union.rb]]
+total, groups = 0, a[0]
+a.drop(1).each_slice(3).sort_by(&:last).each do |u, v, w|
+  next unless merge.call(u, v)
+  total += w
+  groups -= 1
+end
+groups == 1 ? total : -1
+
+@@ threshold
+return 0 if a[0] == 1
+[[union.rb]]
+a.drop(1).each_slice(3).sort_by(&:last).each do |u, v, w|
+  merge.call(u, v)
+  return w if find.call(0) == find.call(a[0] - 1)
+end
+-1
+
+@@ popcount
+x, count = a[0], 0
+while x > 0
+  x &= x - 1
+  count += 1
+end
+count
+
+@@ lonely
+a.reduce(:^)
+
+@@ gcd-all
+a.reduce do |x, y|
+  x, y = y, x % y until y.zero?
+  x
+end
+
+@@ mod-power
+base, exp, mod = a
+result = 1 % mod
+while exp > 0
+  result = result * base % mod if exp.odd?
+  base = base * base % mod
+  exp >>= 1
+end
+result
+
+@@ sieve
+n = a[0]
+composite = Array.new(n + 1, false)
+count = 0
+2.upto(n) do |p|
+  next if composite[p]
+  count += 1
+  (p*p).step(n, p) { |j| composite[j] = true }
+end
+count
+
+@@ lowbit
+a[0] & -a[0]
+
+@@ prefix-blocks
+i, count = a[0], 0
+while i > 0
+  count += 1
+  i -= i & -i
+end
+count
+
+@@ fenwick
+tree = Array.new(a[0] + 1, 0)
+prefix = lambda do |i|
+  sum = 0
+  while i > 0
+    sum += tree[i]
+    i -= i & -i
+  end
+  sum
+end
+total = 0
+1.step(a.length - 1, 3) do |j|
+  x, y = a[j + 1], a[j + 2]
+  if a[j] == 1
+    while x <= a[0]
+      tree[x] += y
+      x += x & -x
+    end
+  else
+    total += prefix.call(y) - prefix.call(x-1)
+  end
+end
+total
+
+@@ rank-pairs
+values = a.uniq.sort
+tree = Array.new(values.size + 1, 0)
+upper = ->(x) { values.bsearch_index { |v| v > x } || values.length }
+pairs = 0
+a.each_with_index do |x, i|
+  smaller, j = 0, upper.call(2*x)
+  while j > 0
+    smaller += tree[j]
+    j -= j & -j
+  end
+  pairs += i - smaller
+  j = upper.call(x)
+  while j < tree.length
+    tree[j] += 1
+    j += j & -j
+  end
+end
+pairs
+
+@@ segment
+base, total = 1, 0
+base *= 2 while base < a[0]
+tree = Array.new(2*base, 0)
+1.step(a.length - 1, 3) do |i|
+  l = base + a[i+1] - 1
+  if a[i] == 1
+    tree[l] = a[i+2]
+    while l > 1
+      l /= 2
+      tree[l] = [tree[2*l], tree[2*l+1]].max
+    end
+  else
+    r, best = base + a[i+2], -Float::INFINITY
+    while l < r
+      if l.odd?
+        best = [best, tree[l]].max
+        l += 1
+      end
+      if r.odd?
+        r -= 1
+        best = [best, tree[r]].max
+      end
+      l /= 2
+      r /= 2
+    end
+    total += best
+  end
+end
+total

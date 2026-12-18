@@ -1,0 +1,1219 @@
+@@ slice
+prefix := make([]int, len(a)-1)
+for i, x := range a[2:] {
+    prefix[i+1] = prefix[i] + x
+}
+return prefix[a[1]+1] - prefix[a[0]]
+
+@@ pivot
+left, right := 0, 0
+for _, x := range a { right += x }
+for i, x := range a {
+    right -= x
+    if left == right { return i }
+    left += x
+}
+return -1
+
+@@ equal-bits
+first := map[int]int{0: -1}
+balance, longest := 0, 0
+for i, x := range a {
+    balance += 2*x - 1
+    if j, ok := first[balance]; ok {
+        longest = max(longest, i-j)
+    } else {
+        first[balance] = i
+    }
+}
+return longest
+
+@@ overlap
+changes := make([]int, a[0]+1)
+for i := 1; i < len(a); i += 3 {
+    changes[a[i]] += a[i+2]
+    changes[a[i+1]+1] -= a[i+2]
+}
+count, peak := 0, 0
+for _, delta := range changes {
+    count += delta
+    peak = max(peak, count)
+}
+return peak
+
+@@ target-sum
+counts := map[int]int{0: 1}
+sum, total := 0, 0
+for _, x := range a[1:] {
+    sum += x
+    total += counts[sum-a[0]]
+    counts[sum]++
+}
+return total
+
+@@ mirror
+for l, r := 0, len(a)-1; l < r; l, r = l+1, r-1 {
+    if a[l] != a[r] { return 0 }
+}
+return 1
+
+@@ two-sum
+l, r := 1, len(a)-1
+for l < r {
+    sum := a[l] + a[r]
+    if sum == a[0] { return 1 }
+    if sum < a[0] {
+        l++
+    } else {
+        r--
+    }
+}
+return 0
+
+@@ fixed
+k, sum := a[0], 0
+for _, x := range a[1:k+1] { sum += x }
+best := sum
+for i := k+1; i < len(a); i++ {
+    sum += a[i] - a[i-k]
+    best = max(best, sum)
+}
+return best
+
+@@ minimum-span
+l, sum, best := 1, 0, len(a)
+for r := 1; r < len(a); r++ {
+    sum += a[r]
+    for sum >= a[0] {
+        best = min(best, r-l+1)
+        sum -= a[l]
+        l++
+    }
+}
+if best == len(a) { return 0 }
+return best
+
+@@ at-most
+counts := make(map[int]int)
+l, best := 1, 0
+for r := 1; r < len(a); r++ {
+    counts[a[r]]++
+    for len(counts) > a[0] {
+        x := a[l]
+        counts[x]--
+        if counts[x] == 0 { delete(counts, x) }
+        l++
+    }
+    best = max(best, r-l+1)
+}
+return best
+
+@@ lower
+return sort.SearchInts(a[1:], a[0])
+
+@@ copies
+data := a[1:]
+l := sort.Search(len(data), func(i int) bool { return data[i] >= a[0] })
+r := sort.Search(len(data), func(i int) bool { return data[i] > a[0] })
+return r - l
+
+@@ root
+l, r := 0, a[0]+1
+for l+1 < r {
+    mid := l + (r-l)/2
+    if mid*mid <= a[0] {
+        l = mid
+    } else {
+        r = mid
+    }
+}
+return l
+
+@@ rotation
+l, r := 0, len(a)-1
+for l < r {
+    mid := (l + r)/2
+    if a[mid] > a[r] {
+        l = mid + 1
+    } else {
+        r = mid
+    }
+}
+return l
+
+@@ capacity
+l, r := 0, 0
+for _, w := range a[1:] {
+    l = max(l, w)
+    r += w
+}
+for l < r {
+    capacity := (l + r) / 2
+    days, load := 1, 0
+    for _, w := range a[1:] {
+        if load + w > capacity {
+            days++
+            load = 0
+        }
+        load += w
+    }
+    if days <= a[0] {
+        r = capacity
+    } else {
+        l = capacity + 1
+    }
+}
+return l
+
+@@ swaps
+count := 0
+for i := 1; i < len(a); i++ {
+    if a[i-1] > a[i] {
+        a[i-1], a[i] = a[i], a[i-1]
+        count++
+    }
+}
+return count
+
+@@ stable
+indices := make([]int, len(a)-1)
+for i := range indices { indices[i] = i }
+sort.SliceStable(indices, func(i, j int) bool {
+    return a[indices[i]+1] > a[indices[j]+1]
+})
+return indices[a[0]-1]
+
+@@ merge-rank
+middle := a[1] + 2
+i, j, value := 2, middle, 0
+for k := 0; k < a[0]; k++ {
+    if j == len(a) || (i < middle && a[i] <= a[j]) {
+        value, i = a[i], i+1
+    } else {
+        value, j = a[j], j+1
+    }
+}
+return value
+
+@@ intervals
+var ranges [][2]int
+for i := 0; i < len(a); i += 2 {
+    ranges = append(ranges, [2]int{a[i], a[i+1]})
+}
+sort.Slice(ranges, func(i, j int) bool { return ranges[i][0] < ranges[j][0] })
+count, end := 1, ranges[0][1]
+for _, span := range ranges[1:] {
+    if span[0] > end { count++ }
+    end = max(end, span[1])
+}
+return count
+
+@@ inversions
+buffer := make([]int, len(a))
+var count func(l, r int) int
+count = func(l, r int) int {
+    if r-l < 2 { return 0 }
+    mid := (l+r)/2
+    total := count(l, mid) + count(mid, r)
+    i, j := l, mid
+    for k := l; k < r; k++ {
+        if j == r || (i < mid && a[i] <= a[j]) {
+            buffer[k], i = a[i], i+1
+        } else {
+            buffer[k], j = a[j], j+1
+            total += mid-i
+        }
+    }
+    copy(a[l:r], buffer[l:r])
+    return total
+}
+return count(0, len(a))
+
+@@ repeat
+seen := make(map[int]bool)
+for i, x := range a {
+    if seen[x] { return i }
+    seen[x] = true
+}
+return -1
+
+@@ intersection
+left := make(map[int]bool)
+for _, x := range a[1:a[0]+1] { left[x] = true }
+count := 0
+for _, x := range a[a[0]+1:] {
+    if left[x] {
+        count++
+        delete(left, x)
+    }
+}
+return count
+
+@@ bags
+if len(a) != 2*a[0]+1 { return 0 }
+counts := make(map[int]int)
+for _, x := range a[1:a[0]+1] { counts[x]++ }
+for _, x := range a[a[0]+1:] {
+    counts[x]--
+    if counts[x] < 0 { return 0 }
+}
+return 1
+
+@@ nearby
+last := make(map[int]int)
+for i, x := range a[1:] {
+    if j, ok := last[x]; ok && i-j <= a[0] { return 1 }
+    last[x] = i
+}
+return 0
+
+@@ consecutive
+values := make(map[int]bool)
+for _, x := range a { values[x] = true }
+longest := 0
+for x := range values {
+    if values[x-1] { continue }
+    end := x
+    for values[end+1] { end++ }
+    longest = max(longest, end-x+1)
+}
+return longest
+
+@@ undo
+var stack []int
+for _, x := range a {
+    if x > 0 {
+        stack = append(stack, x)
+    } else if len(stack) > 0 {
+        stack = stack[:len(stack)-1]
+    }
+}
+if len(stack) == 0 { return -1 }
+return stack[len(stack)-1]
+
+@@ brackets
+var stack []int
+for _, x := range a {
+    if x > 0 {
+        stack = append(stack, x)
+    } else {
+        n := len(stack)
+        if n == 0 || stack[n-1] != -x { return 0 }
+        stack = stack[:n-1]
+    }
+}
+if len(stack) == 0 { return 1 }
+return 0
+
+@@ postfix
+var stack []int
+for _, x := range a {
+    if x >= 0 {
+        stack = append(stack, x)
+        continue
+    }
+    n := len(stack)
+    left, right := stack[n-2], stack[n-1]
+    stack = stack[:n-2]
+    switch x {
+    case -1: stack = append(stack, left+right)
+    case -2: stack = append(stack, left-right)
+    case -3: stack = append(stack, left*right)
+    }
+}
+return stack[0]
+
+@@ warm
+var days []int
+best := 0
+for i, t := range a {
+    for len(days) > 0 && a[days[len(days)-1]] < t {
+        best = max(best, i-days[len(days)-1])
+        days = days[:len(days)-1]
+    }
+    days = append(days, i)
+}
+return best
+
+@@ histogram
+type bar struct { left, height int }
+var stack []bar
+best := 0
+for i, h := range append(a, 0) {
+    start := i
+    for len(stack) > 0 && stack[len(stack)-1].height > h {
+        top := stack[len(stack)-1]
+        stack = stack[:len(stack)-1]
+        start = top.left
+        best = max(best, (i-start)*top.height)
+    }
+    stack = append(stack, bar{start, h})
+}
+return best
+
+@@ tickets
+var line []int
+for _, x := range a {
+    if x > 0 {
+        line = append(line, x)
+    } else if len(line) > 0 {
+        line = line[1:]
+    }
+}
+if len(line) == 0 { return -1 }
+return line[0]
+
+@@ capacity-queue
+waiting, rejected := 0, 0
+for _, x := range a[1:] {
+    if x == 0 {
+        waiting = max(0, waiting-1)
+    } else if waiting == a[0] {
+        rejected++
+    } else {
+        waiting++
+    }
+}
+return rejected
+
+@@ circle
+survivor := 0
+for size := 2; size <= a[0]; size++ {
+    survivor = (survivor+a[1])%size
+}
+return survivor+1
+
+@@ maxima
+k, total := a[0], 0
+q := make([]int, 0, k)
+for i := 1; i < len(a); i++ {
+    if len(q) > 0 && q[0] <= i-k { q = q[1:] }
+    for len(q) > 0 && a[q[len(q)-1]] <= a[i] {
+        q = q[:len(q)-1]
+    }
+    q = append(q, i)
+    if i >= k { total += a[q[0]] }
+}
+return total
+
+@@ shortest-signed
+sums := make([]int, len(a))
+q, best := []int{0}, len(a)
+for i := 1; i < len(a); i++ {
+    sums[i] = sums[i-1] + a[i]
+    for len(q) > 0 && sums[i]-sums[q[0]] >= a[0] {
+        best = min(best, i-q[0])
+        q = q[1:]
+    }
+    for len(q) > 0 && sums[q[len(q)-1]] >= sums[i] {
+        q = q[:len(q)-1]
+    }
+    q = append(q, i)
+}
+if best == len(a) { return -1 }
+return best
+
+@@ chain-size
+count := 0
+for i := 0; i != -1; i = a[i] { count++ }
+return count
+
+@@ tail-k
+slow, fast := 0, 0
+for i := 0; i < a[0]; i++ {
+    if fast == -1 { return -1 }
+    fast = a[fast+1]
+}
+for fast != -1 {
+    slow, fast = a[slow+1], a[fast+1]
+}
+return slow
+
+@@ reverse-link
+previous, node := -1, 0
+for node != -1 {
+    next := a[node+1]
+    a[node+1] = previous
+    previous, node = node, next
+}
+return a[a[0]+1]
+
+@@ cycle-size
+slow, fast := 0, 0
+for fast != -1 && a[fast] != -1 {
+    slow, fast = a[slow], a[a[fast]]
+    if slow != fast { continue }
+    size := 1
+    for i := a[slow]; i != slow; i = a[i] { size++ }
+    return size
+}
+return 0
+
+@@ entry
+slow, fast := 0, 0
+for {
+    if fast == -1 || a[fast] == -1 { return -1 }
+    slow, fast = a[slow], a[a[fast]]
+    if slow == fast { break }
+}
+slow = 0
+for slow != fast { slow, fast = a[slow], a[fast] }
+return slow
+
+@@ runs
+count := 1
+for i := 1; i < len(a); i++ {
+    if a[i] != a[i-1] { count++ }
+}
+return count
+
+@@ anagram
+var counts [26]int
+for _, x := range a { counts[x]++ }
+odd := 0
+for _, c := range counts { odd += c%2 }
+if odd <= 1 { return 1 }
+return 0
+
+@@ border
+prefix := make([]int, len(a))
+for i, j := 1, 0; i < len(a); i++ {
+    for j > 0 && a[j] != a[i] { j = prefix[j-1] }
+    if a[i] == a[j] { j++ }
+    prefix[i] = j
+}
+return prefix[len(a)-1]
+
+@@ find-all
+m := a[0]
+pattern, prefix := a[1:m+1], make([]int, m)
+extend := func(j, x int) int {
+    for j > 0 && pattern[j] != x { j = prefix[j-1] }
+    if pattern[j] == x { j++ }
+    return j
+}
+for i := 1; i < m; i++ {
+    prefix[i] = extend(prefix[i-1], pattern[i])
+}
+count, j := 0, 0
+for _, x := range a[m+1:] {
+    j = extend(j, x)
+    if j == m {
+        count++
+        j = prefix[m-1]
+    }
+}
+return count
+
+@@ trie
+nodes := make([][27]int, 1)
+node := 0
+for _, x := range a {
+    if x == 0 {
+        node = 0
+        continue
+    }
+    if nodes[node][x] == 0 {
+        nodes[node][x] = len(nodes)
+        nodes = append(nodes, [27]int{})
+    }
+    node = nodes[node][x]
+}
+return len(nodes)
+
+@@ leaves
+exists := func(i int) bool { return i < len(a) && a[i] >= 0 }
+count := 0
+for i := range a {
+    if exists(i) && !exists(2*i+1) && !exists(2*i+2) { count++ }
+}
+return count
+
+@@ height
+var height func(int) int
+height = func(i int) int {
+    if i >= len(a) || a[i] < 0 { return 0 }
+    return 1 + max(height(2*i+1), height(2*i+2))
+}
+return height(0)
+
+@@ tree-width
+if a[0] < 0 { return 0 }
+level, best := []int{0}, 0
+for len(level) > 0 {
+    best = max(best, len(level))
+    var next []int
+    for _, i := range level {
+        for _, j := range []int{2*i+1, 2*i+2} {
+            if j < len(a) && a[j] >= 0 { next = append(next, j) }
+        }
+    }
+    level = next
+}
+return best
+
+@@ bst
+var valid func(int, int, int) bool
+valid = func(i, lo, hi int) bool {
+    if i >= len(a) || a[i] < 0 { return true }
+    return lo < a[i] && a[i] < hi &&
+        valid(2*i+1, lo, a[i]) && valid(2*i+2, a[i], hi)
+}
+if valid(0, -1, 10001) { return 1 }
+return 0
+
+@@ diameter
+longest := 0
+var depth func(int) int
+depth = func(i int) int {
+    if i >= len(a) || a[i] < 0 { return 0 }
+    l, r := depth(2*i+1), depth(2*i+2)
+    longest = max(longest, l+r)
+    return 1 + max(l, r)
+}
+depth(0)
+return longest
+
+@@ kth
+[[heap.go]]
+--
+top := &minHeap{}
+for _, x := range a[1:] {
+    heap.Push(top, x)
+    if top.Len() > a[0] { heap.Pop(top) }
+}
+return (*top)[0]
+
+@@ heap-check
+for i := 1; i < len(a); i++ {
+    if a[(i-1)/2] > a[i] { return 0 }
+}
+return 1
+
+@@ stones
+[[heap.go]]
+--
+stones := &minHeap{}
+for _, x := range a { heap.Push(stones, -x) }
+for stones.Len() > 1 {
+    x, y := -heap.Pop(stones).(int), -heap.Pop(stones).(int)
+    if x != y { heap.Push(stones, y-x) }
+}
+if stones.Len() == 0 { return 0 }
+return -(*stones)[0]
+
+@@ servers
+[[heap.go]]
+--
+free := make(minHeap, a[0])
+last := 0
+for _, duration := range a[1:] {
+    end := heap.Pop(&free).(int) + duration
+    last = max(last, end)
+    heap.Push(&free, end)
+}
+return last
+
+@@ ropes
+[[heap.go]]
+--
+ropes := minHeap(a)
+heap.Init(&ropes)
+total := 0
+for ropes.Len() > 1 {
+    length := heap.Pop(&ropes).(int) + heap.Pop(&ropes).(int)
+    total += length
+    heap.Push(&ropes, length)
+}
+return total
+
+@@ power
+var power func(int) int
+power = func(n int) int {
+    if n == 0 { return 1 }
+    half := power(n/2)
+    square := half*half % 10007
+    if n%2 == 0 { return square }
+    return square*a[0] % 10007
+}
+return power(a[1])
+
+@@ subset
+var count func(int, int) int
+count = func(i, rest int) int {
+    if rest == 0 { return 1 }
+    if i == len(a) || rest < 0 { return 0 }
+    return count(i+1, rest) + count(i+1, rest-a[i])
+}
+return count(1, a[0])
+
+@@ balanced
+var count func(int, int) int
+count = func(open, closed int) int {
+    if closed == a[0] { return 1 }
+    ways := 0
+    if open < a[0] { ways += count(open+1, closed) }
+    if closed < open { ways += count(open, closed+1) }
+    return ways
+}
+return count(0, 0)
+
+@@ arrange
+used := make([]bool, a[0]+1)
+var place func(int) int
+place = func(i int) int {
+    if i > a[0] { return 1 }
+    ways := 0
+    for x := 1; x <= a[0]; x++ {
+        if x == i || used[x] { continue }
+        used[x] = true
+        ways += place(i+1)
+        used[x] = false
+    }
+    return ways
+}
+return place(1)
+
+@@ queens
+n := a[0]
+cols := make([]bool, n)
+up, down := make([]bool, 2*n), make([]bool, 2*n)
+var place func(int) int
+place = func(r int) int {
+    if r == n { return 1 }
+    ways := 0
+    for c := 0; c < n; c++ {
+        if cols[c] || up[r+c] || down[r-c+n] { continue }
+        cols[c], up[r+c], down[r-c+n] = true, true, true
+        ways += place(r+1)
+        cols[c], up[r+c], down[r-c+n] = false, false, false
+    }
+    return ways
+}
+return place(0)
+
+@@ meetings
+var events [][2]int
+for i := 0; i < len(a); i += 2 {
+    events = append(events, [2]int{a[i], a[i+1]})
+}
+sort.Slice(events, func(i, j int) bool { return events[i][1] < events[j][1] })
+count, free := 0, 0
+for _, event := range events {
+    if event[0] < free { continue }
+    count++
+    free = event[1]
+}
+return count
+
+@@ change-greedy
+rest, count := a[0], 0
+for _, coin := range []int{20, 10, 5, 1} {
+    count += rest/coin
+    rest %= coin
+}
+return count
+
+@@ boats
+sort.Ints(a[1:])
+l, r, count := 1, len(a)-1, 0
+for l <= r {
+    if l < r && a[l]+a[r] <= a[0] { l++ }
+    r--
+    count++
+}
+return count
+
+@@ jump
+reach := 0
+for i, x := range a {
+    if i > reach { return 0 }
+    reach = max(reach, i+x)
+}
+return 1
+
+@@ gas
+start, total, tank := 0, 0, 0
+for i, x := range a {
+    total += x
+    tank += x
+    if tank < 0 { start, tank = i+1, 0 }
+}
+if total < 0 { return -1 }
+return start
+
+@@ stairs
+previous, current := 0, 1
+for i := 0; i < a[0]; i++ {
+    previous, current = current, previous+current
+}
+return current
+
+@@ coins
+target := a[0]
+dp := make([]int, target+1)
+for i := 1; i <= target; i++ {
+    dp[i] = target+1
+    for _, coin := range a[1:] {
+        if coin <= i { dp[i] = min(dp[i], dp[i-coin]+1) }
+    }
+}
+if dp[target] > target { return -1 }
+return dp[target]
+
+@@ spaced
+best := func(values []int) int {
+    twoBack, oneBack := 0, 0
+    for _, x := range values {
+        twoBack, oneBack = oneBack, max(oneBack, twoBack+x)
+    }
+    return oneBack
+}
+if len(a) == 1 { return max(0, a[0]) }
+return max(best(a[1:]), best(a[:len(a)-1]))
+
+@@ lis
+var tails []int
+for _, x := range a {
+    i := sort.SearchInts(tails, x)
+    if i == len(tails) {
+        tails = append(tails, x)
+    } else {
+        tails[i] = x
+    }
+}
+return len(tails)
+
+@@ decode
+twoBack, oneBack := 1, 0
+if a[0] != 0 { oneBack = 1 }
+for i := 1; i < len(a); i++ {
+    pair, ways := 10*a[i-1]+a[i], 0
+    if a[i] != 0 { ways += oneBack }
+    if 10 <= pair && pair <= 26 { ways += twoBack }
+    twoBack, oneBack = oneBack, ways
+}
+return oneBack
+
+@@ grid-cost
+rows, cols := a[0], a[1]
+dp := make([]int, cols+1)
+for j := range dp { dp[j] = 1_000_000_000 }
+dp[1] = 0
+for i := 0; i < rows; i++ {
+    for j := 1; j <= cols; j++ {
+        dp[j] = min(dp[j], dp[j-1]) + a[1+i*cols+j]
+    }
+}
+return dp[cols]
+
+@@ knapsack
+dp := make([]int, a[0]+1)
+for i := 1; i < len(a); i += 2 {
+    w, value := a[i], a[i+1]
+    for c := a[0]; c >= w; c-- {
+        dp[c] = max(dp[c], dp[c-w]+value)
+    }
+}
+return dp[a[0]]
+
+@@ coin-combos
+ways := make([]int, a[0]+1)
+ways[0] = 1
+for _, coin := range a[1:] {
+    for t := coin; t <= a[0]; t++ {
+        ways[t] += ways[t-coin]
+    }
+}
+return ways[a[0]]
+
+@@ lcs
+n, m := a[0], len(a)-a[0]-1
+dp := make([]int, m+1)
+for i := 1; i <= n; i++ {
+    diagonal := 0
+    for j := 1; j <= m; j++ {
+        above := dp[j]
+        if a[i] == a[n+j] {
+            dp[j] = diagonal+1
+        } else {
+            dp[j] = max(dp[j], dp[j-1])
+        }
+        diagonal = above
+    }
+}
+return dp[m]
+
+@@ edit
+n, m := a[0], len(a)-a[0]-1
+dp := make([]int, m+1)
+for j := range dp { dp[j] = j }
+for i := 1; i <= n; i++ {
+    diagonal := dp[0]
+    dp[0] = i
+    for j := 1; j <= m; j++ {
+        above := dp[j]
+        if a[i] == a[n+j] {
+            dp[j] = diagonal
+        } else {
+            dp[j] = 1 + min(above, dp[j-1], diagonal)
+        }
+        diagonal = above
+    }
+}
+return dp[m]
+
+@@ reachable
+graph := make([][]int, a[0])
+for i := 1; i < len(a); i += 2 {
+    graph[a[i]] = append(graph[a[i]], a[i+1])
+}
+stack, seen := []int{0}, map[int]bool{0:true}
+for len(stack) > 0 {
+    u := stack[len(stack)-1]
+    stack = stack[:len(stack)-1]
+    for _, v := range graph[u] {
+        if seen[v] { continue }
+        seen[v] = true
+        stack = append(stack, v)
+    }
+}
+return len(seen)
+
+@@ hops
+[[undirected.go]]
+dist := make([]int, n)
+for i := 1; i < n; i++ { dist[i] = -1 }
+q := []int{0}
+for len(q) > 0 {
+    u := q[0]
+    q = q[1:]
+    for _, v := range graph[u] {
+        if dist[v] != -1 { continue }
+        dist[v] = dist[u]+1
+        q = append(q, v)
+    }
+}
+return dist[n-1]
+
+@@ islands
+rows, cols, count := a[0], a[1], 0
+for i := 2; i < len(a); i++ {
+    if a[i] == 0 { continue }
+    count++
+    stack := []int{i}
+    a[i] = 0
+    for len(stack) > 0 {
+        pos := stack[len(stack)-1]-2
+        stack = stack[:len(stack)-1]
+        for _, delta := range [][2]int{{-1,0}, {1,0}, {0,-1}, {0,1}} {
+            r, c := pos/cols+delta[0], pos%cols+delta[1]
+            if r < 0 || r >= rows || c < 0 || c >= cols { continue }
+            next := 2 + r*cols + c
+            if a[next] == 0 { continue }
+            a[next] = 0
+            stack = append(stack, next)
+        }
+    }
+}
+return count
+
+@@ two-colors
+[[undirected.go]]
+color := make([]int, n)
+for s := 0; s < n; s++ {
+    if color[s] != 0 { continue }
+    color[s] = 1
+    q := []int{s}
+    for len(q) > 0 {
+        u := q[0]
+        q = q[1:]
+        for _, v := range graph[u] {
+            if color[v] == color[u] { return 0 }
+            if color[v] != 0 { continue }
+            color[v] = -color[u]
+            q = append(q, v)
+        }
+    }
+}
+return 1
+
+@@ prerequisites
+graph := make([][]int, a[0])
+degree := make([]int, a[0])
+for i := 1; i < len(a); i += 2 {
+    u, v := a[i], a[i+1]
+    graph[u] = append(graph[u], v)
+    degree[v]++
+}
+var q []int
+for u, d := range degree {
+    if d == 0 { q = append(q, u) }
+}
+for i := 0; i < len(q); i++ {
+    for _, v := range graph[q[i]] {
+        degree[v]--
+        if degree[v] == 0 { q = append(q, v) }
+    }
+}
+if len(q) == a[0] { return 1 }
+return 0
+
+@@ dag-cost
+[[weighted.go]]
+for u := 0; u < n; u++ {
+    if dist[u] == inf { continue }
+    for _, edge := range graph[u] {
+        dist[edge.to] = min(dist[edge.to], dist[u]+edge.cost)
+    }
+}
+return dist[n-1]
+
+@@ dijkstra
+type State struct { cost, vertex int }
+type Queue []State
+
+func (q Queue) Len() int           { return len(q) }
+func (q Queue) Less(i, j int) bool { return q[i].cost < q[j].cost }
+func (q Queue) Swap(i, j int)      { q[i], q[j] = q[j], q[i] }
+func (q *Queue) Push(x any)        { *q = append(*q, x.(State)) }
+func (q *Queue) Pop() any {
+    old := *q
+    last := len(old)-1
+    *q = old[:last]
+    return old[last]
+}
+--
+[[weighted.go]]
+q := &Queue{{0, 0}}
+for q.Len() > 0 {
+    state := heap.Pop(q).(State)
+    u := state.vertex
+    if state.cost != dist[u] { continue }
+    if u == n-1 { return dist[u] }
+    for _, edge := range graph[u] {
+        v, cost := edge.to, dist[u]+edge.cost
+        if cost >= dist[v] { continue }
+        dist[v] = cost
+        heap.Push(q, State{cost, v})
+    }
+}
+return -1
+
+@@ zero-one
+[[weighted.go]]
+settled := make([]bool, n)
+q := list.New()
+q.PushBack(0)
+for q.Len() > 0 {
+    u := q.Remove(q.Front()).(int)
+    if settled[u] { continue }
+    settled[u] = true
+    for _, edge := range graph[u] {
+        v, cost := edge.to, dist[u]+edge.cost
+        if cost >= dist[v] { continue }
+        dist[v] = cost
+        if edge.cost == 0 {
+            q.PushFront(v)
+        } else {
+            q.PushBack(v)
+        }
+    }
+}
+if dist[n-1] == inf { return -1 }
+return dist[n-1]
+
+@@ edge-budget
+const inf = 1_000_000_000
+dist := make([]int, a[0])
+for i := 1; i < len(dist); i++ { dist[i] = inf }
+for step := 0; step < a[1]; step++ {
+    next := slices.Clone(dist)
+    for i := 2; i < len(a); i += 3 {
+        u, v, w := a[i], a[i+1], a[i+2]
+        if dist[u] != inf { next[v] = min(next[v], dist[u]+w) }
+    }
+    dist = next
+}
+return dist[a[0]-1]
+
+@@ network-diameter
+const inf = 1_000_000_000
+n := a[0]
+dist := make([][]int, n)
+for i := range dist {
+    dist[i] = make([]int, n)
+    for j := range dist[i] {
+        if i != j { dist[i][j] = inf }
+    }
+}
+for i := 1; i < len(a); i += 3 {
+    u, v, w := a[i], a[i+1], a[i+2]
+    dist[u][v] = min(dist[u][v], w)
+    dist[v][u] = dist[u][v]
+}
+for k := 0; k < n; k++ {
+    for i := 0; i < n; i++ {
+        for j := 0; j < n; j++ {
+            dist[i][j] = min(dist[i][j], dist[i][k]+dist[k][j])
+        }
+    }
+}
+best := 0
+for _, row := range dist { best = max(best, slices.Max(row)) }
+if best == inf { return -1 }
+return best
+
+@@ components
+[[union.go]]
+groups := a[0]
+for i := 1; i < len(a); i += 2 {
+    if merge(a[i], a[i+1]) { groups-- }
+}
+return groups
+
+@@ cycle-edge
+[[union.go]]
+for i := 1; i < len(a); i += 2 {
+    if !merge(a[i], a[i+1]) { return (i+1)/2 }
+}
+return 0
+
+@@ largest-group
+[[union.go]]
+for i := 1; i < len(a); i += 2 { merge(a[i], a[i+1]) }
+return slices.Max(size)
+
+@@ mst
+[[union.go]]
+[[edges.go]]
+total, groups := 0, a[0]
+for _, e := range edges {
+    if merge(e.u, e.v) {
+        total += e.w
+        groups--
+    }
+}
+if groups > 1 { return -1 }
+return total
+
+@@ threshold
+if a[0] == 1 { return 0 }
+[[union.go]]
+[[edges.go]]
+for _, e := range edges {
+    merge(e.u, e.v)
+    if find(0) == find(a[0]-1) { return e.w }
+}
+return -1
+
+@@ popcount
+count := 0
+for x := a[0]; x != 0; x &= x-1 { count++ }
+return count
+
+@@ lonely
+value := 0
+for _, x := range a { value ^= x }
+return value
+
+@@ gcd-all
+result := 0
+for _, x := range a {
+    for x != 0 {
+        result, x = x, result%x
+    }
+}
+return result
+
+@@ mod-power
+b, e, m := a[0], a[1], a[2]
+value := 1%m
+for e > 0 {
+    if e&1 != 0 { value = value*b%m }
+    b = b*b%m
+    e >>= 1
+}
+return value
+
+@@ sieve
+n, count := a[0], 0
+composite := make([]bool, n+1)
+for p := 2; p <= n; p++ {
+    if composite[p] { continue }
+    count++
+    for j := p*p; j <= n; j += p { composite[j] = true }
+}
+return count
+
+@@ lowbit
+return a[0] & -a[0]
+
+@@ prefix-blocks
+count := 0
+for i := a[0]; i > 0; i -= i & -i { count++ }
+return count
+
+@@ fenwick
+tree := make([]int, a[0]+1)
+prefix := func(i int) int {
+    sum := 0
+    for ; i > 0; i -= i & -i { sum += tree[i] }
+    return sum
+}
+total := 0
+for i := 1; i < len(a); i += 3 {
+    x, y := a[i+1], a[i+2]
+    if a[i] == 1 {
+        for j := x; j <= a[0]; j += j & -j { tree[j] += y }
+    } else {
+        total += prefix(y) - prefix(x-1)
+    }
+}
+return total
+
+@@ rank-pairs
+values := slices.Clone(a)
+sort.Ints(values)
+values = slices.Compact(values)
+upper := func(x int) int {
+    return sort.Search(len(values), func(i int) bool { return values[i] > x })
+}
+tree := make([]int, len(values)+1)
+pairs := 0
+for i, x := range a {
+    smaller := 0
+    for j := upper(2*x); j > 0; j -= j & -j { smaller += tree[j] }
+    pairs += i-smaller
+    for j := upper(x); j < len(tree); j += j & -j { tree[j]++ }
+}
+return pairs
+
+@@ segment
+base, total := 1, 0
+for base < a[0] { base *= 2 }
+tree := make([]int, 2*base)
+for i := 1; i < len(a); i += 3 {
+    l := base+a[i+1]-1
+    if a[i] == 1 {
+        tree[l] = a[i+2]
+        for l >>= 1; l > 0; l >>= 1 {
+            tree[l] = max(tree[2*l], tree[2*l+1])
+        }
+    } else {
+        r, best := base+a[i+2], math.MinInt
+        for l < r {
+            if l&1 != 0 {
+                best = max(best, tree[l])
+                l++
+            }
+            if r&1 != 0 {
+                r--
+                best = max(best, tree[r])
+            }
+            l, r = l/2, r/2
+        }
+        total += best
+    }
+}
+return total

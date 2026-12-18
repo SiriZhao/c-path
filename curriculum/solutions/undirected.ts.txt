@@ -1,0 +1,6 @@
+const n = a[0]
+const graph: number[][] = Array.from({length: n}, () => [])
+for (let i = 1; i < a.length; i += 2) {
+  graph[a[i]].push(a[i + 1])
+  graph[a[i + 1]].push(a[i])
+}

@@ -1,4 +1,5 @@
 import type { LearningEvent, LearningEventKind, LearningState, Progress, RecentActivity } from '../types'
+import { t } from '../i18n'
 import { EMPTY_PROGRESS } from '../types'
 
 export const KEY = 'c-path.progress.v1'
@@ -19,6 +20,8 @@ function validEvent(value: Record<string, unknown>) {
       'test-executed',
       'sample-passed',
       'local-tests-passed',
+      'online-tests-passed',
+      'drill-passed',
       'self-completed',
       'needs-review',
     ].includes(value.kind) &&
@@ -41,11 +44,11 @@ function migrateProgress(value: Record<string, unknown>): Record<string, unknown
       review: [],
     }
   }
-  throw new Error('只支持版本 1 或 2 的学习记录')
+  throw new Error(t('只支持版本 1 或 2 的学习记录', 'Only version 1 and 2 progress files are supported.'))
 }
 
 function normalizeProgress(input: unknown): Progress {
-  if (!isRecord(input)) throw new Error('学习记录必须是对象')
+  if (!isRecord(input)) throw new Error(t('学习记录必须是对象', 'Expected an object containing progress.'))
   if (
     input.version === 1 &&
     (!Array.isArray(input.completed) ||
@@ -53,9 +56,10 @@ function normalizeProgress(input: unknown): Progress {
       (input.completed.length > 0 && !input.completed.some((v) => typeof v === 'string')) ||
       (Object.keys(input.code).length > 0 && !Object.values(input.code).some((v) => typeof v === 'string')))
   )
-    throw Error('旧版记录中缺少有效数据')
+    throw Error(t('旧版记录中缺少有效数据', 'Invalid legacy progress file.'))
   const value = migrateProgress(input)
-  if (!Array.isArray(value.completed) || !isRecord(value.code)) throw Error('缺少完成记录或草稿')
+  if (!Array.isArray(value.completed) || !isRecord(value.code))
+    throw Error(t('缺少完成记录或草稿', 'Missing drafts or completion data.'))
   if (input.version === 2) {
     const ids = (v: unknown) => Array.isArray(v) && v.every((id) => typeof id === 'string' && id.length > 0)
     if (
@@ -69,7 +73,7 @@ function normalizeProgress(input: unknown): Progress {
       !Array.isArray(value.recent) ||
       !['dark', 'light'].includes(String(value.theme))
     )
-      throw Error('学习记录的字段类型有误')
+      throw Error(t('学习记录的字段类型有误', 'Invalid progress fields.'))
   }
   const completed = Array.isArray(value.completed)
     ? value.completed.filter((item): item is string => typeof item === 'string')
@@ -105,6 +109,8 @@ function normalizeProgress(input: unknown): Progress {
     'self-completed',
     'sample-passed',
     'local-tests-passed',
+    'online-tests-passed',
+    'drill-passed',
     'needs-review',
   ]
   const states = isRecord(value.states)
@@ -141,6 +147,10 @@ function normalizeProgress(input: unknown): Progress {
     review: [...new Set(review)],
     lastQuestion,
     currentChapter,
+    ...(isRecord(value.plan) && typeof value.plan.id === 'string' && typeof value.plan.language === 'string'
+      ? { plan: { id: value.plan.id, language: value.plan.language } }
+      : {}),
+    ...(typeof value.algorithmLanguage === 'string' ? { algorithmLanguage: value.algorithmLanguage } : {}),
     theme,
   }
 }
@@ -187,17 +197,24 @@ export function recordLearningEvent(
   const previous = progress.events[questionId] ?? []
   const currentState = progress.states[questionId] ?? 'not-started'
   const nextState: LearningState =
-    currentState === 'local-tests-passed' || kind === 'local-tests-passed'
-      ? 'local-tests-passed'
-      : kind === 'self-completed' || currentState === 'self-completed'
-        ? 'self-completed'
-        : kind === 'sample-passed' || currentState === 'sample-passed'
-          ? 'sample-passed'
-          : kind === 'needs-review'
-            ? 'needs-review'
-            : 'in-progress'
+    kind === 'local-tests-passed' || kind === 'online-tests-passed' || kind === 'drill-passed'
+      ? kind
+      : currentState === 'local-tests-passed' ||
+          currentState === 'online-tests-passed' ||
+          currentState === 'drill-passed'
+        ? currentState
+        : kind === 'self-completed' || currentState === 'self-completed'
+          ? 'self-completed'
+          : kind === 'sample-passed' || currentState === 'sample-passed'
+            ? 'sample-passed'
+            : kind === 'needs-review'
+              ? 'needs-review'
+              : 'in-progress'
   const completed =
-    kind === 'local-tests-passed' || kind === 'self-completed'
+    kind === 'local-tests-passed' ||
+    kind === 'online-tests-passed' ||
+    kind === 'drill-passed' ||
+    kind === 'self-completed'
       ? [...new Set([...progress.completed, questionId])]
       : progress.completed
   const recent = [
@@ -224,19 +241,25 @@ export function toggle(ids: string[], id: string) {
 }
 export function done(p: Progress, id: string) {
   return (
-    p.completed.includes(id) || p.states[id] === 'local-tests-passed' || p.states[id] === 'self-completed'
+    p.completed.includes(id) ||
+    p.states[id] === 'local-tests-passed' ||
+    p.states[id] === 'online-tests-passed' ||
+    p.states[id] === 'drill-passed' ||
+    p.states[id] === 'self-completed'
   )
 }
 
 export function stateLabel(state: LearningState | undefined): string {
   return (
     {
-      'not-started': '未开始',
-      'in-progress': '练习中',
-      'self-completed': '自行完成',
-      'sample-passed': '样例测试通过',
-      'local-tests-passed': '本地测试通过',
-      'needs-review': '需要复习',
+      'not-started': t('未开始', 'New'),
+      'in-progress': t('练习中', 'In progress'),
+      'self-completed': t('自行完成', 'Self-assessed'),
+      'sample-passed': t('样例测试通过', 'Examples passed'),
+      'local-tests-passed': t('本地测试通过', 'Local tests passed'),
+      'online-tests-passed': t('在线测试通过', 'Online tests passed'),
+      'drill-passed': t('补全正确', 'Solved'),
+      'needs-review': t('需要复习', 'Needs review'),
     } as Record<LearningState, string>
   )[state ?? 'not-started']
 }

@@ -1,7 +1,11 @@
-import { useLayoutEffect, useState, useRef, useCallback } from 'react'
-import type { Question, TestCase } from '../types'
+import { useDraft } from './useDraft'
+import { useLayoutEffect, useState, useRef } from 'react'
+import type { PracticeQuestion as Question, TestCase } from '../types'
 import { executeLocalTests } from '../lib/comparator'
-import { runCCode, type JudgeResult, type RuntimePhase } from '../lib/judge'
+import { t } from '../i18n'
+import { session } from '../lib/runtime/session'
+import { provider } from '../lib/runtime/remote'
+import type { JudgeResult, RuntimePhase } from '../lib/judge'
 import { useLearning } from '../lib/learning'
 import { recordLearningEvent } from '../lib/storage'
 
@@ -13,51 +17,28 @@ export type Attempt = {
   batch?: Awaited<ReturnType<typeof executeLocalTests>>
 }
 const phaseText: Record<RuntimePhase, string> = {
-  loading: '加载编译工具…',
-  compiling: '编译中…',
-  running: '运行中…',
+  loading: t('加载编译工具…', 'Loading runtime…'),
+  compiling: t('编译中…', 'Compiling…'),
+  running: t('运行中…', 'Running…'),
 }
-export function usePractice(q: Question) {
-  const { progress, update, warning } = useLearning()
-  const [initial] = useState(() => progress.code[q.id] ?? q.starterCode)
-  const code = useRef(initial)
+export function usePractice(q: Question, language: string) {
+  const { update } = useLearning()
+  const { initial, code, flush, edit: saveDraft, save } = useDraft(q.id, language, q.starterCode)
   const [input, setInput] = useState(q.examples[0]?.input ?? '')
-  const [saved, setSaved] = useState(progress.code[q.id] !== undefined ? '草稿已恢复' : '')
   const [phase, setPhase] = useState('')
   const [attempt, setAttempt] = useState<Attempt>()
   const [stale, setStale] = useState(false)
   const job = useRef<AbortController | null>(null)
-  const timer = useRef<number | undefined>(undefined)
-
-  const flush = useCallback(() => {
-    if (timer.current === undefined) return
-    clearTimeout(timer.current)
-    timer.current = undefined
-    const source = code.current
-    update((p) => recordLearningEvent({ ...p, code: { ...p.code, [q.id]: source } }, q.id, 'draft-saved'))
-    setSaved('草稿已保存')
-  }, [q.id, update])
-  useLayoutEffect(() => {
-    update((p) => recordLearningEvent(p, q.id, 'opened'))
-    window.addEventListener('pagehide', flush)
-    const hide = () => {
-      if (document.hidden) flush()
-    }
-    document.addEventListener('visibilitychange', hide)
-    return () => {
+  useLayoutEffect(
+    () => () => {
       job.current?.abort()
       job.current = null
-      window.removeEventListener('pagehide', flush)
-      document.removeEventListener('visibilitychange', hide)
-      flush()
-    }
-  }, [q.id, flush, update])
+    },
+    [],
+  )
   function edit(source: string) {
-    code.current = source
     setStale(true)
-    setSaved('正在保存…')
-    clearTimeout(timer.current)
-    timer.current = window.setTimeout(flush, 350)
+    saveDraft(source)
   }
   function changeInput(s: string) {
     setInput(s)
@@ -77,14 +58,23 @@ export function usePractice(q: Question) {
           : []
     setAttempt(undefined)
     setStale(false)
-    setPhase('准备运行…')
+    setPhase(t('准备运行…', 'Preparing…'))
     update((p) => recordLearningEvent(p, q.id, 'run-attempted', mode))
     let result: JudgeResult | undefined
-    async function execute(stdin: string, index = 0) {
-      const current = await runCCode(source, stdin, undefined, task.signal, (phase) => {
+    let index = 0
+    const runner = session(
+      language,
+      source,
+      task.signal,
+      (phase) => {
         if (job.current === task)
           setPhase((cases.length ? index + 1 + ' / ' + cases.length + ' · ' : '') + phaseText[phase])
-      })
+      },
+      cases.length ? cases.map((c) => c.input) : undefined,
+    )
+    async function execute(stdin: string, i = 0) {
+      index = i
+      const current = await runner.execute(stdin, index)
       result = current
       return current
     }
@@ -98,7 +88,13 @@ export function usePractice(q: Question) {
           recordLearningEvent(
             p,
             q.id,
-            batch.passed ? (mode === 'local' ? 'local-tests-passed' : 'sample-passed') : 'test-executed',
+            batch.passed
+              ? mode === 'local'
+                ? provider(language)
+                  ? 'online-tests-passed'
+                  : 'local-tests-passed'
+                : 'sample-passed'
+              : 'test-executed',
             mode,
           ),
         )
@@ -110,7 +106,7 @@ export function usePractice(q: Question) {
           cases,
           result: {
             status: 'UNAVAILABLE',
-            message: '运行器中断，请重试。',
+            message: t('运行器中断，请重试。', 'The runner stopped. Try again.'),
             detail: String(error),
             durationMs: 0,
             exitCode: null,
@@ -120,6 +116,7 @@ export function usePractice(q: Question) {
           },
         })
     } finally {
+      runner.close()
       if (job.current === task) {
         setPhase('')
         job.current = null
@@ -129,7 +126,7 @@ export function usePractice(q: Question) {
   return {
     initial,
     edit,
-    save: warning ? '未保存到本机' : saved,
+    save,
     phase,
     attempt,
     run,

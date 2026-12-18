@@ -1,0 +1,7 @@
+const int n = a[0], inf = 1000000000;
+vector<vector<pair<int, int>>> graph(n);
+for (int i = 1; i < a.size(); i += 3) {
+    graph[a[i]].emplace_back(a[i + 1], a[i + 2]);
+}
+vector<int> dist(n, inf);
+dist[0] = 0;

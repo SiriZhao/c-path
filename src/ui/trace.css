@@ -1,0 +1,143 @@
+.walk .heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.walk .heading .trace-toggle {
+  font-size: 0.88rem;
+  padding: 5px 8px;
+  color: var(--accent);
+  gap: 6px;
+}
+.walk .walk-controls {
+  margin-top: 12px;
+}
+.walk .walk-controls input[type='range'] {
+  width: 0;
+  flex: 1;
+  padding: 0;
+  height: auto;
+}
+.walk .walk-controls small {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.walk .trace-config {
+  display: grid;
+  gap: 14px;
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.walk .trace-config > span {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.walk .trace-config label {
+  display: grid;
+  gap: 4px;
+  align-items: center;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+.walk .trace-config input {
+  width: 100%;
+  font: 1rem var(--mono);
+  color: var(--ink);
+  background: var(--surface);
+  padding: 10px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.walk .trace-config .actions {
+  margin: 0;
+}
+.walk .trace-config small {
+  font-size: 0.8rem;
+}
+.trace-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-top: 14px;
+  color: var(--muted);
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+.trace-summary code {
+  font-family: var(--mono);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.trace-network {
+  display: block;
+  max-width: 420px;
+  width: 100%;
+  margin: 20px auto 10px;
+  background: var(--soft);
+}
+.trace-network g {
+  color: var(--muted);
+}
+.trace-network g[data-active='true'] {
+  color: var(--accent);
+}
+.trace-network g[data-active='true'] line {
+  stroke-width: 3;
+}
+.trace-network line,
+.trace-network circle {
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.trace-network path {
+  fill: currentColor;
+}
+.trace-network circle {
+  fill: var(--surface);
+}
+.trace-network g[data-active='true'] circle {
+  fill: var(--button);
+}
+.trace-network text {
+  fill: var(--ink);
+  font: 600 14px var(--mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--soft);
+  stroke-width: 7;
+}
+.trace-network circle + text {
+  stroke: none;
+}
+.trace-network g[data-active='true'] circle + text {
+  fill: white;
+}
+@media (max-width: 620px) {
+  .walk .walk-controls {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .walk .walk-controls button {
+    padding: 7px;
+    gap: 4px;
+    font-size: 0.85rem;
+  }
+  .walk .walk-controls button svg {
+    width: 16px;
+  }
+  .walk .walk-controls input[type='range'] {
+    min-width: 40px;
+  }
+  .walk .walk-controls small {
+    font-size: 0.76rem;
+  }
+  .walk .trace-config button {
+    font-size: 0.85rem;
+    min-width: 0;
+  }
+}

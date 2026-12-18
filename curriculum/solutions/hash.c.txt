@@ -1,0 +1,13 @@
+typedef struct {
+    int used, key, value;
+} Entry;
+
+static Entry table[4093];
+
+int *slot(int key) {
+    unsigned i = (unsigned)key * 2654435761u % 4093;
+    while (table[i].used && table[i].key != key) i = (i + 1) % 4093;
+    table[i].used = 1;
+    table[i].key = key;
+    return &table[i].value;
+}

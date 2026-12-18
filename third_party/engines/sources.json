@@ -1,0 +1,122 @@
+[
+  {
+    "id": "python",
+    "name": "Python 3.11.3",
+    "url": "https://github.com/python/cpython/blob/v3.11.3/LICENSE",
+    "blob": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf"
+  },
+  {
+    "id": "ruby",
+    "name": "Ruby 3.2.0",
+    "url": "https://github.com/ruby/ruby/blob/v3_2_0/COPYING",
+    "blob": "48e5a96de7c82c379035996706a1de98f279110f"
+  },
+  {
+    "id": "ruby-bsd",
+    "name": "Ruby 3.2.0 BSDL",
+    "url": "https://github.com/ruby/ruby/blob/v3_2_0/BSDL",
+    "blob": "66d93598aa32e9574c3615e0a6ec2f5ac1d29a0a"
+  },
+  {
+    "id": "php",
+    "name": "PHP 8.2.0",
+    "url": "https://github.com/php/php-src/blob/php-8.2.0/LICENSE",
+    "blob": "dffd7eab225d75dc59dc226a376207ae9120d9f9"
+  },
+  {
+    "id": "zend",
+    "name": "Zend Engine",
+    "url": "https://github.com/php/php-src/blob/php-8.2.0/Zend/LICENSE",
+    "blob": "51f5cccde950d131fa7efb91933cc68b327dd327"
+  },
+  {
+    "id": "llvm8",
+    "name": "LLVM 8.0.1",
+    "url": "https://github.com/llvm/llvm-project/blob/llvmorg-8.0.1/llvm/LICENSE.TXT",
+    "blob": "e4d67d16fea1ee8c634e78a773cf1e5f4b046730"
+  },
+  {
+    "id": "libcxx",
+    "name": "libc++ 8.0.1",
+    "url": "https://github.com/llvm/llvm-project/blob/llvmorg-8.0.1/libcxx/LICENSE.TXT",
+    "blob": "190d9394d51781d03dc52427e54b171cd98e57c6"
+  },
+  {
+    "id": "libabi",
+    "name": "libc++abi 8.0.1",
+    "url": "https://github.com/llvm/llvm-project/blob/llvmorg-8.0.1/libcxxabi/LICENSE.TXT",
+    "blob": "2c14ea08ef613ec771834e669e4280d9d6623bb3"
+  },
+  {
+    "id": "clang",
+    "name": "Clang 8.0.1",
+    "url": "https://github.com/llvm/llvm-project/blob/llvmorg-8.0.1/clang/LICENSE.TXT",
+    "blob": "9e71121218a616a2c5590e3c2f7ebb431bd78e1d"
+  },
+  {
+    "id": "lld",
+    "name": "LLD 8.0.1",
+    "url": "https://github.com/llvm/llvm-project/blob/llvmorg-8.0.1/lld/LICENSE.TXT",
+    "blob": "09b8b616c227da95f65e46836bf27fde5614a424"
+  },
+  {
+    "id": "rt",
+    "name": "compiler-rt 8.0.1",
+    "url": "https://github.com/llvm/llvm-project/blob/llvmorg-8.0.1/compiler-rt/LICENSE.TXT",
+    "blob": "1c94ad5d891179dcbbb18b26e3e860a0823fca6d"
+  },
+  {
+    "id": "llvm",
+    "name": "LLVM exceptions and third-party notices",
+    "url": "https://github.com/llvm/llvm-project/blob/llvmorg-10.0.0/llvm/LICENSE.TXT",
+    "blob": "fa6ac540007032cbd0ec772a1c72e6cb5527a4fe"
+  },
+  {
+    "id": "qt",
+    "name": "QuickJS",
+    "url": "https://github.com/bellard/quickjs/blob/master/LICENSE",
+    "blob": "2cf449dd3eea4291da7470bd322211b61981ccd8"
+  },
+  {
+    "id": "edge",
+    "name": "Wasmedge QuickJS",
+    "url": "https://github.com/second-state/wasmedge-quickjs/blob/main/LICENSE",
+    "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+  },
+  {
+    "id": "wasi",
+    "name": "wasi-libc",
+    "url": "https://github.com/WebAssembly/wasi-libc/blob/main/LICENSE",
+    "blob": "d3e737899d93ea0794d8dd67eac9f6020bb105bf"
+  },
+  {
+    "id": "wasi-mit",
+    "name": "wasi-libc MIT",
+    "url": "https://github.com/WebAssembly/wasi-libc/blob/main/LICENSE-MIT",
+    "blob": "31aa79387f27e730e33d871925e152e35e428031"
+  },
+  {
+    "id": "wasi-musl",
+    "name": "musl",
+    "url": "https://github.com/WebAssembly/wasi-libc/blob/main/libc-top-half/musl/COPYRIGHT",
+    "blob": "2f15edc7a17936b15d563363a1e9b70aa3bcbc2b"
+  },
+  {
+    "id": "wasi-cloud",
+    "name": "Cloudlibc",
+    "url": "https://github.com/WebAssembly/wasi-libc/blob/main/libc-bottom-half/cloudlibc/LICENSE",
+    "blob": "dd33b05122987dfa57c8170e5e2d9459420eef9e"
+  },
+  {
+    "id": "wasi-fts",
+    "name": "musl-fts",
+    "url": "https://github.com/WebAssembly/wasi-libc/blob/main/fts/musl-fts/COPYING",
+    "blob": "f06eb044ea895d23f0c02b9f0b2dc271c2ee34c1"
+  },
+  {
+    "id": "sqlite",
+    "name": "SQLite",
+    "url": "https://github.com/sqlite/sqlite/blob/master/LICENSE.md",
+    "blob": "aa439fce58d0cfc4d21f0bdfbb48e09d3eda3a67"
+  }
+]

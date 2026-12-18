@@ -1,0 +1,23 @@
+位运算与数论¦Bit operations and number theory
+计算 3 的 13 次方对 17 的余数。把指数 13 写成 8+4+1，只需要逐次平方并选中对应的幂。¦Find 3 to the power 13 modulo 17. Split 13 into 8+4+1 and select the corresponding powers by repeated squaring.
+每次循环保持“累积结果乘以当前底数的剩余次方”与原式同余。最低位为 1 就先乘一次，再把指数右移、底数平方，乘法次数降至对数级。¦The accumulator times the current base raised to the remaining exponent stays congruent to the original expression. For a set low bit, multiply first. Shift and square to cut the multiplication count to logarithmic order.
+12
+base, power, result = 3, 13, 1
+while power:
+    if power & 1:
+        result = result * base % 17
+    base = base * base % 17
+    power >>= 1
+print(result)
+---
+*1101 3 1¦三列分别是二进制指数、底数、累积结果。¦Columns hold the binary exponent, base and running product.
+110 9 *3¦最低位为 1，乘入 3，底数平方。¦The low bit is one. Multiply by three and square the base.
+11 *13 3¦最低位为 0，只平方，81 除以 17 余 13。¦A zero bit only squares the base. 81 leaves remainder 13.
+1 16 *5¦乘入 13 后取模，累积结果为 5。¦Multiplying by 13 leaves a running remainder of five.
+0 1 *12¦最后乘入 16，得到 12。¦The final factor of 16 leaves twelve.
+---
+popcount¦亮着的灯¦Lit switches¦一个非负整数的二进制表示中有多少个 1？¦Count the set bits in the binary representation of a nonnegative integer.¦一个非负整数。¦One nonnegative integer.¦观察减一后的低位 / 与原值按位与 / 每轮消去一个 1¦Inspect the low bits after subtraction / AND with the original value / Clear one set bit per step¦x−1 会翻转最低的 1 及其后的零。与 x 按位与就只清掉这一个 1。若有 k 个 1，耗时 O(k+1)，空间 O(1)。¦Subtracting one flips the lowest set bit and the zeros below it. AND with x clears just that bit. For k set bits this takes O(k+1) time and O(1) space.¦13=3;0=0;1=1;16=1;255=8;1023=10¦x = a[0]↵count = 0↵while x:↵    x &= x - 1↵    count += 1↵return count
+lonely¦唯一的单号¦The unpaired number¦一个数仅出现一次，其他数均出现两次。找出只出现一次的数。¦One number occurs once. Every other number appears exactly twice. Find the unpaired number.¦满足条件的非空非负整数序列。¦A nonempty sequence of nonnegative integers satisfying the stated counts.¦相同的数可以抵消 / 异或满足交换律 / 从零累积异或¦Cancel matching values / XOR is commutative / Fold XOR from zero¦异或满足结合律且 x 异或 x 为 0。成对项全部抵消，只剩单独的一项。O(n) 时间，O(1) 空间。¦XOR is associative and each equal pair cancels to zero. Only the single value survives. O(n) time and O(1) space.¦4 1 2 1 2=4;0=0;7 7 0=0;3 5 3=5;9=9;8 3 7 8 7=3¦r = 0↵for x in a:↵    r ^= x↵return r
+gcd-all¦等长裁切¦Equal cuts¦把几根长度为正整数的绳子裁成相同长度的整段，不留余料。求最大的整数段长。¦Cut several ropes into equal integer lengths without waste. Find the longest possible piece.¦至少一个正整数长度。¦One or more positive lengths.¦求所有长度的最大公约数 / 公约数也整除余数 / 逐个合并¦Find the common divisor / Common divisors divide the remainder / Fold over the lengths¦若 x=qy+r，x 和 y 的公约数与 y 和 r 的公约数相同。反复取余直到第二项为零。最大输入为 M 时耗时 O(n log(M+1))，空间 O(1)。¦Writing x=qy+r shows that x and y have exactly the same common divisors as y and r. Repeat until the remainder vanishes. O(n log(M+1)) time for maximum M and O(1) space.¦24 36 60=12;7=7;7 9=1;8 8=8;1 6 3=1;18 27 45=9¦g = 0↵for x in a:↵    while x:↵        g, x = x, g % x↵return g
+mod-power¦快速幂¦Modular exponentiation¦求 b 的 e 次方除以 m 的非负余数，约定零次方为 1，包括 0 的零次方。¦Find the nonnegative remainder of b raised to e modulo m. Define every zeroth power as one, including zero to the zero.¦非负整数 b、e 和正整数 m。¦Nonnegative b and e followed by positive m.¦从最低位读指数 / 遇到 1 就乘 / 每次乘法后取模¦Read the exponent from the low bit / Multiply on a one / Reduce after every multiplication¦每轮把指数减半，平方后的底数代表下一位。先让 1 对 m 取模可正确处理 m=1 且 e=0 的情形。O(log(e+2)) 时间和 O(1) 空间。¦Each halving advances one bit and squaring prepares its factor. Reduce the initial one as well to handle m=1 with e=0. O(log(e+2)) time and O(1) space.¦3 13 17=12;0 0 7=1;2 0 1=0;2 10 1000=24;5 7 5=0;10 3 13=12¦b, e, m = a↵r = 1 % m↵while e:↵    if e & 1:↵        r = r * b % m↵    b = b * b % m↵    e >>= 1↵return r
+sieve¦筛出质数¦Prime sieve¦统计从 2 到 n 的所有质数，包含 n 本身。¦Count primes from 2 through n, including n when prime.¦一个非负整数 n。¦One nonnegative integer n.¦先标记所有候选 / 只用未划去的数筛 / 从它的平方开始¦Mark all candidates / Sieve only from remaining primes / Start at the square¦每个合数都有不超过自身平方根的质因子。小于 p² 的 p 的合数倍已被更小的质数筛掉。埃氏筛对 n≥3 耗时 O(n log log n)，空间 O(n)。¦Every composite has a prime factor at most its square root. Composite multiples below p² already have a smaller prime factor. The Sieve of Eratosthenes takes O(n log log n) time for n≥3 and O(n) space.¦10=4;0=0;1=0;2=1;49=15;100=25;10000=1229¦n = a[0]↵prime = [False, False] + [True] * (n - 1)↵p = 2↵while p * p <= n:↵    if prime[p]:↵        for j in range(p * p, n + 1, p):↵            prime[j] = False↵    p += 1↵return sum(prime)

@@ -1,0 +1,22 @@
+哈希表与集合¦Hash maps and sets
+找第一个重复出现的值。每读入一个数，先问集合里有没有它，再决定是否插入。¦Find the first value encountered twice. Check membership before inserting each new number.
+集合保存已扫描前缀中的不同值。若先插再查，第一项就会被误判。平均时间 O(n)，空间 O(n)。如果改问每个值出现多少次，可将集合换成计数表。¦The set represents distinct values in the processed prefix. Inserting first would flag the very first item. Expected O(n) time and O(n) space. Switch to a frequency map to count occurrences.
+7
+seen = set()
+for x in [7, 4, 2, 7, 4]:
+    if x in seen:
+        print(x)
+        break
+    seen.add(x)
+---
+∅¦初始集合为空。¦Start with an empty set.
+*7¦没有见过 7，插入。¦Seven is new. Insert it.
+7 *4¦插入 4。¦Insert four.
+7 4 *2¦读到 2，现在有三个不同值。¦Two brings the distinct count to three.
+*7 4 2¦再次读到 7，查找命中。¦Another seven hits the set.
+---
+repeat¦第一次碰面¦First repeat index¦返回第一个已经在前面出现的元素的下标，从 0 开始。全部不同返回 −1。¦Return the first zero-based index whose value has appeared before. Return −1 for all distinct values.¦非空整数序列。¦A nonempty sequence of integers.¦顺序很重要 / 先查已见集合 / 命中立即返回下标¦Scan in order / Check membership first / Return the index on a hit¦只保留历史值，首次命中就符合最早要求。平均 O(n) 时间，O(n) 空间。¦The set contains only earlier values, so the first hit wins. Expected O(n) time and O(n) space.¦7 4 2 7 4=3;5 5=1;9=-1;4 2 3=-1;-1 0 -1=2;2 3 3 2=2¦seen = set()↵for i, x in enumerate(a):↵    if x in seen:↵        return i↵    seen.add(x)↵return -1
+intersection¦共有藏品¦Shared items¦两份清单中共有多少种不同编号？¦How many distinct IDs occur in both inventories?¦第一份长度 m，随后依次是两份清单，允许为空。¦Length m of the first list followed by both lists. Either may be empty.¦两个集合 / 删除内部重复 / 取交集大小¦Use two sets / Drop duplicates within each / Measure the intersection¦先去重能让每个编号最多贡献一次。总长度 n，平均 O(n) 时间与 O(n) 空间。¦Deduplication gives each ID at most one vote. For n entries total use O(n) expected time and O(n) space.¦3 1 2 2 2 3=1;0=0;1 2=0;2 4 5 5 4=2;2 1 1 1 1=1;0 8 9=0¦m = a[0] + 1↵return len(set(a[1:m]) & set(a[m:]))
+bags¦相同多重集¦Same multiset¦两份清单忽略顺序后连重复次数也完全相同，输出 1，否则 0。¦Print 1 if two inventories match including multiplicities, regardless of order. Otherwise print 0.¦第一份长度 m，然后依次是两份清单。可为空。¦First length m followed by both lists. Empty lists are allowed.¦集合会丢次数 / 分别计数 / 比较键及计数¦Sets lose counts / Tally each list / Compare both keys and counts¦频次表相等当且仅当每个编号出现次数一致。平均 O(n) 时间与 O(n) 额外空间。¦Equal frequency tables are equivalent to matching multiplicities. Expected O(n) time and O(n) extra space.¦3 1 1 2 2 1 1=1;3 1 2 2 1 1 2=0;0=1;1 7=0;2 -1 0 0 -1=1;0 1=0¦from collections import Counter↵↵m = a[0] + 1↵return int(Counter(a[1:m]) == Counter(a[m:]))
+nearby¦短期重访¦Quick return¦相同编号两次出现的下标差不超过 k 则返回 1，否则 0。要求位置不同。¦Return 1 if equal IDs appear at distinct positions at most k apart, else 0.¦先给非负整数 k，再给非空编号序列。¦Nonnegative k followed by a nonempty ID sequence.¦关注上次出现 / 最近的同值位置最有希望 / 比较后覆盖位置¦Track the last visit / The nearest prior match is enough / Update after comparing¦最近的都太远时，更早的也无解。只记最后位置，平均 O(n) 时间，O(n) 空间。¦If the latest match is too far, so is every earlier match. Keep only the last position. Expected O(n) time, O(n) space.¦2 1 2 1=1;1 1 2 1=0;0 4 4=0;2 1 2 3 1 1=1;1 9=0;3 0 1 2 0=1¦last = {}↵for i in range(1, len(a)):↵    x = a[i]↵    if x in last and i - last[x] <= a[0]:↵        return 1↵    last[x] = i↵return 0
+consecutive¦连号车票¦Consecutive tickets¦不考虑输入顺序，求能凑出的最长连续整数段的长度。重复票号只用一次。¦Ignore arrival order and find the length of the longest run of consecutive integers. Repeats count once.¦至少一个整数编号。¦One or more integer IDs.¦先去重 / 只从没有前驱的数开始 / 逐个找后继直到断开¦Deduplicate / Start only where the predecessor is absent / Follow successors to the first gap¦每个连续段只从起点扫描一次，内层循环总共访问 O(n) 个数。平均 O(n) 时间，O(n) 空间。¦Each run is explored only from its start. Inner walks together visit O(n) values. Expected O(n) time, O(n) space.¦100 4 200 1 3 2=4;9=1;5 5 5=1;-1 1 0 2=4;2 6 4=1;3 4 5 1 2 4=5¦s = set(a)↵best = 0↵for x in s:↵    if x - 1 in s:↵        continue↵    end = x + 1↵    while end in s:↵        end += 1↵    best = max(best, end - x)↵return best

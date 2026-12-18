@@ -1,0 +1,9 @@
+const inf = 1_000_000_000
+n := a[0]
+type Edge struct { to, cost int }
+graph := make([][]Edge, n)
+for i := 1; i < len(a); i += 3 {
+    graph[a[i]] = append(graph[a[i]], Edge{a[i+1], a[i+2]})
+}
+dist := make([]int, n)
+for i := 1; i < n; i++ { dist[i] = inf }

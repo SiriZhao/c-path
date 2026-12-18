@@ -1,0 +1,5 @@
+n = a[0]
+graph = Array.new(n) { [] }
+a.drop(1).each_slice(3) { |u, v, w| graph[u] << [v, w] }
+dist = Array.new(n, Float::INFINITY)
+dist[0] = 0

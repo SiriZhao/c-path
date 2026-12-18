@@ -1,0 +1,22 @@
+typedef struct {
+    int u, v, w;
+} Edge;
+
+int byWeight(const void *a, const void *b) {
+    return ((const Edge *)a)->w - ((const Edge *)b)->w;
+}
+
+static Edge edges[333];
+
+int prepare(int a[], int n) {
+    initialize(a[0]);
+    int m = 0;
+    for (int i = 1; i < n; i += 3) {
+        edges[m].u = a[i];
+        edges[m].v = a[i + 1];
+        edges[m].w = a[i + 2];
+        ++m;
+    }
+    qsort(edges, m, sizeof(Edge), byWeight);
+    return m;
+}

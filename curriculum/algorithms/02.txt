@@ -1,0 +1,25 @@
+双指针与滑动窗口¦Two pointers and sliding windows
+在有序数组里找一对和为 10 的数。如果两端之和太小，最左边这个数即使搭配最大的数也不够。¦Find two numbers summing to ten in a sorted array. If the endpoints fall short, even the largest partner cannot rescue the left endpoint.
+每次比较都能排除一端，两个指针合计最多移动 n−1 次。时间 O(n)，额外空间 O(1)。把数组打乱再试，想想排除依据还在不在。¦Each comparison rules out one endpoint. Together the pointers move at most n−1 times. Time O(n), extra space O(1). Shuffle the input and see which inference breaks.
+3 7
+a = [1, 3, 5, 7, 8]
+l, r = 0, len(a) - 1
+while l < r:
+    s = a[l] + a[r]
+    if s == 10:
+        print(a[l], a[r])
+        break
+    if s < 10:
+        l += 1
+    else:
+        r -= 1
+---
+*1 3 5 7 *8¦1 + 8 太小，舍弃 1。¦1 + 8 falls short. Discard 1.
+1 *3 5 7 *8¦3 + 8 太大，舍弃 8。¦3 + 8 overshoots. Discard 8.
+1 *3 5 *7 8¦3 + 7 正好等于 10。¦3 + 7 hits ten exactly.
+---
+mirror¦镜面对称¦Mirror test¦序列正读和反读一致输出 1，否则输出 0。¦Return 1 if the sequence reads the same backwards and forwards, else 0.¦一个非空整数序列。¦A nonempty integer sequence.¦比较最外侧 / 相等时同时向内 / 两个指针相遇即结束¦Compare the outermost pair / Move both inward on equality / Stop when the indices meet¦左右已经核对过的部分互为镜像，中心元素无需比较。O(n) 时间，O(1) 额外空间。¦The checked ends mirror each other. An unpaired middle needs no check. O(n) time and O(1) extra space.¦1 2 1=1;1 2=0;0=1;1 1=1;1 2 3 1=0;-2 0 0 -2=1¦i, j = 0, len(a) - 1↵while i < j:↵    if a[i] != a[j]:↵        return 0↵    i += 1↵    j -= 1↵return 1
+two-sum¦凑齐预算¦Meet the budget¦能否在有序数组中取两个不同位置，恰好花完预算？能则返回 1，否则 0。¦Can two different positions in the sorted array match the budget exactly? Return 1 for yes and 0 for no.¦预算 k，随后至少一个升序排列的整数，允许重复。¦Budget k and a nondecreasing array of one or more integers.¦从两端起步 / 太大就去掉右端 / 太小就去掉左端¦Start at both ends / Discard the right endpoint on overshoot / Discard the left on undershoot¦只要两指针严格分开，就不会重复使用同一个位置。每轮排除一个下标，O(n) 时间，O(1) 空间。¦Strictly separated pointers prevent reusing an item. Each miss rules out an index. O(n) time, O(1) extra space.¦10 1 3 5 7 8=1;4 2=0;4 2 2=1;2 -2 1 4=1;7 1 2 3=0;0 -1 0 2=0¦l, r = 1, len(a) - 1↵while l < r:↵    s = a[l] + a[r]↵    if s == a[0]:↵        return 1↵    if s < a[0]:↵        l += 1↵    else:↵        r -= 1↵return 0
+fixed¦最暖的连续几天¦Warmest fixed span¦求长度恰好为 k 的连续区间的最大总和。¦Find the maximum sum of any contiguous span of exactly k readings.¦先给 k，然后是 n 个整数，1 ≤ k ≤ n。¦A width k and n integers, with 1 ≤ k ≤ n.¦先算第一个窗口 / 每步有一个数加入 / 同时减掉离开的数¦Sum the first window / One element enters at each step / Subtract the outgoing element¦窗口每次只换一个位置。初值用真实窗口和以处理全负输入。O(n) 时间，O(1) 额外空间。¦Only two contributions change. Seed the record with a real window to handle negative values. O(n) time, O(1) extra space.¦2 1 3 2 7=9;1 -4 -2=-2;3 4 5 6=15;2 -1 -2 -3=-3;2 8 1 0=9;1 0=0¦k = a[0]↵best = s = sum(a[i] for i in range(1, k + 1))↵for i in range(k + 1, len(a)):↵    s += a[i] - a[i - k]↵    best = max(best, s)↵return best
+minimum-span¦最短补给线¦Shortest supply run¦求总量至少为 k 的最短连续片段长度，无解输出 0。¦Find the shortest contiguous span totalling at least k, or zero if none qualifies.¦正整数 k，后面是非空正整数序列。¦Positive target k and a nonempty list of positive supplies.¦正数保证窗口扩展时总量增加 / 达标后尝试缩短 / 每次左移边界前更新答案¦Expansion always increases the sum / Shrink once the target is met / Record the length before removing each left item¦固定右端点时可以不断缩小直到不满足条件。每个数只进出一次，O(n) 时间，O(1) 空间。¦For each right endpoint shrink until the window fails. Each item enters and leaves at most once. O(n) time and O(1) space.¦7 2 3 1 2 4 3=2;5 1 1=0;3 4=1;6 1 2 3=3;8 1 8 1=1;4 2 2 2=2¦s, l, best = 0, 1, len(a)↵for r in range(1, len(a)):↵    s += a[r]↵    while s >= a[0]:↵        best = min(best, r - l + 1)↵        s -= a[l]↵        l += 1↵return best if best < len(a) else 0
+at-most¦最多 k 个频道¦At most k channels¦连续观看一段节目，最多出现 k 种频道。求最长可观看长度。¦Find the longest contiguous run of shows from at most k distinct channels.¦先给 k ≥ 0，然后是至少一个频道编号。¦Limit k ≥ 0 and one or more channel IDs.¦记录窗口内每个频道的次数 / 超出种类限制就缩小 / 次数减到零时删除键¦Track frequencies inside the window / Shrink when there are too many channels / Remove keys whose counts reach zero¦每步结束时窗口合法且左端尽可能靠前。每个位置最多被两指针各访问一次，平均 O(n) 时间，O(min(n,k+1)) 空间。¦The window ends each step valid with the earliest possible start. Each pointer passes each item once. Expected O(n) time, O(min(n,k+1)) space.¦2 1 2 1 3 3=3;0 7=0;1 2 2 3=2;3 1 2 3=3;2 1 2 3 2 2=4;1 4 4 4 4=4¦freq = {}↵left, best = 1, 0↵for r in range(1, len(a)):↵    x = a[r]↵    freq[x] = freq.get(x, 0) + 1↵    while len(freq) > a[0]:↵        y = a[left]↵        freq[y] -= 1↵        if not freq[y]:↵            del freq[y]↵        left += 1↵    best = max(best, r - left + 1)↵return best

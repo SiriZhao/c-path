@@ -1,0 +1,27 @@
+static int parent[1000], size[1000];
+
+void initialize(int n) {
+    for (int i = 0; i < n; ++i) {
+        parent[i] = i;
+        size[i] = 1;
+    }
+}
+
+int root(int x) {
+    while (x != parent[x]) {
+        parent[x] = parent[parent[x]];
+        x = parent[x];
+    }
+    return x;
+}
+
+int unite(int u, int v) {
+    int x = root(u), y = root(v);
+    if (x == y) return 0;
+    if (size[x] < size[y]) {
+        int t = x; x = y; y = t;
+    }
+    parent[y] = x;
+    size[x] += size[y];
+    return 1;
+}

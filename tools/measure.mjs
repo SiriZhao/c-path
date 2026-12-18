@@ -12,7 +12,7 @@ const browser = await chromium.launch()
 const records = []
 const code =
   '#include <stdio.h>\nint main(void) { int a,b; if (scanf("%d %d",&a,&b)!=2) return 1; printf("%d\\n",a+b); return 0; }'
-const url = 'http://127.0.0.1:4291/c-path/'
+const url = 'http://127.0.0.1:4291/code-trail/'
 const tick = (page) =>
   page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(1)))))
 async function time(action) {
@@ -91,7 +91,7 @@ try {
       await page.locator('.input-label textarea').fill(n + ' 5')
       await page.getByRole('button', { name: '运行', exact: true }).click()
       await page
-        .locator('.console-output pre')
+        .locator('.out pre')
         .first()
         .filter({ hasText: new RegExp('^\\s*' + (n + 5) + '\\s*$') })
         .waitFor()
@@ -114,6 +114,7 @@ try {
         row.heapAfter = await heap()
       }
     } catch (e) {
+      process.exitCode = 1
       row.failure = String(e).slice(0, 240)
       console.log((await page.locator('body').innerText()).slice(-420))
     }

@@ -1,0 +1,1129 @@
+@@ slice
+$prefix = [0];
+for ($i = 2; $i < count($a); ++$i) {
+    $prefix[] = $prefix[$i - 2] + $a[$i];
+}
+return $prefix[$a[1] + 1] - $prefix[$a[0]];
+
+@@ pivot
+$left = 0;
+$right = array_sum($a);
+foreach ($a as $i => $x) {
+    $right -= $x;
+    if ($left === $right) return $i;
+    $left += $x;
+}
+return -1;
+
+@@ equal-bits
+$first = [0 => -1];
+$balance = $longest = 0;
+foreach ($a as $i => $bit) {
+    $balance += 2 * $bit - 1;
+    $first[$balance] ??= $i;
+    $longest = max($longest, $i - $first[$balance]);
+}
+return $longest;
+
+@@ overlap
+$changes = array_fill(0, $a[0] + 1, 0);
+for ($i = 1; $i < count($a); $i += 3) {
+    $changes[$a[$i]] += $a[$i + 2];
+    $changes[$a[$i + 1] + 1] -= $a[$i + 2];
+}
+$count = $peak = 0;
+foreach ($changes as $delta) {
+    $count += $delta;
+    $peak = max($peak, $count);
+}
+return $peak;
+
+@@ target-sum
+$counts = [0 => 1];
+$sum = $total = 0;
+for ($i = 1; $i < count($a); ++$i) {
+    $sum += $a[$i];
+    $total += $counts[$sum - $a[0]] ?? 0;
+    $counts[$sum] = ($counts[$sum] ?? 0) + 1;
+}
+return $total;
+
+@@ mirror
+for ($l = 0, $r = count($a) - 1; $l < $r; ++$l, --$r) {
+    if ($a[$l] !== $a[$r]) return 0;
+}
+return 1;
+
+@@ two-sum
+$l = 1;
+$r = count($a) - 1;
+while ($l < $r) {
+    $sum = $a[$l] + $a[$r];
+    if ($sum === $a[0]) return 1;
+    if ($sum < $a[0]) ++$l;
+    else --$r;
+}
+return 0;
+
+@@ fixed
+$k = $a[0];
+$sum = 0;
+for ($i = 1; $i <= $k; ++$i) $sum += $a[$i];
+$best = $sum;
+for ($i = $k + 1; $i < count($a); ++$i) {
+    $sum += $a[$i] - $a[$i - $k];
+    $best = max($best, $sum);
+}
+return $best;
+
+@@ minimum-span
+$l = 1;
+$sum = 0;
+$best = count($a);
+for ($r = 1; $r < count($a); ++$r) {
+    $sum += $a[$r];
+    while ($sum >= $a[0]) {
+        $best = min($best, $r - $l + 1);
+        $sum -= $a[$l++];
+    }
+}
+return $best === count($a) ? 0 : $best;
+
+@@ at-most
+$counts = [];
+$l = 1;
+$best = 0;
+for ($r = 1; $r < count($a); ++$r) {
+    $x = $a[$r];
+    $counts[$x] = ($counts[$x] ?? 0) + 1;
+    while (count($counts) > $a[0]) {
+        $old = $a[$l++];
+        if (--$counts[$old] === 0) unset($counts[$old]);
+    }
+    $best = max($best, $r - $l + 1);
+}
+return $best;
+
+@@ lower
+$l = 1;
+$r = count($a);
+while ($l < $r) {
+    $mid = intdiv($l + $r, 2);
+    if ($a[$mid] < $a[0]) $l = $mid + 1;
+    else $r = $mid;
+}
+return $l - 1;
+
+@@ copies
+$boundary = function ($upper) use ($a) {
+    $l = 1;
+    $r = count($a);
+    while ($l < $r) {
+        $mid = intdiv($l + $r, 2);
+        if ($a[$mid] < $a[0] || ($upper && $a[$mid] === $a[0])) $l = $mid + 1;
+        else $r = $mid;
+    }
+    return $l;
+};
+return $boundary(true) - $boundary(false);
+
+@@ root
+$l = 0;
+$r = $a[0] + 1;
+while ($l + 1 < $r) {
+    $mid = intdiv($l + $r, 2);
+    if ($mid * $mid <= $a[0]) $l = $mid;
+    else $r = $mid;
+}
+return $l;
+
+@@ rotation
+$l = 0;
+$r = count($a) - 1;
+while ($l < $r) {
+    $mid = intdiv($l + $r, 2);
+    if ($a[$mid] > $a[$r]) $l = $mid + 1;
+    else $r = $mid;
+}
+return $l;
+
+@@ capacity
+$l = $r = 0;
+for ($i = 1; $i < count($a); ++$i) {
+    $l = max($l, $a[$i]);
+    $r += $a[$i];
+}
+while ($l < $r) {
+    $cap = intdiv($l + $r, 2);
+    $days = 1;
+    $load = 0;
+    for ($i = 1; $i < count($a); ++$i) {
+        if ($load + $a[$i] > $cap) {
+            ++$days;
+            $load = 0;
+        }
+        $load += $a[$i];
+    }
+    if ($days <= $a[0]) $r = $cap;
+    else $l = $cap + 1;
+}
+return $l;
+
+@@ swaps
+$carried = $a[0];
+$count = 0;
+for ($i = 1; $i < count($a); ++$i) {
+    if ($carried > $a[$i]) ++$count;
+    else $carried = $a[$i];
+}
+return $count;
+
+@@ stable
+$indices = range(0, count($a) - 2);
+usort($indices, fn($i, $j) => ($a[$j + 1] <=> $a[$i + 1]) ?: ($i <=> $j));
+return $indices[$a[0] - 1];
+
+@@ merge-rank
+$middle = $a[1] + 2;
+$i = 2;
+$j = $middle;
+for ($k = 0; $k < $a[0]; ++$k) {
+    $left = $j === count($a) || ($i < $middle && $a[$i] <= $a[$j]);
+    $value = $left ? $a[$i++] : $a[$j++];
+}
+return $value;
+
+@@ intervals
+$ranges = array_chunk($a, 2);
+usort($ranges, fn($x, $y) => $x[0] <=> $y[0]);
+$count = 0;
+$end = PHP_INT_MIN;
+foreach ($ranges as [$l, $r]) {
+    if ($l > $end) ++$count;
+    $end = max($end, $r);
+}
+return $count;
+
+@@ inversions
+$temp = [];
+$count = function ($l, $r) use (&$count, &$a, &$temp) {
+    if ($r - $l < 2) return 0;
+    $mid = intdiv($l + $r, 2);
+    $total = $count($l, $mid) + $count($mid, $r);
+    $i = $l;
+    $j = $mid;
+    for ($k = $l; $k < $r; ++$k) {
+        if ($j === $r || ($i < $mid && $a[$i] <= $a[$j])) {
+            $temp[$k] = $a[$i++];
+        } else {
+            $temp[$k] = $a[$j++];
+            $total += $mid - $i;
+        }
+    }
+    for ($k = $l; $k < $r; ++$k) $a[$k] = $temp[$k];
+    return $total;
+};
+return $count(0, count($a));
+
+@@ repeat
+$seen = [];
+foreach ($a as $i => $x) {
+    if (isset($seen[$x])) return $i;
+    $seen[$x] = true;
+}
+return -1;
+
+@@ intersection
+$left = array_flip(array_slice($a, 1, $a[0]));
+$count = 0;
+for ($i = 1 + $a[0]; $i < count($a); ++$i) {
+    if (isset($left[$a[$i]])) {
+        ++$count;
+        unset($left[$a[$i]]);
+    }
+}
+return $count;
+
+@@ bags
+$left = array_count_values(array_slice($a, 1, $a[0]));
+$right = array_count_values(array_slice($a, 1 + $a[0]));
+return (int)($left == $right);
+
+@@ nearby
+$last = [];
+for ($i = 1; $i < count($a); ++$i) {
+    $x = $a[$i];
+    if (isset($last[$x]) && $i - $last[$x] <= $a[0]) return 1;
+    $last[$x] = $i;
+}
+return 0;
+
+@@ consecutive
+$values = array_flip($a);
+$longest = 0;
+foreach ($values as $x => $index) {
+    if (isset($values[$x - 1])) continue;
+    $end = $x;
+    while (isset($values[$end + 1])) ++$end;
+    $longest = max($longest, $end - $x + 1);
+}
+return $longest;
+
+@@ undo
+$stack = [];
+foreach ($a as $x) {
+    if ($x === 0) array_pop($stack);
+    else $stack[] = $x;
+}
+return array_pop($stack) ?? -1;
+
+@@ brackets
+$stack = [];
+foreach ($a as $x) {
+    if ($x > 0) $stack[] = $x;
+    elseif (array_pop($stack) !== -$x) return 0;
+}
+return (int)empty($stack);
+
+@@ postfix
+$stack = [];
+foreach ($a as $x) {
+    if ($x >= 0) {
+        $stack[] = $x;
+        continue;
+    }
+    $right = array_pop($stack);
+    $left = array_pop($stack);
+    $stack[] = match ($x) {
+        -1 => $left + $right,
+        -2 => $left - $right,
+        -3 => $left * $right,
+    };
+}
+return $stack[0];
+
+@@ warm
+$days = [];
+$longest = 0;
+foreach ($a as $i => $t) {
+    while ($days && $a[end($days)] < $t) {
+        $longest = max($longest, $i - array_pop($days));
+    }
+    $days[] = $i;
+}
+return $longest;
+
+@@ histogram
+$stack = [];
+$best = 0;
+$a[] = 0;
+foreach ($a as $i => $h) {
+    $start = $i;
+    while ($stack && end($stack)[1] > $h) {
+        [$start, $height] = array_pop($stack);
+        $best = max($best, $height * ($i - $start));
+    }
+    $stack[] = [$start, $h];
+}
+return $best;
+
+@@ tickets
+$line = new SplQueue();
+foreach ($a as $x) {
+    if ($x > 0) $line->enqueue($x);
+    elseif (!$line->isEmpty()) $line->dequeue();
+}
+return $line->isEmpty() ? -1 : $line->bottom();
+
+@@ capacity-queue
+$waiting = $rejected = 0;
+for ($i = 1; $i < count($a); ++$i) {
+    if ($a[$i] === 0) $waiting = max(0, $waiting - 1);
+    elseif ($waiting === $a[0]) ++$rejected;
+    else ++$waiting;
+}
+return $rejected;
+
+@@ circle
+$survivor = 0;
+for ($size = 2; $size <= $a[0]; ++$size) {
+    $survivor = ($survivor + $a[1]) % $size;
+}
+return $survivor + 1;
+
+@@ maxima
+$k = $a[0];
+$total = 0;
+$q = new SplDoublyLinkedList();
+for ($i = 1; $i < count($a); ++$i) {
+    if (!$q->isEmpty() && $q->bottom() <= $i - $k) $q->shift();
+    while (!$q->isEmpty() && $a[$q->top()] <= $a[$i]) $q->pop();
+    $q->push($i);
+    if ($i >= $k) $total += $a[$q->bottom()];
+}
+return $total;
+
+@@ shortest-signed
+$sums = [0];
+$q = new SplDoublyLinkedList();
+$q->push(0);
+$best = count($a);
+for ($i = 1; $i < count($a); ++$i) {
+    $sums[] = $sums[$i - 1] + $a[$i];
+    while (!$q->isEmpty() && $sums[$i] - $sums[$q->bottom()] >= $a[0]) {
+        $best = min($best, $i - $q->shift());
+    }
+    while (!$q->isEmpty() && $sums[$q->top()] >= $sums[$i]) $q->pop();
+    $q->push($i);
+}
+return $best === count($a) ? -1 : $best;
+
+@@ chain-size
+$count = 0;
+for ($i = 0; $i !== -1; $i = $a[$i]) ++$count;
+return $count;
+
+@@ tail-k
+$slow = $fast = 0;
+for ($i = 0; $i < $a[0]; ++$i) {
+    if ($fast === -1) return -1;
+    $fast = $a[$fast + 1];
+}
+while ($fast !== -1) {
+    $slow = $a[$slow + 1];
+    $fast = $a[$fast + 1];
+}
+return $slow;
+
+@@ reverse-link
+$previous = -1;
+$node = 0;
+while ($node !== $a[0]) {
+    $previous = $node;
+    $node = $a[$node + 1];
+}
+return $previous;
+
+@@ cycle-size
+$slow = $fast = 0;
+while ($fast !== -1 && $a[$fast] !== -1) {
+    $slow = $a[$slow];
+    $fast = $a[$a[$fast]];
+    if ($slow !== $fast) continue;
+    $size = 1;
+    for ($i = $a[$slow]; $i !== $slow; $i = $a[$i]) ++$size;
+    return $size;
+}
+return 0;
+
+@@ entry
+$slow = $fast = 0;
+do {
+    if ($fast === -1 || $a[$fast] === -1) return -1;
+    $slow = $a[$slow];
+    $fast = $a[$a[$fast]];
+} while ($slow !== $fast);
+$slow = 0;
+while ($slow !== $fast) {
+    $slow = $a[$slow];
+    $fast = $a[$fast];
+}
+return $slow;
+
+@@ runs
+$count = 1;
+for ($i = 1; $i < count($a); ++$i) {
+    if ($a[$i] !== $a[$i - 1]) ++$count;
+}
+return $count;
+
+@@ anagram
+$odd = 0;
+foreach (array_count_values($a) as $count) $odd += $count % 2;
+return (int)($odd <= 1);
+
+@@ border
+$prefix = [0];
+for ($i = 1, $j = 0; $i < count($a); ++$i) {
+    while ($j > 0 && $a[$j] !== $a[$i]) $j = $prefix[$j - 1];
+    if ($a[$i] === $a[$j]) ++$j;
+    $prefix[] = $j;
+}
+return $prefix[count($a) - 1];
+
+@@ find-all
+$m = $a[0];
+$prefix = [0];
+$extend = function ($j, $x) use (&$prefix, $a) {
+    while ($j > 0 && $a[$j + 1] !== $x) $j = $prefix[$j - 1];
+    return $a[$j + 1] === $x ? $j + 1 : $j;
+};
+for ($i = 1; $i < $m; ++$i) $prefix[] = $extend($prefix[$i - 1], $a[$i + 1]);
+$count = $j = 0;
+for ($i = $m + 1; $i < count($a); ++$i) {
+    $j = $extend($j, $a[$i]);
+    if ($j === $m) {
+        ++$count;
+        $j = $prefix[$m - 1];
+    }
+}
+return $count;
+
+@@ trie
+$nodes = [[]];
+$node = 0;
+foreach ($a as $x) {
+    if ($x === 0) { $node = 0; continue; }
+    if (!isset($nodes[$node][$x])) {
+        $nodes[$node][$x] = count($nodes);
+        $nodes[] = [];
+    }
+    $node = $nodes[$node][$x];
+}
+return count($nodes);
+
+@@ leaves
+$exists = fn($i) => isset($a[$i]) && $a[$i] >= 0;
+$count = 0;
+foreach ($a as $i => $x) {
+    if ($x >= 0 && !$exists(2*$i+1) && !$exists(2*$i+2)) ++$count;
+}
+return $count;
+
+@@ height
+$height = function ($i) use (&$height, $a) {
+    if (!isset($a[$i]) || $a[$i] < 0) return 0;
+    return 1 + max($height(2*$i+1), $height(2*$i+2));
+};
+return $height(0);
+
+@@ tree-width
+$level = $a[0] < 0 ? [] : [0];
+$best = 0;
+while ($level) {
+    $best = max($best, count($level));
+    $next = [];
+    foreach ($level as $i) {
+        foreach ([2*$i+1, 2*$i+2] as $j) {
+            if (isset($a[$j]) && $a[$j] >= 0) $next[] = $j;
+        }
+    }
+    $level = $next;
+}
+return $best;
+
+@@ bst
+$valid = function ($i, $lo, $hi) use (&$valid, $a) {
+    if (!isset($a[$i]) || $a[$i] < 0) return true;
+    return $lo < $a[$i] && $a[$i] < $hi &&
+        $valid(2*$i+1, $lo, $a[$i]) && $valid(2*$i+2, $a[$i], $hi);
+};
+return (int)$valid(0, PHP_INT_MIN, PHP_INT_MAX);
+
+@@ diameter
+$longest = 0;
+$depth = function ($i) use (&$depth, &$longest, $a) {
+    if (!isset($a[$i]) || $a[$i] < 0) return 0;
+    $l = $depth(2*$i+1);
+    $r = $depth(2*$i+2);
+    $longest = max($longest, $l + $r);
+    return 1 + max($l, $r);
+};
+$depth(0);
+return $longest;
+
+@@ kth
+$top = new SplMinHeap();
+for ($i = 1; $i < count($a); ++$i) {
+    $top->insert($a[$i]);
+    if ($top->count() > $a[0]) $top->extract();
+}
+return $top->top();
+
+@@ heap-check
+for ($i = 1; $i < count($a); ++$i) {
+    if ($a[intdiv($i - 1, 2)] > $a[$i]) return 0;
+}
+return 1;
+
+@@ stones
+$heap = new SplMaxHeap();
+foreach ($a as $x) $heap->insert($x);
+while ($heap->count() > 1) {
+    $x = $heap->extract();
+    $y = $heap->extract();
+    if ($x !== $y) $heap->insert($x - $y);
+}
+return $heap->isEmpty() ? 0 : $heap->top();
+
+@@ servers
+$available = new SplMinHeap();
+for ($i = 0; $i < $a[0]; ++$i) $available->insert(0);
+$last = 0;
+for ($i = 1; $i < count($a); ++$i) {
+    $end = $available->extract() + $a[$i];
+    $available->insert($end);
+    $last = max($last, $end);
+}
+return $last;
+
+@@ ropes
+$heap = new SplMinHeap();
+foreach ($a as $x) $heap->insert($x);
+$total = 0;
+while ($heap->count() > 1) {
+    $length = $heap->extract() + $heap->extract();
+    $total += $length;
+    $heap->insert($length);
+}
+return $total;
+
+@@ power
+$power = function ($n) use (&$power, $a) {
+    if (!$n) return 1;
+    $half = $power(intdiv($n, 2));
+    $square = $half * $half % 10007;
+    return $n % 2 ? $square * $a[0] % 10007 : $square;
+};
+return $power($a[1]);
+
+@@ subset
+$count = function ($i, $rest) use (&$count, $a) {
+    if ($rest === 0) return 1;
+    if ($rest < 0 || $i === count($a)) return 0;
+    return $count($i + 1, $rest) + $count($i + 1, $rest - $a[$i]);
+};
+return $count(1, $a[0]);
+
+@@ balanced
+$count = function ($open, $closed) use (&$count, $a) {
+    if ($closed === $a[0]) return 1;
+    $ways = 0;
+    if ($open < $a[0]) $ways += $count($open + 1, $closed);
+    if ($closed < $open) $ways += $count($open, $closed + 1);
+    return $ways;
+};
+return $count(0, 0);
+
+@@ arrange
+$used = [];
+$place = function ($i) use (&$place, &$used, $a) {
+    if ($i > $a[0]) return 1;
+    $ways = 0;
+    for ($x = 1; $x <= $a[0]; ++$x) {
+        if ($x === $i || isset($used[$x])) continue;
+        $used[$x] = true;
+        $ways += $place($i + 1);
+        unset($used[$x]);
+    }
+    return $ways;
+};
+return $place(1);
+
+@@ queens
+$cols = $up = $down = [];
+$n = $a[0];
+$place = function ($r) use (&$place, &$cols, &$up, &$down, $n) {
+    if ($r === $n) return 1;
+    $ways = 0;
+    for ($c = 0; $c < $n; ++$c) {
+        if (isset($cols[$c]) || isset($up[$r+$c]) || isset($down[$r-$c])) continue;
+        $cols[$c] = $up[$r+$c] = $down[$r-$c] = true;
+        $ways += $place($r + 1);
+        unset($cols[$c], $up[$r+$c], $down[$r-$c]);
+    }
+    return $ways;
+};
+return $place(0);
+
+@@ meetings
+$events = array_chunk($a, 2);
+usort($events, fn($x, $y) => $x[1] <=> $y[1]);
+$count = $free = 0;
+foreach ($events as [$start, $end]) {
+    if ($start < $free) continue;
+    ++$count;
+    $free = $end;
+}
+return $count;
+
+@@ change-greedy
+$rest = $a[0];
+$count = 0;
+foreach ([20, 10, 5, 1] as $coin) {
+    $count += intdiv($rest, $coin);
+    $rest %= $coin;
+}
+return $count;
+
+@@ boats
+$weights = array_slice($a, 1);
+sort($weights);
+$l = $count = 0;
+$r = count($weights) - 1;
+while ($l <= $r) {
+    if ($l < $r && $weights[$l] + $weights[$r] <= $a[0]) ++$l;
+    --$r;
+    ++$count;
+}
+return $count;
+
+@@ jump
+$reach = 0;
+foreach ($a as $i => $x) {
+    if ($i > $reach) return 0;
+    $reach = max($reach, $i + $x);
+}
+return 1;
+
+@@ gas
+$start = $total = $tank = 0;
+foreach ($a as $i => $x) {
+    $total += $x;
+    $tank += $x;
+    if ($tank < 0) {
+        $start = $i + 1;
+        $tank = 0;
+    }
+}
+return $total < 0 ? -1 : $start;
+
+@@ stairs
+$previous = 0;
+$current = 1;
+for ($i = 0; $i < $a[0]; ++$i) {
+    [$previous, $current] = [$current, $previous + $current];
+}
+return $current;
+
+@@ coins
+$target = $a[0];
+$dp = array_fill(0, $target + 1, $target + 1);
+$dp[0] = 0;
+for ($i = 1; $i < count($a); ++$i) {
+    for ($t = $a[$i]; $t <= $target; ++$t) {
+        $dp[$t] = min($dp[$t], 1 + $dp[$t - $a[$i]]);
+    }
+}
+return $dp[$target] > $target ? -1 : $dp[$target];
+
+@@ spaced
+$best = function ($l, $r) use ($a) {
+    $two = $one = 0;
+    for ($i = $l; $i < $r; ++$i) {
+        [$two, $one] = [$one, max($one, $two + $a[$i])];
+    }
+    return $one;
+};
+if (count($a) === 1) return max(0, $a[0]);
+return max($best(0, count($a) - 1), $best(1, count($a)));
+
+@@ lis
+$tails = [];
+foreach ($a as $x) {
+    $l = 0;
+    $r = count($tails);
+    while ($l < $r) {
+        $mid = intdiv($l + $r, 2);
+        if ($tails[$mid] < $x) $l = $mid + 1;
+        else $r = $mid;
+    }
+    $tails[$l] = $x;
+}
+return count($tails);
+
+@@ decode
+$two = 1;
+$one = $a[0] ? 1 : 0;
+for ($i = 1; $i < count($a); ++$i) {
+    $pair = 10 * $a[$i - 1] + $a[$i];
+    $ways = $a[$i] ? $one : 0;
+    if (10 <= $pair && $pair <= 26) $ways += $two;
+    [$two, $one] = [$one, $ways];
+}
+return $one;
+
+@@ grid-cost
+[$rows, $cols] = $a;
+$dp = array_fill(0, $cols + 1, INF);
+$dp[1] = 0;
+for ($i = 0; $i < $rows; ++$i) {
+    for ($j = 1; $j <= $cols; ++$j) {
+        $dp[$j] = min($dp[$j], $dp[$j - 1]) + $a[1 + $i * $cols + $j];
+    }
+}
+return $dp[$cols];
+
+@@ knapsack
+$dp = array_fill(0, $a[0] + 1, 0);
+for ($i = 1; $i < count($a); $i += 2) {
+    $w = $a[$i];
+    $value = $a[$i + 1];
+    for ($c = $a[0]; $c >= $w; --$c) {
+        $dp[$c] = max($dp[$c], $dp[$c - $w] + $value);
+    }
+}
+return $dp[$a[0]];
+
+@@ coin-combos
+$ways = array_fill(0, $a[0] + 1, 0);
+$ways[0] = 1;
+for ($i = 1; $i < count($a); ++$i) {
+    for ($t = $a[$i]; $t <= $a[0]; ++$t) $ways[$t] += $ways[$t - $a[$i]];
+}
+return $ways[$a[0]];
+
+@@ lcs
+$n = $a[0];
+$m = count($a) - $n - 1;
+$dp = array_fill(0, $m + 1, 0);
+for ($i = 1; $i <= $n; ++$i) {
+    $diagonal = 0;
+    for ($j = 1; $j <= $m; ++$j) {
+        $above = $dp[$j];
+        $dp[$j] = $a[$i] === $a[$n + $j] ? $diagonal + 1 : max($above, $dp[$j - 1]);
+        $diagonal = $above;
+    }
+}
+return $dp[$m];
+
+@@ edit
+$n = $a[0];
+$m = count($a) - $n - 1;
+$dp = range(0, $m);
+for ($i = 1; $i <= $n; ++$i) {
+    $diagonal = $dp[0];
+    $dp[0] = $i;
+    for ($j = 1; $j <= $m; ++$j) {
+        $above = $dp[$j];
+        $dp[$j] = $a[$i] === $a[$n + $j] ? $diagonal :
+            1 + min($above, $dp[$j - 1], $diagonal);
+        $diagonal = $above;
+    }
+}
+return $dp[$m];
+
+@@ reachable
+$graph = array_fill(0, $a[0], []);
+for ($i = 1; $i < count($a); $i += 2) $graph[$a[$i]][] = $a[$i + 1];
+$seen = [0 => true];
+$stack = [0];
+while ($stack) {
+    $u = array_pop($stack);
+    foreach ($graph[$u] as $v) {
+        if (isset($seen[$v])) continue;
+        $seen[$v] = true;
+        $stack[] = $v;
+    }
+}
+return count($seen);
+
+@@ hops
+[[undirected.php]]
+$dist = array_fill(0, $n, -1);
+$dist[0] = 0;
+$queue = [0];
+for ($i = 0; $i < count($queue); ++$i) {
+    $u = $queue[$i];
+    foreach ($graph[$u] as $v) {
+        if ($dist[$v] !== -1) continue;
+        $dist[$v] = $dist[$u] + 1;
+        $queue[] = $v;
+    }
+}
+return $dist[$n - 1];
+
+@@ islands
+[$rows, $cols] = $a;
+$count = 0;
+for ($i = 2; $i < count($a); ++$i) {
+    if (!$a[$i]) continue;
+    ++$count;
+    $stack = [$i];
+    $a[$i] = 0;
+    while ($stack) {
+        $pos = array_pop($stack) - 2;
+        $r = intdiv($pos, $cols);
+        $c = $pos % $cols;
+        foreach ([[$r-1,$c], [$r+1,$c], [$r,$c-1], [$r,$c+1]] as [$y,$x]) {
+            if ($y < 0 || $y >= $rows || $x < 0 || $x >= $cols) continue;
+            $next = 2 + $y * $cols + $x;
+            if (!$a[$next]) continue;
+            $a[$next] = 0;
+            $stack[] = $next;
+        }
+    }
+}
+return $count;
+
+@@ two-colors
+[[undirected.php]]
+$color = array_fill(0, $n, 0);
+for ($s = 0; $s < $n; ++$s) {
+    if ($color[$s]) continue;
+    $color[$s] = 1;
+    $queue = [$s];
+    for ($i = 0; $i < count($queue); ++$i) {
+        $u = $queue[$i];
+        foreach ($graph[$u] as $v) {
+            if ($color[$u] === $color[$v]) return 0;
+            if ($color[$v]) continue;
+            $color[$v] = -$color[$u];
+            $queue[] = $v;
+        }
+    }
+}
+return 1;
+
+@@ prerequisites
+$n = $a[0];
+$graph = array_fill(0, $n, []);
+$degree = array_fill(0, $n, 0);
+for ($i = 1; $i < count($a); $i += 2) {
+    $graph[$a[$i]][] = $a[$i + 1];
+    ++$degree[$a[$i + 1]];
+}
+$queue = [];
+foreach ($degree as $u => $d) if (!$d) $queue[] = $u;
+for ($i = 0; $i < count($queue); ++$i) {
+    foreach ($graph[$queue[$i]] as $v) {
+        if (--$degree[$v] === 0) $queue[] = $v;
+    }
+}
+return (int)(count($queue) === $n);
+
+@@ dag-cost
+[[weighted.php]]
+for ($u = 0; $u < $n; ++$u) {
+    foreach ($graph[$u] as [$v, $w]) {
+        $dist[$v] = min($dist[$v], $dist[$u] + $w);
+    }
+}
+return $dist[$n - 1];
+
+@@ dijkstra
+[[weighted.php]]
+$queue = new SplMinHeap();
+$queue->insert([0, 0]);
+while (!$queue->isEmpty()) {
+    [$cost, $u] = $queue->extract();
+    if ($cost !== $dist[$u]) continue;
+    if ($u === $n - 1) return $cost;
+    foreach ($graph[$u] as [$v, $w]) {
+        if ($cost + $w >= $dist[$v]) continue;
+        $dist[$v] = $cost + $w;
+        $queue->insert([$dist[$v], $v]);
+    }
+}
+return -1;
+
+@@ zero-one
+[[weighted.php]]
+$settled = [];
+$q = new SplDoublyLinkedList();
+$q->push(0);
+while (!$q->isEmpty()) {
+    $u = $q->shift();
+    if (isset($settled[$u])) continue;
+    $settled[$u] = true;
+    foreach ($graph[$u] as [$v, $w]) {
+        if ($dist[$u] + $w >= $dist[$v]) continue;
+        $dist[$v] = $dist[$u] + $w;
+        if (!$w) $q->unshift($v);
+        else $q->push($v);
+    }
+}
+return $dist[$n - 1] === INF ? -1 : $dist[$n - 1];
+
+@@ edge-budget
+[$n, $k] = $a;
+$dist = array_fill(0, $n, INF);
+$dist[0] = 0;
+for ($step = 0; $step < $k; ++$step) {
+    $next = $dist;
+    for ($i = 2; $i < count($a); $i += 3) {
+        $u = $a[$i];
+        $v = $a[$i + 1];
+        $next[$v] = min($next[$v], $dist[$u] + $a[$i + 2]);
+    }
+    $dist = $next;
+}
+return $dist[$n - 1];
+
+@@ network-diameter
+$n = $a[0];
+$dist = array_fill(0, $n, array_fill(0, $n, INF));
+for ($i = 0; $i < $n; ++$i) $dist[$i][$i] = 0;
+for ($i = 1; $i < count($a); $i += 3) {
+    $u = $a[$i];
+    $v = $a[$i + 1];
+    $dist[$u][$v] = $dist[$v][$u] = min($dist[$u][$v], $a[$i + 2]);
+}
+for ($k = 0; $k < $n; ++$k) {
+    for ($i = 0; $i < $n; ++$i) {
+        for ($j = 0; $j < $n; ++$j) {
+            $dist[$i][$j] = min($dist[$i][$j], $dist[$i][$k] + $dist[$k][$j]);
+        }
+    }
+}
+$best = max(array_map('max', $dist));
+return $best === INF ? -1 : $best;
+
+@@ components
+[[union.php]]
+$groups = $a[0];
+for ($i = 1; $i < count($a); $i += 2) {
+    if ($merge($a[$i], $a[$i + 1])) --$groups;
+}
+return $groups;
+
+@@ cycle-edge
+[[union.php]]
+for ($i = 1; $i < count($a); $i += 2) {
+    if (!$merge($a[$i], $a[$i + 1])) return intdiv($i + 1, 2);
+}
+return 0;
+
+@@ largest-group
+[[union.php]]
+for ($i = 1; $i < count($a); $i += 2) $merge($a[$i], $a[$i + 1]);
+return max($size);
+
+@@ mst
+[[union.php]]
+[[edges.php]]
+$groups = $a[0];
+$total = 0;
+foreach ($edges as [$u, $v, $w]) {
+    if ($merge($u, $v)) {
+        $total += $w;
+        --$groups;
+    }
+}
+return $groups === 1 ? $total : -1;
+
+@@ threshold
+if ($a[0] === 1) return 0;
+[[union.php]]
+[[edges.php]]
+foreach ($edges as [$u, $v, $w]) {
+    $merge($u, $v);
+    if ($find(0) === $find($a[0] - 1)) return $w;
+}
+return -1;
+
+@@ popcount
+$x = $a[0];
+$count = 0;
+while ($x) {
+    $x &= $x - 1;
+    ++$count;
+}
+return $count;
+
+@@ lonely
+$result = 0;
+foreach ($a as $x) $result ^= $x;
+return $result;
+
+@@ gcd-all
+$result = 0;
+foreach ($a as $x) {
+    while ($x) [$result, $x] = [$x, $result % $x];
+}
+return $result;
+
+@@ mod-power
+[$base, $exp, $mod] = $a;
+$result = 1 % $mod;
+while ($exp) {
+    if ($exp & 1) $result = $result * $base % $mod;
+    $base = $base * $base % $mod;
+    $exp >>= 1;
+}
+return $result;
+
+@@ sieve
+$n = $a[0];
+$composite = array_fill(0, $n + 1, false);
+$count = 0;
+for ($p = 2; $p <= $n; ++$p) {
+    if ($composite[$p]) continue;
+    ++$count;
+    for ($j = $p * $p; $j <= $n; $j += $p) $composite[$j] = true;
+}
+return $count;
+
+@@ lowbit
+return $a[0] & -$a[0];
+
+@@ prefix-blocks
+$count = 0;
+for ($i = $a[0]; $i > 0; $i -= $i & -$i) ++$count;
+return $count;
+
+@@ fenwick
+$tree = array_fill(0, $a[0] + 1, 0);
+$prefix = function ($i) use (&$tree) {
+    $sum = 0;
+    for (; $i > 0; $i -= $i & -$i) $sum += $tree[$i];
+    return $sum;
+};
+$total = 0;
+for ($i = 1; $i < count($a); $i += 3) {
+    $x = $a[$i + 1];
+    $y = $a[$i + 2];
+    if ($a[$i] === 1) {
+        for ($j = $x; $j <= $a[0]; $j += $j & -$j) $tree[$j] += $y;
+    } else $total += $prefix($y) - $prefix($x - 1);
+}
+return $total;
+
+@@ rank-pairs
+$values = array_values(array_unique($a));
+sort($values);
+$tree = array_fill(0, count($values) + 1, 0);
+$upper = function ($x) use ($values) {
+    $l = 0;
+    $r = count($values);
+    while ($l < $r) {
+        $mid = intdiv($l + $r, 2);
+        if ($values[$mid] <= $x) $l = $mid + 1;
+        else $r = $mid;
+    }
+    return $l;
+};
+$pairs = 0;
+foreach ($a as $i => $x) {
+    $smaller = 0;
+    for ($j = $upper(2 * $x); $j > 0; $j -= $j & -$j) $smaller += $tree[$j];
+    $pairs += $i - $smaller;
+    for ($j = $upper($x); $j < count($tree); $j += $j & -$j) ++$tree[$j];
+}
+return $pairs;
+
+@@ segment
+$base = 1;
+while ($base < $a[0]) $base *= 2;
+$tree = array_fill(0, 2 * $base, 0);
+$total = 0;
+for ($i = 1; $i < count($a); $i += 3) {
+    $l = $base + $a[$i + 1] - 1;
+    if ($a[$i] === 1) {
+        $tree[$l] = $a[$i + 2];
+        for ($l >>= 1; $l > 0; $l >>= 1) {
+            $tree[$l] = max($tree[2 * $l], $tree[2 * $l + 1]);
+        }
+    } else {
+        $r = $base + $a[$i + 2];
+        $best = PHP_INT_MIN;
+        while ($l < $r) {
+            if ($l & 1) $best = max($best, $tree[$l++]);
+            if ($r & 1) $best = max($best, $tree[--$r]);
+            $l >>= 1;
+            $r >>= 1;
+        }
+        $total += $best;
+    }
+}
+return $total;

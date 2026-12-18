@@ -1,4 +1,4 @@
-"""Run reviewed C·Path sources with C11 toolchains. Never execute learner submissions.
+"""Run the original CodeTrail C sources with C11 toolchains. Never execute learner submissions.
 
 By default both GCC and Clang must pass. Explicit --compiler selects a single
 toolchain for local development or a CI matrix job. Paths refer only to newly

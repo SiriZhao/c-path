@@ -1,0 +1,9 @@
+int n = a[0], inf = 1_000_000_000;
+List<List<int[]>> graph = new ArrayList<>();
+for (int u = 0; u < n; u++) graph.add(new ArrayList<>());
+for (int i = 1; i < a.length; i += 3) {
+    graph.get(a[i]).add(new int[]{a[i + 1], a[i + 2]});
+}
+int[] dist = new int[n];
+Arrays.fill(dist, inf);
+dist[0] = 0;

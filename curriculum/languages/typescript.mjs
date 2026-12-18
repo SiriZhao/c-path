@@ -1,0 +1,30 @@
+import { language } from '../language.mjs'
+import { jsTemplate, jsAnswers } from './javascript.mjs'
+export default language({
+  id: 'typescript',
+  name: 'TypeScript',
+  ext: 'ts',
+  group: 'web',
+  stub: 'return 0',
+  template: jsTemplate
+    .replace('solve(a)', 'solve(a: number[]): number')
+    .replace('function solve', 'declare const input: string\n\nfunction solve'),
+  answers: jsAnswers.replaceAll('new Map()', 'new Map<number, number>()'),
+  summary: [
+    '用联合类型、类型收窄和泛型表达数据约束。',
+    'Describe data precisely with unions, narrowing and generics.',
+  ],
+  lessons: String.raw`
+标注和转换¦Annotations and conversion¦const s: string = "6"↵const n: number = «Number(s)»↵console.log(n + 1)¦7¦s as unknown as number¦s as any¦类型标注用于静态检查。工作台会移除标注，实际转换需要执行代码。¦Annotations support static checking. The runner strips them, so conversion must happen in executable code.¦as 改变检查器看到的类型，无法把字符串变成数字。Number 才会执行转换。正式项目还可以用 tsc --noEmit 检查类型。¦A cast changes what the checker sees. Only Number converts the value at runtime. Use tsc --noEmit for a separate type check in a project.
+联合类型收窄¦Narrow a union¦function size(x: string | number) {↵  return typeof x === «"string"» ? x.length : x↵}↵console.log(size("abc"))¦3¦"number"¦"object"¦联合类型允许两种输入，在访问 length 前要先识别字符串。¦The function accepts two input types. Identify the string branch before reading length.¦typeof 同时给运行时提供判断、给检查器提供证据。把参数改成 42，另一个分支会原样返回它。¦The typeof test selects a branch at runtime and narrows the type for the checker. Pass 42 and the other branch returns it unchanged.
+可选属性¦Optional properties¦type User = { rank?: number }↵const rank = (u: User) => u.rank «??» 5↵console.log(rank({rank: 0}))¦0¦||¦+¦排名可能缺失，但第 0 名有明确含义。¦The rank may be missing, but rank zero is meaningful.¦问号允许省略属性。?? 只在读到 null 或 undefined 时回退。用空对象调用再看默认值。¦The question mark permits omission. Only null or undefined triggers the fallback. Call the function with an empty object to see it.
+元组位置¦Tuple positions¦const p: [string, number] = ["east", 4]↵console.log(p[«1»] + 2)¦6¦0¦"length"¦元组中每个位置都有固定角色。先确认数值放在哪一格。¦Each tuple slot has a role. Locate the numeric field before adding.¦下标 1 取到 number，下标 0 取到 string。若两个位置含义不够直观，可以改用带属性名的对象。¦Index one holds a number while index zero holds a string. Consider named fields when the roles of the slots are hard to remember.
+泛型保留类型¦Preserve a type with generics¦function first<T>(xs: readonly T[]): T | undefined {↵  return xs[«0»]↵}↵console.log(first(["a", "b"]))¦a¦1¦xs.length¦要返回首项，空数组也应有可表示的结果。¦Return the first item and allow an empty array to have a meaningful result.¦T 连接参数元素和返回值的类型。空数组取下标 0 得到 undefined，因此调用者要处理缺失。试试数字数组。¦T ties the element type to the result. Index zero on an empty array yields undefined, which the caller must handle. Try a numeric array next.
+只读视图¦Readonly views¦const data = [5]↵const view: readonly number[] = «data»↵data.push(8)↵console.log(view.length)¦2¦[...data]¦data.slice()¦只读限制通过这个名字进行的写入。观察另一个名字能否修改同一个数组。¦Readonly restricts writes through this name. See what happens through another name for the same array.¦readonly 不会复制或冻结对象。data 和 view 指向同一数组，所以长度一起变化。用展开语法才能在这里得到快照。¦Readonly neither clones nor freezes the object. Both names point at the same array, so both see the new length. Spread would capture a snapshot.
+按键读取¦Keys as type parameters¦function get<T, K extends keyof T>(x: T, k: K): T[K] {↵  return x[k]↵}↵console.log(get({x: 3, y: 8}, «"y"»))¦8¦"x"¦"z"¦keyof 列出允许访问的属性名，目标是第二个坐标。¦keyof describes the available property names. Retrieve the second coordinate.¦K 受 keyof T 限制，T[K] 是该键对应的值类型。若传 z，静态检查会拒绝，单纯去掉类型运行则会得到 undefined。¦K is constrained to keys of T. T[K] is the matching value type. A checker rejects z, while running stripped code would yield undefined.
+判别联合¦Discriminated unions¦type Item = {tag:"box", w:number} | {tag:"dot"}↵function width(v: Item) {↵  return v.tag === «"box"» ? v.w : 0↵}↵console.log(width({tag:"box", w:9}))¦9¦"dot"¦"w"¦两个分支都有 tag，只有箱子有宽度。¦Both variants carry a tag. Only a box has a width.¦比较字面量标签后，分支内的类型已经确定。加入新形状时可以用 switch 和 never 检查是否漏掉分支。¦Testing a literal tag selects one variant. As the union grows, a switch with a never check can expose unhandled cases.
+完整映射¦A closed set of keys¦type Color = "red" | "blue"↵const price: Record<Color, number> = {red: 2, blue: 5}↵console.log(price[«"blue"»])¦5¦"red"¦"green"¦用 Record 给每个允许的键配一个数。¦Use Record to associate a number with every allowed key.¦颜色联合封闭了键的集合，少写一种颜色会产生静态错误。若只给部分颜色定价，可以再套一层 Partial。¦The union makes the key set finite. A missing color is a type error. Wrap the record in Partial when only some colors have prices.
+合并局部更新¦Apply a partial update¦type Row = {id:number, n:number}↵const row: Row = {id:1, n:4}↵const patch: Partial<Row> = {n:7}↵console.log(({«...row, ...patch»}).n)¦7¦...patch, ...row¦...row¦补丁只含需要修改的字段。对象展开时同名键以后出现的为准。¦A patch carries only the changed fields. Later properties win on collisions.¦先放完整对象，再应用 patch，就保留了 id 并替换 n。展开只合并一层，嵌套对象要另外处理。¦Spread the complete row first. The patch replaces n and preserves id. This is a shallow merge, so nested objects need their own merge step.
+运行时类型守卫¦Runtime type guards¦function valid(x: unknown): x is number {↵  return typeof x === «"number"»↵}↵console.log([1, "2", 4].filter(valid).length)¦2¦"string"¦"boolean"¦未知输入要通过实际判断才能安全使用。这里只保留数字。¦Check unknown values before using them. Keep actual numbers only.¦类型谓词把布尔判断与收窄联系起来。检查器信任声明，真正的测试仍由函数体负责。字符串 2 不会自动转换。¦The predicate ties a boolean result to narrowing. The checker trusts the declared predicate, so its implementation must be accurate. The string "2" stays a string.
+从常量推导联合¦Unions from constants¦const modes = ["read", "edit"] as const↵type Mode = typeof modes[number]↵const m: Mode = «modes[1]»↵console.log(m.toUpperCase())¦EDIT¦modes[0]¦"view"¦让运行时的选项列表也决定静态类型，取编辑模式。¦Use one list for both runtime options and their static type. Select edit mode.¦as const 保留字面量，索引类型把两个元素合成联合。增加第三种模式时类型会自动扩展，运行时仍是普通数组。¦The const assertion preserves literal types. Indexed access forms a union from the elements. Adding a mode updates the type while the runtime value stays an ordinary array.`,
+})

@@ -1,0 +1,81 @@
+.web-preview {
+  display: block;
+  width: 100%;
+  height: 180px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  color-scheme: light;
+}
+.lesson .web-preview {
+  margin: 14px 0;
+}
+.web-lab .panes {
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+  gap: 16px;
+}
+.web-lab .out {
+  padding: 14px 18px;
+  overflow: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.web-lab .out h3 {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.web-lab .web-preview {
+  min-height: 136px;
+  height: calc(100% - 36px);
+}
+.web-lab pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.web-lab .tasks {
+  padding: 0;
+  list-style: none;
+  line-height: 1.5;
+  font-size: 0.89rem;
+}
+.web-lab .tasks li {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 0;
+}
+.web-lab .tasks code {
+  color: var(--accent);
+  font-size: 0.92em;
+  white-space: pre-wrap;
+}
+.web-lab .tasks li > span {
+  display: block;
+  font-size: 0.87rem;
+}
+.web-lab .runbar strong {
+  font-size: 0.9rem;
+}
+.web-lab .runbar kbd {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.81rem;
+}
+.web-lab .web-result {
+  margin: 12px 0 2px;
+}
+.web-lab .problem details {
+  margin: 16px 0;
+}
+.web-lab .problem summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+@media (max-width: 850px) {
+  .web-lab .runbar kbd {
+    display: none;
+  }
+  .web-lab .web-preview {
+    height: 230px;
+  }
+}

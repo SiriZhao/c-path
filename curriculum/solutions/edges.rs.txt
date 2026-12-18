@@ -1,0 +1,2 @@
+let mut edges: Vec<_> = a[1..].chunks_exact(3).collect();
+edges.sort_unstable_by_key(|e| e[2]);

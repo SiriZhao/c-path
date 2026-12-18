@@ -1,0 +1,28 @@
+heap = []
+push = lambda do |value|
+  i = heap.length
+  heap << value
+  while i > 0
+    parent = (i - 1) / 2
+    break unless (value <=> heap[parent]) < 0
+    heap[i] = heap[parent]
+    i = parent
+  end
+  heap[i] = value
+end
+pop = lambda do
+  top = heap[0]
+  last = heap.pop
+  unless heap.empty?
+    i = 0
+    while 2 * i + 1 < heap.length
+      j = 2 * i + 1
+      j += 1 if j + 1 < heap.length && (heap[j + 1] <=> heap[j]) < 0
+      break if (heap[j] <=> last) >= 0
+      heap[i] = heap[j]
+      i = j
+    end
+    heap[i] = last
+  end
+  top
+end

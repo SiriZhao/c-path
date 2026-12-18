@@ -1,0 +1,7 @@
+n := a[0]
+graph := make([][]int, n)
+for i := 1; i < len(a); i += 2 {
+    u, v := a[i], a[i+1]
+    graph[u] = append(graph[u], v)
+    graph[v] = append(graph[v], u)
+}

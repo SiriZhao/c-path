@@ -1,0 +1,1143 @@
+@@ slice
+let mut prefix = vec![0; a.len() - 1];
+for (i, &x) in a[2..].iter().enumerate() {
+    prefix[i + 1] = prefix[i] + x;
+}
+prefix[a[1] as usize + 1] - prefix[a[0] as usize]
+
+@@ pivot
+let mut left = 0;
+let mut right: i32 = a.iter().sum();
+for (i, &x) in a.iter().enumerate() {
+    right -= x;
+    if left == right { return i as i32; }
+    left += x;
+}
+-1
+
+@@ equal-bits
+use std::collections::HashMap;
+let mut first = HashMap::from([(0, 0)]);
+let (mut balance, mut longest) = (0, 0);
+for (i, &x) in a.iter().enumerate() {
+    balance += 2 * x - 1;
+    let j = *first.entry(balance).or_insert(i + 1);
+    longest = longest.max(i + 1 - j);
+}
+longest as i32
+
+@@ overlap
+let mut changes = vec![0; a[0] as usize + 1];
+for visit in a[1..].chunks_exact(3) {
+    changes[visit[0] as usize] += visit[2];
+    changes[visit[1] as usize + 1] -= visit[2];
+}
+let (mut count, mut peak) = (0, 0);
+for delta in changes {
+    count += delta;
+    peak = peak.max(count);
+}
+peak
+
+@@ target-sum
+use std::collections::HashMap;
+let mut counts = HashMap::from([(0, 1)]);
+let (mut sum, mut total) = (0, 0);
+for &x in &a[1..] {
+    sum += x;
+    total += counts.get(&(sum - a[0])).copied().unwrap_or(0);
+    *counts.entry(sum).or_insert(0) += 1;
+}
+total
+
+@@ mirror
+i32::from(a.iter().eq(a.iter().rev()))
+
+@@ two-sum
+let (mut l, mut r) = (1, a.len() - 1);
+while l < r {
+    let sum = a[l] + a[r];
+    if sum == a[0] { return 1; }
+    if sum < a[0] { l += 1; } else { r -= 1; }
+}
+0
+
+@@ fixed
+let k = a[0] as usize;
+let mut sum: i32 = a[1..=k].iter().sum();
+let mut best = sum;
+for i in k + 1..a.len() {
+    sum += a[i] - a[i - k];
+    best = best.max(sum);
+}
+best
+
+@@ minimum-span
+let (mut l, mut sum, mut best) = (1, 0, a.len());
+for r in 1..a.len() {
+    sum += a[r];
+    while sum >= a[0] {
+        best = best.min(r + 1 - l);
+        sum -= a[l];
+        l += 1;
+    }
+}
+if best == a.len() { 0 } else { best as i32 }
+
+@@ at-most
+use std::collections::HashMap;
+let mut counts = HashMap::new();
+let (mut l, mut best) = (1, 0);
+for r in 1..a.len() {
+    *counts.entry(a[r]).or_insert(0) += 1;
+    while counts.len() > a[0] as usize {
+        let count = counts.get_mut(&a[l]).unwrap();
+        *count -= 1;
+        if *count == 0 { counts.remove(&a[l]); }
+        l += 1;
+    }
+    best = best.max(r + 1 - l);
+}
+best as i32
+
+@@ lower
+a[1..].partition_point(|&x| x < a[0]) as i32
+
+@@ copies
+let left = a[1..].partition_point(|&x| x < a[0]);
+let right = a[1..].partition_point(|&x| x <= a[0]);
+(right - left) as i32
+
+@@ root
+let (mut l, mut r) = (0, a[0] + 1);
+while l + 1 < r {
+    let mid = l + (r - l) / 2;
+    if mid * mid <= a[0] { l = mid; } else { r = mid; }
+}
+l
+
+@@ rotation
+let (mut l, mut r) = (0, a.len() - 1);
+while l < r {
+    let mid = l + (r - l) / 2;
+    if a[mid] > a[r] { l = mid + 1; } else { r = mid; }
+}
+l as i32
+
+@@ capacity
+let mut l = *a[1..].iter().max().unwrap();
+let mut r: i32 = a[1..].iter().sum();
+while l < r {
+    let cap = l + (r - l) / 2;
+    let (mut days, mut load) = (1, 0);
+    for &w in &a[1..] {
+        if load + w > cap {
+            days += 1;
+            load = 0;
+        }
+        load += w;
+    }
+    if days <= a[0] { r = cap; } else { l = cap + 1; }
+}
+l
+
+@@ swaps
+let mut count = 0;
+let mut carried = a[0];
+for &x in &a[1..] {
+    if carried > x { count += 1; } else { carried = x; }
+}
+count
+
+@@ stable
+let mut indices: Vec<_> = (0..a.len() - 1).collect();
+indices.sort_by_key(|&i| std::cmp::Reverse(a[i + 1]));
+indices[a[0] as usize - 1] as i32
+
+@@ merge-rank
+let middle = a[1] as usize + 2;
+let (mut i, mut j, mut value) = (2, middle, 0);
+for _ in 0..a[0] {
+    if j == a.len() || (i < middle && a[i] <= a[j]) {
+        value = a[i];
+        i += 1;
+    } else {
+        value = a[j];
+        j += 1;
+    }
+}
+value
+
+@@ intervals
+let mut ranges: Vec<_> = a.chunks_exact(2).collect();
+ranges.sort_unstable_by_key(|span| span[0]);
+let (mut count, mut end) = (0, i32::MIN);
+for span in ranges {
+    if span[0] > end { count += 1; }
+    end = end.max(span[1]);
+}
+count
+
+@@ inversions
+fn count(values: &mut [i32], temp: &mut [i32]) -> i32 {
+    if values.len() < 2 { return 0; }
+    let mid = values.len() / 2;
+    let (left, right) = values.split_at_mut(mid);
+    let mut total = count(left, temp) + count(right, temp);
+    let (mut i, mut j) = (0, 0);
+    for out in &mut temp[..left.len() + right.len()] {
+        if j == right.len() || (i < left.len() && left[i] <= right[j]) {
+            *out = left[i];
+            i += 1;
+        } else {
+            *out = right[j];
+            j += 1;
+            total += (left.len() - i) as i32;
+        }
+    }
+    values.copy_from_slice(&temp[..values.len()]);
+    total
+}
+count(&mut a.to_vec(), &mut vec![0; a.len()])
+
+@@ repeat
+use std::collections::HashSet;
+let mut seen = HashSet::new();
+for (i, &x) in a.iter().enumerate() {
+    if !seen.insert(x) { return i as i32; }
+}
+-1
+
+@@ intersection
+use std::collections::HashSet;
+let (first, second) = a[1..].split_at(a[0] as usize);
+let mut left: HashSet<_> = first.iter().copied().collect();
+let mut count = 0;
+for x in second {
+    if left.remove(x) { count += 1; }
+}
+count
+
+@@ bags
+use std::collections::HashMap;
+let (left, right) = a[1..].split_at(a[0] as usize);
+if left.len() != right.len() { return 0; }
+let mut counts = HashMap::new();
+for &x in left { *counts.entry(x).or_insert(0) += 1; }
+for &x in right {
+    let count = counts.entry(x).or_insert(0);
+    *count -= 1;
+    if *count < 0 { return 0; }
+}
+1
+
+@@ nearby
+use std::collections::HashMap;
+let mut last = HashMap::new();
+for (i, &x) in a[1..].iter().enumerate() {
+    if let Some(j) = last.insert(x, i) {
+        if i - j <= a[0] as usize { return 1; }
+    }
+}
+0
+
+@@ consecutive
+use std::collections::HashSet;
+let values: HashSet<i32> = a.iter().copied().collect();
+let mut longest = 0;
+for &x in &values {
+    if values.contains(&(x - 1)) { continue; }
+    let mut end = x;
+    while values.contains(&(end + 1)) { end += 1; }
+    longest = longest.max(end - x + 1);
+}
+longest
+
+@@ undo
+let mut stack = Vec::new();
+for &x in a {
+    if x == 0 { stack.pop(); } else { stack.push(x); }
+}
+stack.pop().unwrap_or(-1)
+
+@@ brackets
+let mut stack = Vec::new();
+for &x in a {
+    if x > 0 { stack.push(x); }
+    else if stack.pop() != Some(-x) { return 0; }
+}
+i32::from(stack.is_empty())
+
+@@ postfix
+let mut stack = Vec::new();
+for &x in a {
+    if x >= 0 {
+        stack.push(x);
+        continue;
+    }
+    let right = stack.pop().unwrap();
+    let left = stack.pop().unwrap();
+    stack.push(match x {
+        -1 => left + right,
+        -2 => left - right,
+        _ => left * right,
+    });
+}
+stack[0]
+
+@@ warm
+let mut days = Vec::new();
+let mut longest = 0;
+for i in 0..a.len() {
+    while let Some(&j) = days.last() {
+        if a[j] >= a[i] { break; }
+        days.pop();
+        longest = longest.max(i - j);
+    }
+    days.push(i);
+}
+longest as i32
+
+@@ histogram
+let mut stack: Vec<(usize, i32)> = Vec::new();
+let mut best = 0;
+for (i, h) in a.iter().copied().chain([0]).enumerate() {
+    let mut start = i;
+    while let Some(&(left, height)) = stack.last() {
+        if height <= h { break; }
+        best = best.max(height * (i - left) as i32);
+        start = left;
+        stack.pop();
+    }
+    stack.push((start, h));
+}
+best
+
+@@ tickets
+use std::collections::VecDeque;
+let mut line = VecDeque::new();
+for &x in a {
+    if x == 0 { line.pop_front(); } else { line.push_back(x); }
+}
+line.pop_front().unwrap_or(-1)
+
+@@ capacity-queue
+let (mut waiting, mut rejected) = (0, 0);
+for &x in &a[1..] {
+    if x == 0 { waiting = (waiting - 1).max(0); }
+    else if waiting == a[0] { rejected += 1; }
+    else { waiting += 1; }
+}
+rejected
+
+@@ circle
+let mut survivor = 0;
+for size in 2..=a[0] {
+    survivor = (survivor + a[1]) % size;
+}
+survivor + 1
+
+@@ maxima
+use std::collections::VecDeque;
+let k = a[0] as usize;
+let mut q: VecDeque<usize> = VecDeque::new();
+let mut total = 0;
+for i in 1..a.len() {
+    if q.front().is_some_and(|&j| j + k <= i) { q.pop_front(); }
+    while q.back().is_some_and(|&j| a[j] <= a[i]) { q.pop_back(); }
+    q.push_back(i);
+    if i >= k { total += a[q[0]]; }
+}
+total
+
+@@ shortest-signed
+use std::collections::VecDeque;
+let mut sums = vec![0; a.len()];
+let mut q = VecDeque::from([0usize]);
+let mut best = a.len();
+for i in 1..a.len() {
+    sums[i] = sums[i - 1] + a[i];
+    while let Some(&j) = q.front() {
+        if sums[i] - sums[j] < a[0] { break; }
+        best = best.min(i - j);
+        q.pop_front();
+    }
+    while q.back().is_some_and(|&j| sums[j] >= sums[i]) { q.pop_back(); }
+    q.push_back(i);
+}
+if best == a.len() { -1 } else { best as i32 }
+
+@@ chain-size
+let (mut count, mut node) = (0, 0);
+while node != -1 {
+    count += 1;
+    node = a[node as usize];
+}
+count
+
+@@ tail-k
+let next = |i: i32| a[i as usize + 1];
+let (mut slow, mut fast) = (0, 0);
+for _ in 0..a[0] {
+    if fast == -1 { return -1; }
+    fast = next(fast);
+}
+while fast != -1 {
+    fast = next(fast);
+    slow = next(slow);
+}
+slow
+
+@@ reverse-link
+let (mut previous, mut node) = (-1, 0);
+while node != a[0] {
+    previous = node;
+    node = a[node as usize + 1];
+}
+previous
+
+@@ cycle-size
+let next = |i: i32| a[i as usize];
+let (mut slow, mut fast) = (0, 0);
+while fast != -1 && next(fast) != -1 {
+    slow = next(slow);
+    fast = next(next(fast));
+    if slow != fast { continue; }
+    let (mut size, mut i) = (1, next(slow));
+    while i != slow {
+        size += 1;
+        i = next(i);
+    }
+    return size;
+}
+0
+
+@@ entry
+let next = |i: i32| a[i as usize];
+let (mut slow, mut fast) = (0, 0);
+loop {
+    if fast == -1 || next(fast) == -1 { return -1; }
+    slow = next(slow);
+    fast = next(next(fast));
+    if fast == slow { break; }
+}
+slow = 0;
+while slow != fast {
+    slow = next(slow);
+    fast = next(fast);
+}
+slow
+
+@@ runs
+1 + a.windows(2).filter(|w| w[0] != w[1]).count() as i32
+
+@@ anagram
+let mut counts = [0; 26];
+for &x in a { counts[x as usize] += 1; }
+i32::from(counts.iter().filter(|&&n| n % 2 == 1).count() <= 1)
+
+@@ border
+let mut prefix = vec![0; a.len()];
+let mut j = 0;
+for i in 1..a.len() {
+    while j > 0 && a[j] != a[i] { j = prefix[j - 1]; }
+    if a[i] == a[j] { j += 1; }
+    prefix[i] = j;
+}
+prefix[a.len() - 1] as i32
+
+@@ find-all
+let (pattern, text) = a[1..].split_at(a[0] as usize);
+let mut prefix = vec![0; pattern.len()];
+for i in 1..pattern.len() {
+    let mut j = prefix[i - 1];
+    while j > 0 && pattern[j] != pattern[i] { j = prefix[j - 1]; }
+    if pattern[j] == pattern[i] { j += 1; }
+    prefix[i] = j;
+}
+let (mut j, mut count) = (0, 0);
+for &x in text {
+    while j > 0 && pattern[j] != x { j = prefix[j - 1]; }
+    if pattern[j] == x { j += 1; }
+    if j == pattern.len() {
+        count += 1;
+        j = prefix[j - 1];
+    }
+}
+count
+
+@@ trie
+let mut nodes = vec![[0usize; 27]];
+let mut node = 0;
+for &x in a {
+    let letter = x as usize;
+    if letter == 0 { node = 0; continue; }
+    if nodes[node][letter] == 0 {
+        nodes[node][letter] = nodes.len();
+        nodes.push([0; 27]);
+    }
+    node = nodes[node][letter];
+}
+nodes.len() as i32
+
+@@ leaves
+let exists = |i: usize| i < a.len() && a[i] >= 0;
+(0..a.len()).filter(|&i| {
+    exists(i) && !exists(2 * i + 1) && !exists(2 * i + 2)
+}).count() as i32
+
+@@ height
+fn height(a: &[i32], i: usize) -> i32 {
+    if i >= a.len() || a[i] < 0 { return 0; }
+    1 + height(a, 2 * i + 1).max(height(a, 2 * i + 2))
+}
+height(a, 0)
+
+@@ tree-width
+if a[0] == -1 { return 0; }
+let mut level = vec![0usize];
+let mut best = 0;
+while !level.is_empty() {
+    best = best.max(level.len());
+    let mut next = Vec::new();
+    for i in level {
+        for j in [2 * i + 1, 2 * i + 2] {
+            if j < a.len() && a[j] >= 0 { next.push(j); }
+        }
+    }
+    level = next;
+}
+best as i32
+
+@@ bst
+fn valid(a: &[i32], i: usize, lo: i32, hi: i32) -> bool {
+    if i >= a.len() || a[i] < 0 { return true; }
+    lo < a[i] && a[i] < hi &&
+        valid(a, 2 * i + 1, lo, a[i]) && valid(a, 2 * i + 2, a[i], hi)
+}
+i32::from(valid(a, 0, i32::MIN, i32::MAX))
+
+@@ diameter
+fn depth(a: &[i32], i: usize, longest: &mut i32) -> i32 {
+    if i >= a.len() || a[i] < 0 { return 0; }
+    let left = depth(a, 2 * i + 1, longest);
+    let right = depth(a, 2 * i + 2, longest);
+    *longest = (*longest).max(left + right);
+    1 + left.max(right)
+}
+let mut longest = 0;
+depth(a, 0, &mut longest);
+longest
+
+@@ kth
+use std::cmp::Reverse;
+use std::collections::BinaryHeap;
+let mut top = BinaryHeap::new();
+for &x in &a[1..] {
+    top.push(Reverse(x));
+    if top.len() > a[0] as usize { top.pop(); }
+}
+top.peek().unwrap().0
+
+@@ heap-check
+i32::from((1..a.len()).all(|i| a[(i - 1) / 2] <= a[i]))
+
+@@ stones
+use std::collections::BinaryHeap;
+let mut stones = BinaryHeap::from(a.to_vec());
+while stones.len() > 1 {
+    let x = stones.pop().unwrap();
+    let y = stones.pop().unwrap();
+    if x != y { stones.push(x - y); }
+}
+stones.pop().unwrap_or(0)
+
+@@ servers
+use std::cmp::Reverse;
+use std::collections::BinaryHeap;
+let mut free = BinaryHeap::from(vec![Reverse(0); a[0] as usize]);
+let mut last = 0;
+for &duration in &a[1..] {
+    let end = free.pop().unwrap().0 + duration;
+    last = last.max(end);
+    free.push(Reverse(end));
+}
+last
+
+@@ ropes
+use std::cmp::Reverse;
+use std::collections::BinaryHeap;
+let mut ropes: BinaryHeap<_> = a.iter().copied().map(Reverse).collect();
+let mut total = 0;
+while ropes.len() > 1 {
+    let length = ropes.pop().unwrap().0 + ropes.pop().unwrap().0;
+    total += length;
+    ropes.push(Reverse(length));
+}
+total
+
+@@ power
+fn power(x: i32, n: i32) -> i32 {
+    if n == 0 { return 1; }
+    let half = power(x, n / 2);
+    let square = half * half % 10007;
+    if n % 2 == 0 { square } else { square * x % 10007 }
+}
+power(a[0], a[1])
+
+@@ subset
+fn count(items: &[i32], rest: i32) -> i32 {
+    if rest == 0 { return 1; }
+    if rest < 0 || items.is_empty() { return 0; }
+    count(&items[1..], rest) + count(&items[1..], rest - items[0])
+}
+count(&a[1..], a[0])
+
+@@ balanced
+fn count(n: i32, open: i32, closed: i32) -> i32 {
+    if closed == n { return 1; }
+    let mut ways = 0;
+    if open < n { ways += count(n, open + 1, closed); }
+    if closed < open { ways += count(n, open, closed + 1); }
+    ways
+}
+count(a[0], 0, 0)
+
+@@ arrange
+fn place(i: usize, used: &mut [bool]) -> i32 {
+    if i == used.len() { return 1; }
+    let mut total = 0;
+    for x in 0..used.len() {
+        if x == i || used[x] { continue; }
+        used[x] = true;
+        total += place(i + 1, used);
+        used[x] = false;
+    }
+    total
+}
+place(0, &mut vec![false; a[0] as usize])
+
+@@ queens
+fn place(r: usize, cols: &mut [bool], down: &mut [bool], up: &mut [bool]) -> i32 {
+    let n = cols.len();
+    if r == n { return 1; }
+    let mut ways = 0;
+    for c in 0..n {
+        if cols[c] || down[r + n - c] || up[r + c] { continue; }
+        cols[c] = true;
+        down[r + n - c] = true;
+        up[r + c] = true;
+        ways += place(r + 1, cols, down, up);
+        cols[c] = false;
+        down[r + n - c] = false;
+        up[r + c] = false;
+    }
+    ways
+}
+let n = a[0] as usize;
+place(0, &mut vec![false; n], &mut vec![false; 2*n], &mut vec![false; 2*n])
+
+@@ meetings
+let mut events: Vec<_> = a.chunks_exact(2).collect();
+events.sort_unstable_by_key(|e| e[1]);
+let (mut count, mut free) = (0, 0);
+for event in events {
+    if event[0] < free { continue; }
+    count += 1;
+    free = event[1];
+}
+count
+
+@@ change-greedy
+let (mut rest, mut count) = (a[0], 0);
+for coin in [20, 10, 5, 1] {
+    count += rest / coin;
+    rest %= coin;
+}
+count
+
+@@ boats
+let mut people = a[1..].to_vec();
+people.sort_unstable();
+let (mut l, mut r, mut boats) = (0, people.len(), 0);
+while l < r {
+    r -= 1;
+    if l < r && people[l] + people[r] <= a[0] { l += 1; }
+    boats += 1;
+}
+boats
+
+@@ jump
+let mut reach = 0;
+for (i, &x) in a.iter().enumerate() {
+    if i > reach { return 0; }
+    reach = reach.max(i + x as usize);
+}
+1
+
+@@ gas
+let (mut start, mut total, mut tank) = (0, 0, 0);
+for (i, &x) in a.iter().enumerate() {
+    tank += x;
+    total += x;
+    if tank < 0 {
+        start = i + 1;
+        tank = 0;
+    }
+}
+if total < 0 { -1 } else { start as i32 }
+
+@@ stairs
+let (mut previous, mut current) = (0, 1);
+for _ in 0..a[0] {
+    (previous, current) = (current, previous + current);
+}
+current
+
+@@ coins
+let target = a[0] as usize;
+let mut dp = vec![a[0] + 1; target + 1];
+dp[0] = 0;
+for &coin in &a[1..] {
+    let c = coin as usize;
+    for amount in c..=target {
+        dp[amount] = dp[amount].min(dp[amount - c] + 1);
+    }
+}
+if dp[target] > a[0] { -1 } else { dp[target] }
+
+@@ spaced
+fn best(values: &[i32]) -> i32 {
+    let (mut two, mut one) = (0, 0);
+    for &x in values {
+        (two, one) = (one, one.max(two + x));
+    }
+    one
+}
+if a.len() == 1 { return a[0].max(0); }
+best(&a[1..]).max(best(&a[..a.len()-1]))
+
+@@ lis
+let mut tails = Vec::new();
+for &x in a {
+    let i = tails.partition_point(|&v| v < x);
+    if i == tails.len() { tails.push(x); } else { tails[i] = x; }
+}
+tails.len() as i32
+
+@@ decode
+let (mut two, mut one) = (1, i32::from(a[0] > 0));
+for digits in a.windows(2) {
+    let pair = 10 * digits[0] + digits[1];
+    let mut ways = if digits[1] > 0 { one } else { 0 };
+    if (10..=26).contains(&pair) { ways += two; }
+    (two, one) = (one, ways);
+}
+one
+
+@@ grid-cost
+let cols = a[1] as usize;
+let mut dp = vec![i32::MAX; cols + 1];
+dp[1] = 0;
+for row in a[2..].chunks_exact(cols) {
+    for j in 1..=cols {
+        dp[j] = dp[j].min(dp[j - 1]) + row[j - 1];
+    }
+}
+dp[cols]
+
+@@ knapsack
+let capacity = a[0] as usize;
+let mut dp = vec![0; capacity + 1];
+for item in a[1..].chunks_exact(2) {
+    let w = item[0] as usize;
+    for c in (w..=capacity).rev() {
+        dp[c] = dp[c].max(dp[c - w] + item[1]);
+    }
+}
+dp[capacity]
+
+@@ coin-combos
+let target = a[0] as usize;
+let mut ways = vec![0; target + 1];
+ways[0] = 1;
+for &coin in &a[1..] {
+    let c = coin as usize;
+    for t in c..=target { ways[t] += ways[t - c]; }
+}
+ways[target]
+
+@@ lcs
+let (left, right) = a[1..].split_at(a[0] as usize);
+let mut dp = vec![0; right.len() + 1];
+for &x in left {
+    let mut diagonal = 0;
+    for (j, &y) in right.iter().enumerate() {
+        let above = dp[j + 1];
+        dp[j + 1] = if x == y { diagonal + 1 } else { above.max(dp[j]) };
+        diagonal = above;
+    }
+}
+dp[right.len()]
+
+@@ edit
+let (left, right) = a[1..].split_at(a[0] as usize);
+let mut dp: Vec<_> = (0..=right.len()).collect();
+for &x in left {
+    let mut diagonal = dp[0];
+    dp[0] += 1;
+    for (j, &y) in right.iter().enumerate() {
+        let above = dp[j + 1];
+        dp[j + 1] = if x == y { diagonal } else { 1 + above.min(dp[j]).min(diagonal) };
+        diagonal = above;
+    }
+}
+dp[right.len()] as i32
+
+@@ reachable
+let n = a[0] as usize;
+let mut graph = vec![Vec::new(); n];
+for edge in a[1..].chunks_exact(2) {
+    graph[edge[0] as usize].push(edge[1] as usize);
+}
+let mut seen = vec![false; n];
+let mut stack = vec![0usize];
+seen[0] = true;
+while let Some(u) = stack.pop() {
+    for &v in &graph[u] {
+        if seen[v] { continue; }
+        seen[v] = true;
+        stack.push(v);
+    }
+}
+seen.iter().filter(|&&b| b).count() as i32
+
+@@ hops
+use std::collections::VecDeque;
+[[undirected.rs]]
+let mut dist = vec![-1; n];
+dist[0] = 0;
+let mut queue = VecDeque::from([0usize]);
+while let Some(u) = queue.pop_front() {
+    for &v in &graph[u] {
+        if dist[v] != -1 { continue; }
+        dist[v] = dist[u] + 1;
+        queue.push_back(v);
+    }
+}
+dist[n - 1]
+
+@@ islands
+let (rows, cols) = (a[0], a[1]);
+let mut grid = a[2..].to_vec();
+let mut count = 0;
+for i in 0..grid.len() {
+    if grid[i] == 0 { continue; }
+    count += 1;
+    grid[i] = 0;
+    let mut stack = vec![i as i32];
+    while let Some(pos) = stack.pop() {
+        for (dy, dx) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
+            let (r, c) = (pos / cols + dy, pos % cols + dx);
+            if r < 0 || r >= rows || c < 0 || c >= cols { continue; }
+            let next = r * cols + c;
+            if grid[next as usize] == 0 { continue; }
+            grid[next as usize] = 0;
+            stack.push(next);
+        }
+    }
+}
+count
+
+@@ two-colors
+use std::collections::VecDeque;
+[[undirected.rs]]
+let mut color = vec![0; n];
+for s in 0..n {
+    if color[s] != 0 { continue; }
+    color[s] = 1;
+    let mut queue = VecDeque::from([s]);
+    while let Some(u) = queue.pop_front() {
+        for &v in &graph[u] {
+            if color[v] == color[u] { return 0; }
+            if color[v] != 0 { continue; }
+            color[v] = -color[u];
+            queue.push_back(v);
+        }
+    }
+}
+1
+
+@@ prerequisites
+use std::collections::VecDeque;
+let n = a[0] as usize;
+let mut graph = vec![Vec::new(); n];
+let mut degree = vec![0; n];
+for edge in a[1..].chunks_exact(2) {
+    let (u, v) = (edge[0] as usize, edge[1] as usize);
+    graph[u].push(v);
+    degree[v] += 1;
+}
+let mut q: VecDeque<_> = (0..n).filter(|&u| degree[u] == 0).collect();
+let mut count = 0;
+while let Some(u) = q.pop_front() {
+    count += 1;
+    for &v in &graph[u] {
+        degree[v] -= 1;
+        if degree[v] == 0 { q.push_back(v); }
+    }
+}
+i32::from(count == n)
+
+@@ dag-cost
+[[weighted.rs]]
+for u in 0..n {
+    if dist[u] == i32::MAX { continue; }
+    for &(v, w) in &graph[u] {
+        dist[v] = dist[v].min(dist[u] + w);
+    }
+}
+dist[n - 1]
+
+@@ dijkstra
+use std::cmp::Reverse;
+use std::collections::BinaryHeap;
+[[weighted.rs]]
+let mut queue = BinaryHeap::from([Reverse((0, 0usize))]);
+while let Some(Reverse((cost, u))) = queue.pop() {
+    if cost != dist[u] { continue; }
+    if u == n - 1 { return cost; }
+    for &(v, w) in &graph[u] {
+        if cost + w >= dist[v] { continue; }
+        dist[v] = cost + w;
+        queue.push(Reverse((dist[v], v)));
+    }
+}
+-1
+
+@@ zero-one
+use std::collections::VecDeque;
+[[weighted.rs]]
+let mut settled = vec![false; n];
+let mut q = VecDeque::from([0usize]);
+while let Some(u) = q.pop_front() {
+    if settled[u] { continue; }
+    settled[u] = true;
+    for &(v, w) in &graph[u] {
+        if dist[u] + w >= dist[v] { continue; }
+        dist[v] = dist[u] + w;
+        if w == 0 { q.push_front(v); } else { q.push_back(v); }
+    }
+}
+if dist[n - 1] == i32::MAX { -1 } else { dist[n - 1] }
+
+@@ edge-budget
+let n = a[0] as usize;
+let mut dist = vec![i32::MAX; n];
+dist[0] = 0;
+for _ in 0..a[1] {
+    let mut next = dist.clone();
+    for edge in a[2..].chunks_exact(3) {
+        let (u, v) = (edge[0] as usize, edge[1] as usize);
+        if dist[u] != i32::MAX {
+            next[v] = next[v].min(dist[u] + edge[2]);
+        }
+    }
+    dist = next;
+}
+dist[n - 1]
+
+@@ network-diameter
+let n = a[0] as usize;
+let inf = 1_000_000_000;
+let mut dist = vec![vec![inf; n]; n];
+for i in 0..n { dist[i][i] = 0; }
+for edge in a[1..].chunks_exact(3) {
+    let (u, v) = (edge[0] as usize, edge[1] as usize);
+    dist[u][v] = dist[u][v].min(edge[2]);
+    dist[v][u] = dist[u][v];
+}
+for k in 0..n {
+    for i in 0..n {
+        for j in 0..n {
+            dist[i][j] = dist[i][j].min(dist[i][k] + dist[k][j]);
+        }
+    }
+}
+let best = *dist.iter().flatten().max().unwrap();
+if best == inf { -1 } else { best }
+
+@@ components
+[[union.rs]]
+let mut count = a[0];
+for edge in a[1..].chunks_exact(2) {
+    if groups.merge(edge[0] as usize, edge[1] as usize) { count -= 1; }
+}
+count
+
+@@ cycle-edge
+[[union.rs]]
+for (i, edge) in a[1..].chunks_exact(2).enumerate() {
+    if !groups.merge(edge[0] as usize, edge[1] as usize) {
+        return (i + 1) as i32;
+    }
+}
+0
+
+@@ largest-group
+[[union.rs]]
+for edge in a[1..].chunks_exact(2) {
+    groups.merge(edge[0] as usize, edge[1] as usize);
+}
+*groups.size.iter().max().unwrap()
+
+@@ mst
+[[union.rs]]
+[[edges.rs]]
+let (mut total, mut count) = (0, n);
+for edge in edges {
+    if groups.merge(edge[0] as usize, edge[1] as usize) {
+        total += edge[2];
+        count -= 1;
+    }
+}
+if count == 1 { total } else { -1 }
+
+@@ threshold
+[[union.rs]]
+if n == 1 { return 0; }
+[[edges.rs]]
+for edge in edges {
+    groups.merge(edge[0] as usize, edge[1] as usize);
+    if groups.find(0) == groups.find(n - 1) { return edge[2]; }
+}
+-1
+
+@@ popcount
+let (mut x, mut count) = (a[0], 0);
+while x > 0 {
+    x &= x - 1;
+    count += 1;
+}
+count
+
+@@ lonely
+a.iter().fold(0, |value, x| value ^ x)
+
+@@ gcd-all
+fn gcd(mut x: i32, mut y: i32) -> i32 {
+    while y != 0 { (x, y) = (y, x % y); }
+    x
+}
+a.iter().copied().fold(0, gcd)
+
+@@ mod-power
+let (mut base, mut e, m) = (a[0], a[1], a[2]);
+let mut value = 1 % m;
+while e > 0 {
+    if e & 1 == 1 { value = value * base % m; }
+    base = base * base % m;
+    e >>= 1;
+}
+value
+
+@@ sieve
+let n = a[0] as usize;
+let mut composite = vec![false; n + 1];
+let mut count = 0;
+for p in 2..=n {
+    if composite[p] { continue; }
+    count += 1;
+    for j in (p * p..=n).step_by(p) { composite[j] = true; }
+}
+count
+
+@@ lowbit
+a[0] & -a[0]
+
+@@ prefix-blocks
+let (mut i, mut count) = (a[0], 0);
+while i > 0 {
+    i -= i & -i;
+    count += 1;
+}
+count
+
+@@ fenwick
+fn prefix(tree: &[i32], mut i: usize) -> i32 {
+    let mut sum = 0;
+    while i > 0 {
+        sum += tree[i];
+        i &= i - 1;
+    }
+    sum
+}
+let mut tree = vec![0; a[0] as usize + 1];
+let mut total = 0;
+for op in a[1..].chunks_exact(3) {
+    let x = op[1] as usize;
+    if op[0] == 1 {
+        let mut j = x;
+        while j < tree.len() {
+            tree[j] += op[2];
+            j += j & j.wrapping_neg();
+        }
+    } else {
+        total += prefix(&tree, op[2] as usize) - prefix(&tree, x - 1);
+    }
+}
+total
+
+@@ rank-pairs
+let mut values = a.to_vec();
+values.sort_unstable();
+values.dedup();
+let mut tree = vec![0; values.len() + 1];
+let mut pairs = 0;
+for (i, &x) in a.iter().enumerate() {
+    let mut smaller = 0;
+    let mut j = values.partition_point(|&v| v <= 2 * x);
+    while j > 0 {
+        smaller += tree[j];
+        j &= j - 1;
+    }
+    pairs += i as i32 - smaller;
+    j = values.partition_point(|&v| v <= x);
+    while j < tree.len() {
+        tree[j] += 1;
+        j += j & j.wrapping_neg();
+    }
+}
+pairs
+
+@@ segment
+let base = (a[0] as usize).next_power_of_two();
+let mut tree = vec![0; 2 * base];
+let mut total = 0;
+for op in a[1..].chunks_exact(3) {
+    let mut l = base + op[1] as usize - 1;
+    if op[0] == 1 {
+        tree[l] = op[2];
+        while l > 1 {
+            l /= 2;
+            tree[l] = tree[2*l].max(tree[2*l+1]);
+        }
+    } else {
+        let mut r = base + op[2] as usize;
+        let mut best = i32::MIN;
+        while l < r {
+            if l % 2 == 1 {
+                best = best.max(tree[l]);
+                l += 1;
+            }
+            if r % 2 == 1 {
+                r -= 1;
+                best = best.max(tree[r]);
+            }
+            l /= 2;
+            r /= 2;
+        }
+        total += best;
+    }
+}
+total

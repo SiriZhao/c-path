@@ -1,0 +1,19 @@
+parent, size := make([]int, a[0]), make([]int, a[0])
+for i := range parent {
+    parent[i], size[i] = i, 1
+}
+find := func(x int) int {
+    for x != parent[x] {
+        parent[x] = parent[parent[x]]
+        x = parent[x]
+    }
+    return x
+}
+merge := func(u, v int) bool {
+    x, y := find(u), find(v)
+    if x == y { return false }
+    if size[x] < size[y] { x, y = y, x }
+    parent[y] = x
+    size[x] += size[y]
+    return true
+}
