@@ -5,9 +5,16 @@ import { list } from 'tar'
 
 const from = 'node_modules/@runno/sandbox/dist/langs/'
 const target = 'public/engines/0.10.3-v2/'
+const formatTime = statSync(new URL(import.meta.url)).mtimeMs
 mkdirSync(target, { recursive: true })
 function fresh(source, out) {
-  return existsSync(out) && statSync(out).mtimeMs >= statSync(source).mtimeMs
+  return existsSync(out) && statSync(out).mtimeMs >= Math.max(formatTime, statSync(source).mtimeMs)
+}
+function compress(bytes) {
+  const data = gzipSync(bytes, { level: 6 })
+  // The engines are portable. Use gzip's "unknown OS" value on every builder.
+  data[9] = 255
+  return data
 }
 for (const name of [
   'clang',
@@ -20,7 +27,7 @@ for (const name of [
 ]) {
   const file = name + '.wasm'
   if (!fresh(from + file, target + file + '.data'))
-    writeFileSync(target + file + '.data', gzipSync(readFileSync(from + file), { level: 6 }))
+    writeFileSync(target + file + '.data', compress(readFileSync(from + file)))
 }
 // Strip tar headers at build time. Offsets index the uncompressed byte stream.
 for (const name of ['clang-fs', 'python-3.11.3', 'ruby-3.2.0']) {
@@ -40,5 +47,5 @@ for (const name of ['clang-fs', 'python-3.11.3', 'ruby-3.2.0']) {
     },
   })
   const index = Buffer.from(JSON.stringify(table) + '\n')
-  writeFileSync(out, gzipSync(Buffer.concat([index, ...chunks]), { level: 6 }))
+  writeFileSync(out, compress(Buffer.concat([index, ...chunks])))
 }
